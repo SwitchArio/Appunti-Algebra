@@ -1,0 +1,233 @@
+% Lingua
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{microtype}
+\usepackage[normalem]{ulem}
+\usepackage{csquotes}
+\usepackage{epigraph}
+\setlength{\epigraphwidth}{0.5\textwidth}
+
+% Font
+\usepackage{libertinus}
+% \usepackage{lmodern}
+
+% Layout
+\usepackage{marginnote}
+\usepackage{geometry}
+\geometry{
+  a4paper,
+  top=25mm,
+  bottom=22mm,
+  left=37.5mm,
+  right=22.5mm,    
+  marginparwidth=32.5mm,
+  marginparsep=2mm
+}
+\AtBeginDocument{\reversemarginpar}
+
+\setlength\parindent{0pt} % no spazio quando si va a capo
+
+% Test - Lorem Ipsum
+\usepackage{lipsum}
+
+% Matematica
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage[makeroom]{cancel}
+\usepackage{amssymb}
+\usepackage{faktor} % per il simbolo del quoziente
+\usepackage{mathrsfs}
+
+% Liste e figures
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{tikz}
+\usepackage{float}
+
+\graphicspath{ {./images/} }
+
+% Bibliografia
+\usepackage[
+  backend=biber,
+  style=alphabetic
+]{biblatex}
+
+\addbibresource{references.bib}
+
+% Hyperlinks e numerazione automatica
+\usepackage[hidelinks]{hyperref}
+\setcounter{tocdepth}{3}
+
+% Colori per i commenti e box colorati
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\colorlet{myblue}{blue!70!black}
+\colorlet{myred}{red!70!black}
+\colorlet{mygreen}{green!60!black}
+
+\newtcolorbox{nota}{
+    enhanced,
+    colback=green!3,
+    colupper=mygreen,
+    frame hidden,
+    left=5pt,
+    right=5pt,
+    boxsep=0pt,
+    borderline west={0.8pt}{0pt}{mygreen},
+}
+
+\newtcolorbox{highlight}{
+    enhanced,
+    colback=blue!3,
+    colupper=myblue,
+    frame hidden,
+    left=5pt,
+    right=5pt,
+    boxsep=0pt,
+    borderline west={0.8pt}{0pt}{myblue},
+}
+
+\newtcolorbox{nota2}{
+    enhanced,
+    colback=green!3,
+    colupper=mygreen,
+    frame hidden,
+    left=3pt,
+    right=3pt,
+    borderline west={1.5pt}{0pt}{mygreen},
+}
+
+
+% PARAMETRI TCOLORBOX
+
+    % enhanced,                   % abilita le funzionalità grafiche avanzate
+    % breakable,                  % permette al box di andare su più pagine
+
+    % COLORI
+    % colback=red!3,              % colore dello sfondo
+    % colframe=red!75!black,    % colore del bordo normale
+    % colupper=black,           % colore del testo interno
+    % coltitle=black,           % colore del titolo
+
+    % BORDO
+    % frame hidden,               % nasconde il bordo standard
+    % borderline={0.8pt}{0pt}{red!75!black,dashed}, % spessore,distanza,colore
+    % borderline east = " " "
+    % borderline west = " " "
+    % borderline nord = " " "
+    % borderline sud = " " "
+    % boxrule=0.8pt,            % spessore del bordo standard
+
+    % ANGOLI
+    % sharp corners,            % angoli completamente quadrati
+    % rounded corners,          % angoli arrotondati
+    % arc=2mm,                  % raggio degli angoli arrotondati
+
+    % SPAZIATURA INTERNA
+    % boxsep=5pt,               % spazio interno generale
+    % left=8pt,                 % spazio interno a sinistra
+    % right=8pt,                % spazio interno a destra
+    % top=6pt,                  % spazio interno sopra
+    % bottom=6pt,               % spazio interno sotto
+
+    % SPAZIO ESTERNO
+    % before skip=10pt,         % spazio prima del box
+    % after skip=10pt,          % spazio dopo il box
+
+    % TITOLO
+    % title=Titolo,             % titolo del box
+    % fonttitle=\bfseries,      % stile del titolo
+    % coltitle=black,           % colore del titolo
+
+    % DIMENSIONI
+    % width=\textwidth,         % larghezza del box
+    % height=4cm,               % altezza del box
+
+    % ALLINEAMENTO DEL CONTENUTO
+    % halign=left,              % allineamento orizzontale (left / center / right)
+    % valign=center,            % allineamento verticale (top / center / bottom)
+
+    % EFFETTI GRAFICI
+    % drop shadow,              % aggiunge un'ombra al box
+
+% BOX COLORATO + NOTA A MARGINE
+\NewDocumentEnvironment{marginalcontent}{O{myred} O{-4pt} m}{%
+    % Corpo del testo con linea verticale
+    \begin{tcolorbox}[
+        enhanced,
+        breakable,
+        frame hidden,
+        colback=#1!3,
+        borderline west={1pt}{0pt}{#1},
+        left=5pt,
+        right=5pt,
+        top=#2,
+        bottom=5pt,
+        boxsep=0pt,
+        % before skip=0pt,
+        % after skip=0pt
+    ]
+    % Nota nel margine sinistro
+    \marginnote{%
+        \raggedleft
+        \scriptsize\sffamily
+        \color{#1}
+        #3%
+    }%
+    \noindent
+}{%
+    \end{tcolorbox}
+    \par\addvspace{8pt}%
+}
+
+% Alcune macro
+\usepackage{xparse} % pacchetto per macro
+
+\newcommand{\Sym}{\text{Sym}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Inn}{\operatorname{Inn}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Imm}{\operatorname{Imm}}
+\newcommand{\Orb}{\operatorname{Orb}}
+\newcommand{\gen}[1]{\langle #1 \rangle}
+\NewDocumentCommand{\ind}{mm}{[#1:#2]}
+\NewDocumentCommand{\ngen}{m g}{a
+  \langle\!\langle #1 \rangle\!\rangle_{\IfNoValueTF{#2}{}{#2}}
+}
+\newcommand{\pres}[2]{\langle #1\mid #2 \rangle}
+\newcommand{\mylink}[1]{\href{#1}{[\textbf{link}]}}
+\ExplSyntaxOn
+\NewDocumentCommand{\ciclo}{m}
+  {
+    \group_begin:
+    \clist_set:Nn \l_tmpa_clist { #1 }
+    ( \clist_use:Nn \l_tmpa_clist { \,\, } )
+    \group_end:
+  }
+\ExplSyntaxOff
+
+
+%  Numerazione teoremi
+\theoremstyle{plain}
+\newtheorem{teo}{Teorema}[section]
+\newtheorem*{teo*}{Teorema}
+\newtheorem{prop}[teo]{Proposizione}
+\newtheorem{corollario}[teo]{Corollario}
+\newtheorem*{corollario*}{Corollario}
+\newtheorem{lemma}[teo]{Lemma}
+\newtheorem{idea}[teo]{Idea}
+\newtheorem{esercizio}[teo]{Esercizio}
+\newtheorem*{eser*}{Esercizio}
+\newtheorem{fatto}[teo]{Fatto}
+\newtheorem*{fatto*}{Fatto}
+
+\theoremstyle{definition}
+\newtheorem{defin}[teo]{Definizione}
+\newtheorem{esempio}[teo]{Esempio}
+\newtheorem*{esempio*}{Esempio}
+\newtheorem{oss}[teo]{Osservazione}
+
+
+
+% Personalizzazione documento
