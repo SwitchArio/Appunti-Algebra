@@ -1,0 +1,26 @@
+\chapter{Gruppi importanti}
+
+\section{Quaternioni}
+Il gruppo dei quaternioni è l'insieme $\{1,-1,i,-i,j,-j,k,-k\}$ con l'operazione, si indica con $\mathcal{Q}$. 
+
+Da cui è immediato osservare che $\mathcal{Q}$ non è abeliano. 
+
+I sottogruppi sono $\{\gen{1},\gen{-1},\gen{i},\gen{j},\gen{k}\}$, da cui segue immediatamente
+
+\begin{lemma}
+Ogni sottogruppo di $\mathcal{Q}$ è ciclico. 
+\end{lemma}
+\begin{lemma}[{\cite[44]{machi07}}]
+    Ogni sottogruppo di $\mathcal{Q}$ è normale. 
+\end{lemma}
+\begin{proof}
+    Basta osservare che ogni sottogruppo di ordine $4$ ha indice $2$ dunque è normale. Mentre $\{1,-1\}$ è normale in quanto sia $1$ che $-1$ commutano con tutti gli elementi di $\mathcal{Q}$, $\{1\}$ è normale in quanto è banale.   
+\end{proof}
+Da ciò segue che $\mathcal{Q}$ è \textit{hamiltoniano} poichè non è abeliano ma ogni suo sottogruppo è normale. In particolare è il più piccolo gruppo hamiltoniano. 
+
+\begin{lemma}[{\cite[44]{machi07}}]\label{lemma_quaternioni_contiene_klein}
+    $\faktor{\mathcal{Q}}{\{\pm1\}}\cong V$.
+\end{lemma}
+
+Dal Lemma \ref{lemma_quaternioni_contiene_klein} deduciamo come per gruppi \textbf{non} abeliani un gruppo non contiene necessariamente copie dei propri quozienti, infatti $V$ non è ciclico mentre tutti i sottogruppi di $\mathcal{Q}$ lo sono.
+

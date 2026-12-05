@@ -1,0 +1,209 @@
+\documentclass[a4paper,11pt]{report}
+
+\usepackage{graphicx} % Required for inserting images
+
+\title{Appunti Algebra}
+\author{ANDREA ARIELLI}
+\date{31 Ottobre 2026}
+
+\input{preamble}
+
+\begin{document}
+
+\maketitle
+\newpage
+
+\chapter{Gruppi}
+In questo primo capitolo trattiamo i gruppi, per studiarli in modo più approfondito avremo bisogno di alcuni strumenti che vedremo nelle prossime sezioni. In particolare lo scopo di questo capitolo è cercare un modo di classificarli, nel senso di enumerarli.
+\section{Automorfismi}
+Lavoreremo sull'insieme delle permutazioni del gruppo in se stesso $\mathcal{S}(G)$. 
+Diamo ora alcuni strumenti che useremo nel resto del capitolo.
+Come prima cosa ci limitiamo a quelle permutazioni che lasciano inviariata la struttura del gruppo, ossia quelle permutazioni che sono anche isomorfismi: il gruppo degli \emph{automorfismi} di $G$, indicati con $\Aut(G)$. 
+Alcune informazioni sul gruppo si possono ricavare studiando il sottogruppo normale degli \emph{automorfismi interni}.
+\begin{nota}
+    Il gruppo degli \textbf{automorfismi interni}, indicato con $\Inn(G)$, è l'insieme degli automorfismi che sono coniugi per elementi di $G$, ossia $\{\varphi_g(x)= gxg^{-1}\}_{g\in G}$.
+\end{nota}
+Si può determinare il gruppo degli automorfismi interni quozientando il gruppo per il suo centralizzatore.
+\begin{highlight}
+    \begin{teo}
+    Per ogni gruppo $G$ vale $\Inn(G)\cong\faktor{G}{Z(G)}$. In particolare $G$ è abeliano se e solo se $\Inn(G)$ è banale.
+    \end{teo}
+\end{highlight}
+
+Un altro modo per estrarre informazioni dal gruppo è vedere quali insiemi non variano sotto l'applicazione di permutazioni. Un esempio immediato è quello dei sottogruppi normali, in quanto sono gli unici invarianti per automorfismi interni. Dunque ogni automorfismo interno può essere ristretto ad un automorfismo di un sottogruppo normale. 
+Possiamo generalizzare questa idea grazie ai gruppi caratteristici.
+
+\begin{nota}
+    Un sottogruppo $H$ di $G$ si dice \textbf{caratteristico} se è invariante per ogni automorfismo di $G$.
+\end{nota}
+
+Essere caratteristico è una condizione più forte di essere normale, infatti ogni caratteristico è invariante, in particolare, per automorfismi interni, dunque è normale.
+Dunque, allo stesso modo dei sottogruppi normali, ogni automorfismo del gruppo può essere ristretto ad un automorfismo del sottogruppo caratteristico.
+
+Inoltre, poichè gli automorfismi preservano l'ordine del gruppo, se $H$ è l'unico sottogruppo di un certo ordine allora è caratteristico.\footnote{Questo ragionamento è valido per ogni proprietà invariante per automorfismo.}
+
+Una semplice applicazione di questi risultati permette di ricavare $\Aut(\mathcal{S}_3)=\mathcal{S}_3$.
+
+\section{Azioni}
+
+Un altro strumento molto utile al nostro scopo è quello delle azioni.
+Possiamo cercare di ottenere informazioni su un insieme studiando come gli elementi di gruppo \emph{agiscono} sugli elementi di questo insieme.
+
+\begin{nota}
+    Un'\textbf{azione} di $G$ su $X$ è un omomorfismo $\varphi:G\to \mathcal{S}(X)$ definito come $\varphi(g)=\varphi_g$. Si può definire un'azione equivalentemente come $\varphi:G \times X \to X$ dove $(g,x)\mapsto \varphi_g(x)$. 
+    
+    In particolare, un'azione iniettiva è detta \textbf{fedele}.
+\end{nota}
+
+Si definisce una relazione di equivalenza su $X$ che mette in relazione elementi che possono essere ottenuti uno dall'altro tramite l'azione di un qualche elemento del gruppo. 
+\begin{nota}
+    L'\textbf{orbita} di un elemento $x$ è la sua classe di equivalenza, mentre il suo \textbf{stabilizzatore} è il sottogruppo degli elementi di $G$ che lasciano fisso $x$.
+\end{nota}
+
+Verificando che $g \Stab(x) \mapsto \varphi_g(x)$ è una bigezione si dimostra il seguente
+\begin{highlight}
+    \begin{prop}[Lemma Orbita--Stabilizzatore]
+        Sia $G$ un gruppo finito e $G$ un insieme. Allora $|G|=|\Orb(x)||\Stab(x)|$.  
+    \end{prop} 
+\end{highlight}
+
+Grazie alla quale si può esprirmere la cardinalità di $X$ in termini di elementi di $G$. Infatti ogni insieme è unione disgiunta delle sue classi di equivalenza, dunque dato un insieme di rappresentanti $\mathcal{R}$ si ha 
+$$
+    |X|=\sum_{x \in \mathcal{R}} \frac{|G|}{|\Stab(x)|}.
+$$
+
+Si può usare formula facendo agire $G$ su se stesso tramite coniugio per ricavare informazioni su $G$. In tal caso si parla di azione di coniugio, ossia un omomorfismo $\varphi:G\to \Inn(G)$ che associa ad ogni elemento il coniugio per quell'elemento.
+\begin{nota}
+    Le orbite si dicono \textbf{classi di coniugio} e sono indicate con $Cl(x)$. Lo stabilizzatore prende il nome di \textbf{centralizzatore} e si indica con $Z_G(x)$.
+\end{nota}
+Poiché $x \in Z(G)$ se e solo se $Z_G(x)=G$ e poichè $G$ è unione delle sue classi di coniugio, si ricava la seguente
+\begin{highlight}
+    \textbf{Formula delle classi di coniugio}
+    \begin{equation}\label{eq_formula_classi}
+        |G|=|Z(G)| +  \sum_{x \in \mathcal{R}\setminus Z(G)} \frac{|G|}{|Z_G(x)|}.
+    \end{equation}
+\end{highlight}
+
+Un'altra azione che ci tornerà utile è quella del coniugio sui sottogruppi, ossia si fa agire $G$ su $\{H\le G\}$ tramite coniugio. L'orbita di $H\le G$ è l'insieme dei coniugati di $H$ mentre lo stabilizzatore prende il nome di \textbf{normalizzatore}, indicato con $N_G(H)$.
+\subsection{Sui $p$-gruppi e sul Teorema di Cauchy}
+Vediamo ora alcune applicazione della formula \eqref{eq_formula_classi}. Delle applicazioni immediate sono ai $p$-gruppi.
+\begin{nota}
+    Un \textbf{$p$-gruppo} è un gruppo di ordine $p^n$ per qualche $p$ primo e $n \ge 1$.
+\end{nota}
+Grazie alla formula \eqref{eq_formula_classi} si ricava immediatamente che il centro di un gruppo finito è non banale e che ogni gruppo di ordine $p^2$ per qualche primo $p$ è abeliano.
+
+
+\begin{marginalcontent}{
+    \textbf{APPROFONDIMENTO}\\
+    Una tecnica di dimostrazione per molti risultati sui gruppi finiti presa da \cite[52-53]{machi07}.
+}
+
+\textbf{Tecnica di dimostrazione.}
+
+    La considerazione di sottogruppi e gruppi quoziente di gruppi \underline{finiti} permette di dimostrare molti teoremi tramite il principio di induzione. 
+    Questo può essere usato anche nella forma del principio del minimo. 
+    A questo proposito, sia $\mathcal{C}$ una classe di gruppi finiti caratterizzati da una qualche proprietà (essere abeliano, essere ciclico, avere ordine divisibile per qualche intero, ecc) e $T$ un teorema riguardante i gruppi appartenti a $\mathcal{C}$.
+    Se $T$ è falso, l'insieme $I$ dei naturali che sono ordini dei gruppi per cui $T$ è falso è non vuoto, dunque ammette minimo. 
+    Questo sarà l'ordine di un gruppo $G \in \mathcal{C}$ che sarà il \textit{minimo controesempio} al teorema.
+    Per tutti i gruppi in $\mathcal{C}$ di ordine minore di $|G|$ il teorema sarà quindi vero. 
+    Se si riesce a dimostrare che un suo sottogruppo proprio o un suo quoziente proprio appartengono a $\mathcal{C}$, dunque per questi $T$ è vero, e che da ciò segue che deve essere vero anche per $G$ avremo una contraddizione. 
+    Dunque non può esistere tale minimo e $T$ deve essere vero per ogni gruppo in $\mathcal{C}$. 
+    
+    Un esempio di questa tecnica è dato nella dimostrazione del teorema di Cauchy per gruppi abeliani.
+
+\end{marginalcontent}
+
+
+Un'altro risultato importante che segue dalla formula \eqref{eq_formula_classi} è il Teorema di Cauchy, che si dimostra assumendo già il teorema di Cauchy per gruppi abeliani. 
+\begin{highlight}
+    \begin{teo}[Teorema di Cauchy]
+    Sia $G$ un gruppo finito e $p$ un primo. Se $p\mid |G|$, allora $G$ ammette un elemento di ordine $p$. 
+    \end{teo}
+\end{highlight}
+Grazie a questo risultato si osserva anche che per i $p$-gruppi si inverte il Teorema di Lagrange. Infatti per ogni divisore dell'ordine del gruppo esiste un sottogruppo \textit{normale}, ossia ogni $p$-gruppo ammette una catena di sottogruppi normali di ordine $p^i$ per $1 \le i \le n$.
+
+\subsection{Teorema di Cayley}
+\begin{marginalcontent}[black]{\textbf{INTRODUZIONE}\\ Ripresa da \cite[76]{herstein}.
+}
+ Nelle loro prime applicazioni in matematica, i gruppi, proveniva e avevano la forma di un insieme di trasformazioni di un qualche oggetto matematico. 
+Infatti questi compravero maggiormente come gruppi di permutazioni. 
+Il matematico inglese Cayley osservo per primo che ogni gruppo si può realizzare come sottogruppo di $\mathcal{S}(A)$ per un opportuno $A$.
+\end{marginalcontent}
+
+\begin{highlight}
+    \begin{teo}[Cayley]
+        Ogni gruppo è isomorfo ad un sottogruppo di un gruppo di permutazioni. 
+        In particolare, se $|G|=n$ allora $G\cong H\le S_n$. 
+    \end{teo}
+\end{highlight}
+La dimostrazione consiste nel mostrare che la rappresentazione regolare a sinistra (o a destra) di $G$ è un'azione fedele. 
+\begin{nota}
+    La \textbf{rappresentazione regolare a sinistra di $G$} è un'azione fedele $\lambda:G\to \mathcal{S}(G)$ tale che $\lambda(g)=\lambda_g$ dove $\lambda_g(x)=gx$.
+\end{nota}
+Uno dei pregi di questa dimostrazione è la sua costruttività, possiamo infatti costruire una copia di $G$ tramite permutazioni.
+Infatti si può usare la notazione in cicli $\lambda_g=\ciclo{x, gx, g^2x, \cdots, g^{o(g)-1}x}$ per ogni permutazione degli elementi di $G$.
+
+\begin{marginalcontent}[myred]{\textbf{OSSERVAZIONE}\\ Ripresa da \cite[77]{herstein}, sulla poca economicità del teorema di Cayley.
+}
+Ora sappiamo che $G \hookrightarrow S_n$, tuttavia questa immersione non è molto \textit{economica}, infatti lo immmergiamo in un gruppo con $n!$ elementi, ossia $S_n$ è enorme in confronto a $G$. 
+Viene naturale chiedersi se esista un $S_m$ con $m<n$ in cui immergere $G$, risponderemo a questa domanda più avanti.
+\end{marginalcontent}
+
+
+\section{Il Gruppo Diedrale}
+Dedichiamo una sezione allo studio del gruppo diedrale e dei suoi sottogruppi.
+\begin{nota}
+    Il \textbf{gruppo diedrale} su $n$ lati, con $n\ge3$, è il gruppo delle isometrie di un poligono regolare di $n$ lati che manda i vertici in vertici. Per $n=2$ si definisce in maniera analoga come il gruppo delle isometrie che manda un segmento in se stesso.
+\end{nota}
+Poichè ogni isometria che fissa l'orgine può essere rappresentata con una matrice ortogonale si osserva che $D_n \hookrightarrow O_2$. 
+Indichiamo con $r$ una rotazione di $2\pi/n$ e con $s$ una simmetria rispetto ad un qualsiasi asse, ovviamente $o(r)=n$ e $o(s)=2$.
+Detto $\mathcal{R}$ il sottogruppo generato dalle rotazioni, questo si immerge in $SO_2$. 
+
+Al fine di determinare gli elementi di $D_n$ si studiano gli elementi di $\gen{r,s}$, mostrando che questo coincide proprio con $D_n$. 
+Si osserva dapprima che $r^k\neq sr^h$ per ogni $h,k$ interi, mostrando $\mathcal{R}, s \mathcal{R}$ sono classi diverse nel quoziente $D_n/\mathcal{R}$, in quanto $\ker\det|_{O_2}=SO_2$. 
+
+
+\subsection{Gruppi di permutazioni}
+
+Il teorema di Cayley giustifica un'approfondimento dei gruppi di permutazioni.
+
+\begin{marginalcontent}[black]
+    {\textbf{FORMALMENTE}\\
+        $\forall\sigma \in S_n$ e $|X|=n$ associamo l'azione $\varphi:\gen{\sigma}\hookrightarrow \mathcal{S}(X)$\\
+        definita come $\sigma\mapsto \sigma$.
+    }
+    Un modo di descrivere le permutazioni è quello di vederle come azioni su un insieme di $n$ elementi. In questo modo una permutazione è determinata da come partiziona in orbite l'insieme su cui agisce.
+\end{marginalcontent}
+Poichè le orbite determinano una permutazione, queste meritano una denominazione speciale.
+\begin{nota}
+    Si dice \textbf{ciclo} l'orbita di un elemento $x \in X$ e si indica come $\ciclo{x, \sigma(x), \cdots, \sigma^{o(\sigma)-1}(x)}$. 
+\end{nota}
+In generale una permutazione è composta da più cicli e può essere sempre scritta in modo unico come prodotto dei suoi cicli (disgiunti).
+La dimostrazione segue dal fatto che le orbite partizionano l'insieme e che cicli disgiunti commutano.
+
+Alcuni risultati tecnici ma utili e che vale la pena ricordare sono i seguenti:
+\begin{enumerate}
+    \item Il numero cicli di lunghezza $k$ su un insieme di $n$ elementi è $\displaystyle\binom{n}{k}\frac{k!}{k}$. 
+    \item Detto $\lambda_k$ il numero di cicli di lunghezza $k$, il numero di cicli che si fattorizzano come $\lambda_1+\dots+\lambda_n$ è $\displaystyle \prod_{k=1}^n\frac{1}{\lambda_k!} \prod_{j=0}^{\lambda_k}\binom{n-j}{k}\frac{k!}{k}$.
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}
+Se

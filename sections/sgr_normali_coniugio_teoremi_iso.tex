@@ -1,0 +1,210 @@
+\section{Sottogruppi normali, coniugio e teoremi di isomorfismo}
+In questa sezione stiamo seguendo i risultati e l'esposizione di \cite[\S2.1,\S2.2]{machi07}
+\subsection{Prodotto di sottogruppi}
+\begin{defin}
+Dai due sottoinsiemi $A,B$ di un gruppo $G$ diciamo \emph{prodotto} $A \cdot B$ l'insieme
+$$ 
+    A \cdot B = \{ab:a \in A, b \in B\}.
+$$ 
+\end{defin}
+In generale questo \textbf{è associativo}, dunque si può estendere la definizione al prodotto di $n$ sottoinsiemi. Tuttavia in generale \textbf{non è commutativo}, infatti: presi $A=\gen{\ciclo{1,2}}$ e $B=\gen{\ciclo{2,3}}$ in $S^3$ ho che $AB=\{1, \ciclo{1,2}, \ciclo{2,3}, \ciclo{1,2,3}\}\neq \{1, \ciclo{1,2}, \ciclo{2,3}, \ciclo{1,3,2}\}=BA$.
+
+Si può osservare anche come il prodotto sottogruppi non sia a sua volta un sottogruppo, infatti $|AB|=|BA|=4\nmid |S_3|$. Il seguente da una condizione necessaria e sufficiente affinché il prodotto di sottogruppi sia ancora un sottogruppo.
+
+\begin{teo}\label{teo_condizione_prodotto_è_sottogruppo}
+Siano $A,B\le G$. Allora $AB$ è un sottogruppo se e solo se $AB=BA$. 
+\end{teo}
+
+Il fatto che commutino mi garantisce la chiusura rispetto all'inverso, ossia che l'inverso  di un elemento $(kh)^{-1}=h^{-1}k^{-1}$ sia ancora scrivibile come $k'h'$.
+
+Questo fatto è vero più in generale per spazi vettoriali, anelli e altre strutture algebriche. Tuttavia, in casi come quello della somma di sottospazi $V+W$, dove il gruppo additivo $(\mathbb{K}, +)$ è abeliano, questa proprietà passa inosservata.
+
+\begin{marginalcontent}[myblue]{
+    \textbf{IDEA}\\
+    Mostrare che $Hhk \mapsto H\cap K k$\\ è una biiezione. 
+}
+\begin{teo}\label{teo_card_prod}
+Siano $H,K\le G$. Il numero dei laterali di $H$ contenuti in $HK$ è uguale al numero di laterali di $H \cap K$ contenuti in $K$, ossia
+$$ 
+    \ind{HK}{H}=\ind{K}{H\cap K}.
+$$ 
+In particolare, se $HK$ è finito,
+\begin{equation}\label{eq_card_prod}
+    |HK|=\frac{|H||K|}{|H\cap K|}.
+\end{equation}
+\end{teo}
+\end{marginalcontent}
+La cardinalità dell'intersezione $H\cap K$ ci dice \textit{quante volte ogni elemento è ripetuto} nel prodotto $HK$, ossia il numero di modi in cui un elemento di $HK$ può essere scritto come prodotto di un elemento di $H$ per uno di $K$. 
+In altre parole $g=hk$ può essere scritto come $g=(hx)(x^{-1}k)$ per ogni $x\in H\cap K$. Inoltre la \eqref{eq_card_prod} ricorda $mcm(a,b)=\frac{a \cdot b}{(a,b)}$.
+
+\begin{teo}\label{teo_griglia}
+Siano $H,K \le G$ con $G$ finito tali che $\ind{G}{H},\ind{G}{K}$ sono coprimi. Allora $G=HK$ e $\ind{G}{H\cap K}=\ind{G}{H}\ind{G}{K}$.   
+\end{teo}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.65]{diagram1}
+    \caption{Interpretazione geometrica del Teorema \ref{teo_griglia}, $H$ e $K$ suddividono in una griglia $G$.}
+\end{figure}
+
+\subsection{Sottogruppi normali e gruppi quoziente}
+Abbiamo definito il prodotto tra insiemi e i laterali (come prodotto tra sottogruppo e singoletto), ora vogliamo capire quando questo prodotto è chiuso rispetto all'insieme dei laterali. 
+
+In generale, dati $a,b \in G$ e $H \le G$  vale sempre $ab H \subset aH\cdot bH$, osserviamo che l'inclusione opposta è soddisfatta se e solo se per ogni $h \in H$ e $a \in G$ esiste $h' \in H$ tale che 
+\begin{equation}\label{eq_norm_1}
+    ah=h'a.
+\end{equation}
+Osserviamo che le seguenti condizione sono tutte equivalenti alla \eqref{eq_norm_1}:
+\begin{enumerate}
+    \item $aH=Ha$ per ogni $a \in G$.
+    \item $a^{-1}Ha = H$ per ogni $a \in G$.
+    \item $H$ è invariante per coniugio.
+    \item $xy \in H\implies yx \in H$ per ogni $x,y \in G$.  
+\end{enumerate}
+In particolare se vale una di queste condizioni allora l'insieme dei laterali è un gruppo rispetto 
+\begin{equation}\label{eq_prodotto_laterali}
+    Ha\cdot Hb = Hab,
+\end{equation}
+ossia il prodotto tra insiemi definito nella sezione precedente, e tale sottogruppo $H$ è detto \textit{normale} in $G$. Diamo ora alcuni risultati sui sottogruppi normali.
+
+\begin{lemma}[I sottogruppi normali permutano con altri sottogruppi]\label{lemma_sgr_normali_permutano}
+Sia $H\trianglelefteq G$ e $K\le G$. Allora $HK=KH$.
+\end{lemma}
+Una conserguenza diretta di questo lemma è che il prodotto di un sottogruppo normale per un altro sottogruppo è sempre un sottogruppo (si usa il Teorema \ref{teo_condizione_prodotto_è_sottogruppo}). 
+
+\begin{lemma}[Il prodotto e l'intersezione di sottogruppi normali è normale]
+Siano $H,K\trianglelefteq G$. Allora $HK\trianglelefteq G$ e $H\cap K\trianglelefteq G$. 
+\end{lemma}
+Dall'associatività del prodotto segue che il prodotto finito di sottogruppi normali è normale.
+
+\begin{lemma}[La normalità si preserva per automorfismo]
+Sia $\alpha$ un automorfismo di $G$ e $H\trianglelefteq G$. Allora $a^{-1}\alpha(H)a=\alpha(H)$  
+\end{lemma}
+
+\begin{esempio}[La normalità non è transitiva]
+Se $H \trianglelefteq K, K\trianglelefteq G$ non vale necessariamente $H\trianglelefteq G$, infatti basta considerare $\gen{\ciclo{1 2}}\trianglelefteq V$, $V \trianglelefteq S_4$ e $\gen{\ciclo{1 2}} \ntrianglelefteq S_4$.
+\end{esempio}
+
+\begin{marginalcontent}[myblue]{
+    \textbf{IDEA:}\\
+    Sfruttare l'unicità della scrittura garantita dal Teorema \ref{teo_card_prod}
+}
+    \begin{teo}
+    [Se due sottogruppi normali hanno intersezione banale allora commutano elemento per elemento.] Siano $H,K \trianglelefteq G$ tali che $H\cap K = \{1\}$. Allora $hk=kh$ per ogni $h \in H$ e $k \in  K$.    
+    \end{teo}
+\end{marginalcontent}
+
+Vediamo che relazione esiste tra i sottogruppi di un gruppo e quelli del suo quoziente
+
+\begin{teo}[Teorema di Corrispondenza]
+Dato un gruppo $G$ e $N\trianglelefteq G $, esiste una corrispondenza biunivoca $\alpha$ tra i sottogruppi di $G$ contenenti $N$ e i sottogruppi di $G/N$ tale che $H\xmapsto{\alpha}H/G$. 
+In particolare questa preserva l'indice e la normalità dei sottogruppi.
+\end{teo}
+
+La prima parte della dimostrazione di questo teorema mostra dapprima come l'unione dei laterali $S=\{N, Na, Nb, \dots\}$ di un sottogruppo di $G/N$ formi un sottogruppo di $G$ contenente $N$; successivamente mostra come dato un sottogruppo $K$ di $G$ contenente $N$ questo rende l'insieme dei laterali $\{N, Nk_1, Nk_2, \dots\}$ un sottogruppo, ossia determina $K/N\le G/N$.\smallskip
+
+Tuttavia $S=\{N, Nk_1, Nk_2, \dots\}$ è un sottogruppo anche se $K$ non contiene $N$\footnote{infatti la chiusura rispetto all'operazione e all'inverso segue direttamente dal fatto che $K$ sia un sottogruppo.}, ed $S$ è semplicemente l'insieme dei laterali di $N$ in $G$ che contiene elementi di $K$. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=1]{lateraliKN}
+    \caption{L'insieme dei laterali di $N$ che contengono elementi di $K$ ricropre e partiziona un insieme più grande di $K$, ossia $KN$.}
+\end{figure}
+
+L'unione dei laterali in $S$ è più grande di $K$, tuttavia deve essere contenuta nel prodotto $NK$, in particolare è proprio $NK$\footnote{infatti questo è un sottgruppo dalla normalità di $N$ (per quanto osservato dopo il Lemma \ref{lemma_sgr_normali_permutano})}. Dunque $S$ ne è una sua partizione, in particolare $S=NK/N$, ossia bastano gli elementi di $K$ per generare tutti i laterali di $N$ dentro $NK$.
+
+\subsubsection{Breve parentesi sugli omomorfismi}
+Se $N \trianglelefteq G$ e $G/N$ è dotato dell'operazione \eqref{eq_prodotto_laterali} allora l'applicazione $\pi:G\to G/N$ tale che $g \mapsto gN$ gode della proprietà $\pi(g_1)\pi(g_2)=\pi(g_1g_2)$. 
+
+\begin{defin}[Omomorfismo] Dati due gruppi $G,F$ diciamo che $\varphi:G\to F$ è un \textit{omomorfismo} se $\varphi(gg')=\varphi(g)\varphi(g')$. 
+Si dice \textit{nucleo} di $\varphi$ l'insieme $\ker\varphi=\{g \in G: \varphi(g)=1_F\}$. 
+\end{defin}
+Elenchiamo alcune proprietà degli omomorfismi, se $\varphi:G\to F$ è un omomorfismo allora:
+\begin{enumerate}
+    \item $\varphi(1_G)=\varphi(1_F)$.
+    \item $\varphi(g^{-1})=\varphi(g)^{-1}$ per ogni $g$ in $G$.
+    \item $\ker \varphi\trianglelefteq G$.
+    \item $\Imm\varphi \le F$.
+\end{enumerate}
+L'applicazione $\pi$ introdotta sopra è un omomorfismo e si chiama \textit{omomorfismo canonico}. È interessante notare come, dato $N\trianglelefteq G$, allora l'operazione \eqref{eq_prodotto_laterali} \textbf{è l'unica} operazione tra i laterali di $H$ che rende $\pi$ un omomorfismo. 
+Valgono i tre seguenti teoremi, detti \textit{teoremi di isomorfimo}:
+\begin{teo}[Primo Teorema di Isomorfismo]
+Siano $G,F$ gruppi e $\varphi:G\to F$ un omomorfismo. 
+Allora $\faktor{G}{\ker \varphi}\cong \Imm \varphi$. 
+\end{teo} 
+da questo segue immediatamente che tutti e soli i gruppi isomorfi ad un gruppo $G$ sono, a meno di isomorfismi, i gruppi quoziente $G/N$, dove $N$ è il nucleo di un qualunque sottogruppo normale a $G$. Ogni sottogruppo normale di $G$ è il nucleo di qualche omomorfismo.
+\begin{teo}[Secondo Teorema di Isomorfismo]
+Siano $H\le G$ ed $N\trianglelefteq G$. Allora $H\cap N\trianglelefteq H$ e $NH/N\cong H/H\cap N$. 
+\end{teo}
+
+\begin{teo}[Terzo Teorema di Isomorfismo]
+Siano $H,K\trianglelefteq G$ e $K \subset H$. Allora $H/K\trianglelefteq G/K $ e vale $\faktor{G/K}{H/K}\cong G/H$.
+\end{teo}
+
+Vediamo ora alcuni risultati molto utili per distinguere gruppi non isomorfi tra loro.
+\begin{teo}
+Sia $\varphi:G\to F$ un omomorfismo e $g \in G$ con $o(g)$ finito. Allora $o(\varphi(g))\mid o(g)$. 
+\end{teo}
+Una semplice applicazione di questo teorema alla proiezione canonica da il seguente
+\begin{corollario}
+Sia $G$ un gruppo finito e $N\trianglelefteq G$. Allora l'ordine di un laterale di $N$ in $G$ come elemento del quoziente divide l'ordine di ogni elemento della classe. 
+\end{corollario}
+L'ordine di una classe può dividere propriamente l'ordine di ogni suo elemento. Ad esempio nel gruppo dei quaternioni $G/\gen{i}=\{j\gen{i}, \gen{i}\}$ ha ogni classe laterale di ordine $2$, tuttavia gli elementi di $j\gen{i}=\{k,-k,j,-j\}$ hanno tutti ordine $4$.
+
+\subsubsection{Qualche esercizietto e nozioncine utili}
+    Inserisco qui qualche esercizio che mi è piaciuto o che ho trovato utile e voglio ricordare.
+\begin{esercizio}[{\cite[p.52, Esercizio 2]{machi07}}]
+    Sia $K\trianglelefteq G$ di ordine coprimo con l'indice in un gruppo finito $G$, allora è l'unico del suo ordine.
+\end{esercizio}
+\begin{proof}
+    Se $H$ è un sottogruppo di ordine $|K|$, allora $|H|,|G/K|$ sono coprimi.
+    Inoltre $HK\le G$ poiché $K$ normale, dunque dal teorema di corrispondenza $HK/K\le G/K$ dunque $|HK/K|\mid |G/K|$.
+    Per il Teorema \ref{teo_card_prod} si ha $|H/H\cap K|\mid |G/K|$, da cui $|H|\mid |G/K||H\cap K|$, ma $|H|$ coprimo con $|G/K|$, per cui $|H|\mid |H\cap K|$, dunque $H=H\cap K$ da cui $H=K$.
+\end{proof}
+
+
+\begin{esercizio}[{\cite[p.52, Esercizio 6]{machi07}}]
+    Se $G$ è un gruppo ciclico finito di ordine divisibile per un primo $p$, allora ammette $|G|/p$ elementi che sono potenze $p$-esime.
+\end{esercizio}
+\begin{proof}
+    Se $G=\gen{a}$, allora $|G|=o(a)=m\cdot p$. 
+    Dunque $a^p, a^{2p}, a^{3p}, \dots, a^{mp}$ sono $m=|G|/p$ potenze $p$-esime tutte distinte, infatti dati $1\le k \le n \le m$ ho che $a^{np}=a^{kp}\iff a^{(n-k)p}=1_G\iff n=k$.
+    \footnote{quest'ultima implicazione è dovuta alla minimalità di $o(a)$, infatti $0\le (n-k)p \le (m-1)p < mp = o(a)$, dunque l'unico modo affinchè $a^{(n-k)p}$ sia $1_G$ è che $n=k$} 
+    Inoltre ogni potenza $p$-esima deve coincidere con una di queste, infatti $g^p=a^{rp}=a^{(qm+k)p}=a^{kp}$ per $0\le k < m$.   
+\end{proof}
+
+\begin{esercizio}[{\cite[p.52, Esercizio 8]{machi07}}]
+    Sia $G$ finito e siano $H,K\trianglelefteq G$ distinti con indici uguali ad un primo $p$ tali che $H\cap K=\{1\}$. Allora $|G|=p^2$ e non è ciclico.
+\end{esercizio}
+\begin{proof}
+    Per ipotesi $p|H|=|G|=p|K|$ da cui $|H|=|K|$. Poiché $K\cap H=\{1\}$ segue $|HK|=|H||K|= |H|^2$. Ma $HK\le G$, dunque $|H|^2\mid|G|=|G/H||H|$, quindi $|H|\mid p$, per cui $|H|=p$ e $|G|=p^2$. Se $G$ fosse ciclico $H=K$ ma per ipotesi non può accadere.
+\end{proof}
+
+\begin{esercizio}[{\cite[p.52, Esercizio 9]{machi07}}]
+    Siano $A,B\le G$ e $H\trianglelefteq G$ tale che $H\subset A\cap B$. Se $(A/H)(B/H)\le G/H$ allora $AB\le G$ e $(A/H)(B/H)=AB/H$.  
+\end{esercizio}
+\begin{proof}
+    Sia $K/H = (A/H)(B/H)$, mostriamo che $K=AB$. Poichè $A/H,B/H\subset K/H$ dal teorema di corrispondenza si ha $AB\subset K$, allora preso $k \in K$, si ha $kH=(aH)(bH)=abH$, dunque $k=a(bh'h^{-1})=ab'\in AB$, da cui la tesi.  
+\end{proof}
+
+
+\begin{marginalcontent}[myred][3pt]{
+    \textbf{APPROFONDIMENTO}\\
+    Una tecnica di dimostrazione per molti risultati sui gruppi finiti presa da \cite[52-53]{machi07}.
+}
+
+\textbf{Tecnica di dimostrazione.}
+
+La considerazione di sottogruppi e gruppi quoziente di gruppi \underline{finiti} permette di dimostrare molti teoremi tramite il principio di induzione. 
+Questo può essere usato anche nella forma del principio del minimo. 
+A questo proposito, sia $\mathcal{C}$ una classe di gruppi finiti caratterizzati da una qualche proprietà (essere abeliano, essere ciclico, avere ordine divisibile per qualche intero, ecc) e $T$ un teorema riguardante i gruppi appartenti a $\mathcal{C}$.
+Se $T$ è falso, l'insieme $I$ dei naturali che sono ordini dei gruppi per cui $T$ è falso è non vuoto, dunque ammette minimo. 
+Questo sarà l'ordine di un gruppo $G \in \mathcal{C}$ che sarà il \textit{minimo controesempio} al teorema.
+Per tutti i gruppi in $\mathcal{C}$ di ordine minore di $|G|$ il teorema sarà quindi vero. 
+Se si riesce a dimostrare che un suo sottogruppo proprio o un suo quoziente proprio appartengono a $\mathcal{C}$, dunque per questi $T$ è vero, e che da ciò segue che deve essere vero anche per $G$ avremo una contraddizione. 
+Dunque non può esistere tale minimo e $T$ deve essere vero per ogni gruppo in $\mathcal{C}$. 
+
+\end{marginalcontent}
+
+Un esempio di questa tecnica è dato nella dimostrazione del teorema di Cauchy per gruppi abeliani.
+
