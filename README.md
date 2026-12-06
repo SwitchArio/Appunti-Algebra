@@ -1,49 +1,11 @@
-# GitHub & VS Code Setup Guide
+# Appunti di Algebra 1
 
-1. [Extensions & GitHub Auth](#extensions--github-authentication)
-2. [Workflow](#workflow)
+Per la costruzione di questi appunti sto seguendo diversi testi e dispende complementari tra loro, seguendoli nell'ordine che ritengo più opportuno. Di seguito elenco le fonti:
 
-## Extensions & GitHub Authentication
+- _Appunti Algebra 1_ e _Complementi di Algebra 1_, [Diego Monaco](https://github.com/diego-unipi/Algebra-1)
+- _Gruppi: Una introduzione a idee e metodi della teoria dei gruppi_ di Machi, Springer
+- _Algebra_ di Herstein I. N., Editori Riuniti
 
-### Required Extensions
+Ho cercato di integrare anche con diverse immagini che rispecchiano la mia intuizione (forse) errata dei contenuti. Tutto ciò che ho scritto è una personale rielaborazione di appunti, dispense citati sopra (e non). Se volete siete liberi di usarle, ma fatevo a vostro rischio e pericolo.
 
-Before starting, make sure you have installed the following extensions in Visual Studio Code:
-
-*   **Remote Repositories**
-*   **GitHub Pull Requests and Issues**
-*   **GitHub Repositories**
-
-### GitHub Authentication
-
-To authenticate your GitHub account in VS Code:
-
-1. Click the **`> <`** icon in the bottom-left corner of VS Code.
-2. Select **Open Remote Repository**.
-3. Follow the on-screen prompts to complete authentication.
-
-## Workflow
-
-### Templates
-
-You can connect any repository you prefer. To follow this specific workflow:
-
-1. Create your template repository on GitHub.
-2. Generate a new repository from your template by clicking **Use this template** > **Create a new repository**.
-3. When selecting which repository to link in VS Code, choose the newly created repository.
-
-### Connecting a Local Folder to an Existing Repository
-
-1. Open the local folder in VS Code and mark it as a **Trusted Folder** when prompted.
-2. Open the **Source Control** view from the left sidebar (or via `View` > `Source Control`).
-3. Click **Initialize Repository**.
-4. In the Source Control panel, navigate to `Repositories` > `[Folder Name]` > `...` (More Actions) > `Remote` > `Add Remote...` > `From GitHub`.
-5. Select your target repository (see 3. in Templates) and name the remote `origin`.
-
-If the repository was **empty**
-
-6. Commit and push your changes (the default branch will be set to `main`).
-
-Otherwise
-
-6. Fetch and Pull.
-
+In caso di errori vi sarei molto grato se me li segnalaste su a.arielli@studenti.unipi.it .
