@@ -1,0 +1,19 @@
+% https://q.uiver.app/#q=WzAsNixbMSwyLCIoMVxcOzMpIl0sWzMsMiwiKDJcXDszKSJdLFsyLDEsIigxXFw7MikiXSxbMCwzLCIoMVxcOzNcXDsyKSJdLFs0LDMsIigxXFw7MlxcOzMpIl0sWzIsMCwiZSJdLFszLDAsIiIsMSx7ImN1cnZlIjoxfV0sWzAsMywiIiwxLHsiY3VydmUiOjF9XSxbMiwwLCIiLDIseyJjdXJ2ZSI6MX1dLFswLDEsIiIsMix7ImN1cnZlIjoxfV0sWzEsNCwiIiwxLHsiY3VydmUiOjF9XSxbNCwxLCIiLDEseyJjdXJ2ZSI6MX1dLFs0LDMsIiIsMCx7ImN1cnZlIjotMn1dLFsxLDIsIiIsMix7ImN1cnZlIjoxfV0sWzUsMiwiIiwxLHsiY3VydmUiOjF9XSxbMiw1LCIiLDEseyJjdXJ2ZSI6MX1dLFszLDUsIiIsMCx7ImN1cnZlIjotNH1dLFs1LDQsIiIsMCx7ImN1cnZlIjotNH1dXQ==
+\begin{tikzcd} %, row sep={1.2cm, between origins}]
+	&& e && \\
+	&& {(1\;2)} \\
+	& {(1\;3)} && {(2\;3)} \\
+	{(1\;3\;2)} &&&& {(1\;2\;3)}
+	\arrow[curve={height=6pt}, from=1-3, to=2-3]
+	\arrow[curve={height=-24pt}, from=1-3, to=4-5]
+	\arrow[curve={height=6pt}, from=2-3, to=1-3]
+	\arrow[curve={height=6pt}, from=2-3, to=3-2]
+	\arrow[curve={height=6pt}, from=3-2, to=3-4]
+	\arrow[curve={height=6pt}, from=3-2, to=4-1]
+	\arrow[curve={height=6pt}, from=3-4, to=2-3]
+	\arrow[curve={height=6pt}, from=3-4, to=4-5]
+	\arrow[curve={height=-24pt}, from=4-1, to=1-3]
+	\arrow[curve={height=6pt}, from=4-1, to=3-2]
+	\arrow[curve={height=6pt}, from=4-5, to=3-4]
+	\arrow[curve={height=-12pt}, from=4-5, to=4-1]
+\end{tikzcd}

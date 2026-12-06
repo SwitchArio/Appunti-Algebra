@@ -1,5 +1,206 @@
 \chapter{Gruppi importanti}
 
+\section{Gruppo diedrale}
+\begin{defin}[Gruppo diedrale]
+Per $n\ge 3$ si può considerare un poligono regolare di $n$ lati. Si definisce \textit{gruppo diedrale} su $n$ vertici, detto $D_n$, come il gruppo delle isometrie\footnote{In particolare queste isometrie sono lineari in quanto fissano l'origine.} di $\mathbb{R}^2$ che fissano il poligono, cioè che mandano i vertici in se stessi.
+Per $n=2$ invece si definisce $D_2$ come il gruppo delle isometrie che mandano un segmento in se stesso.
+\end{defin}
+
+È facile osservare che $D_n$ è un gruppo, infatti l'identità è un isometria che fissa i vertici, la composizione di isometrie è ancora un isometria e un'isometria ammette sempre un'inversa, che è a sua volta un'isometria.
+In particolare da ciò possiamo osservare che 
+
+\begin{lemma}[$D_n$ si immerge in $O_2$]
+Per ogni $n>1$ si ha $D_n\hookrightarrow O_2$.
+\end{lemma}
+
+Dove $O_2$ rappresenta l'insieme delle matrici $\mathbb{R}^{2\times 2}$  ortogonali $M^TM=MM^T=I_2$.\footnote{In particolare queste matrici sono invertibili, infatti per Binet $(\det M)^2 = \det (M M^T) =  \det I_2 = 1$, dunque $\det M = \pm 1$, da cui segue l'invertibilità.}.
+Osserviamo che rotazioni\footnote{si prende per convezione rotazioni antiorarie per angoli positivi e orarie per angoli negativi.} di angolo $2 \pi/n$ e simmetrie rispetto ad un asse (di simmetria) sono elementi di $D_n$.\smallskip
+
+Indichiamo con $r$ una rotazione di $2 \pi / n$ ed $s$ una simmetria rispetto ad un asse fissato, è immediato osservare che $o(r)=n$ e $o(s)=2$.
+Indichiamo con $\mathcal{R}$ il sottogruppo delle rotazioni generato da $r$, ossia $\mathcal{R}=\gen{r}$. È immediato osservare che ogni rotazione $r'=2k \pi/n = r^k$, dunque $\mathcal{R}$ contiene tutte le rotazioni di $D_n$.
+
+\begin{lemma}[$\mathcal{R}$ si immerge in $SO_2$.]
+Il sottogruppo delle rotazioni $\mathcal{R}$ si immerge nel gruppo delle matrici ortogonali speciali $SO_2$.
+\end{lemma}
+\begin{proof}
+    Basta osservare che ogni $r \in \mathcal{R}$ è rappresentato con una matrice della forma 
+    \begin{equation}\label{eq_matrice_rotazione_diedrali}
+        \begin{pmatrix}
+        \cos(\theta) & -\sin(\theta)\\ \sin(\theta) & \cos(\theta)
+        \end{pmatrix},
+    \end{equation}
+    dunque il determinante è $1$ per ogni $\theta$.
+\end{proof}
+
+Vogliamo studiare $D_n$, classificarne i sottogruppi, capire come sono fatti i suoi elementi e studiarne le proprietà. 
+
+\subsection{Cardinalità, generatori e immersione in $S_n$}
+Iniziamo con lo studiare il sottogruppo $\gen{r,s}$, si vede che $\mathcal{R}\le\gen{r,s}$ e che contiene tutti gli elementi della forma $sr^k, sr^ks, sr^ksr^h,$ e così via. 
+Quello che vorremo fare è mostrare che $D_n$ è generato da $r,s$. Iniziamo vedendo alcuni risultati preliminari.
+
+\begin{lemma}\label{lemma_rk_srh_distinti}
+$r^k\neq sr^h$ per ogni $h,k \in \mathbb{Z}$ 
+\end{lemma}
+\begin{proof}
+    Prendiamo come base di $\mathbb{R}^2$ un vettore $v_1$ giacente sull'asse di simmetria di $s$ e un vettore $v_2$ perpendicolare ad esso, $s$ si rappresenta come la matrice $$\begin{pmatrix}1&0\\0&-1\end{pmatrix},$$
+    dunque $\det s = -1$. Poichè le rotazioni sono della forma \eqref{eq_matrice_rotazione_diedrali}, si ha $\det r = 1$. Osserviamo quindi che $\ker\det = SO_2$, dunque $\faktor{O_2}{SO_2}\cong\{\pm 1\}$, per cui esistono solo due classi laterali. Poichè $\mathcal{R}$ si immerge in $SO_2$, ogni simmetria $sr^h$ si identifica con un elemento di $sSO_2\neq SO_2$.
+\end{proof}
+
+\begin{lemma}\label{lemma_relazione_diedrali}
+Per ogni rotazione $r$ e simmetria $s$ vale la relazione
+\begin{equation}\label{eq_relazione_diedrali}
+    srs^{-1}=r^{-1}
+\end{equation}
+\end{lemma}
+\begin{proof}
+    Senza perdita di generalità possiamo identificare $r,s$ come segue
+    $$ 
+        r=\begin{pmatrix} \cos(2 \pi / n) & -\sin(2 \pi / n)\\ \sin(2 \pi / n) & \cos(2 \pi / n) \end{pmatrix},\quad s = \begin{pmatrix}-1&0\\0&1\end{pmatrix}
+    $$
+    Si ottiene immediatamente che 
+    \begin{align*}
+        srs^{-1}&=\begin{pmatrix}-1&0\\0&1\end{pmatrix}\begin{pmatrix} \cos(2 \pi / n) & -\sin(2 \pi / n)\\ \sin(2 \pi / n) & \cos(2 \pi / n) \end{pmatrix}\begin{pmatrix}-1&0\\0&1\end{pmatrix}=\\
+        &=
+        \begin{pmatrix} -\cos(2 \pi / n) & \sin(2 \pi / n)\\ \sin(2 \pi / n) & \cos(2 \pi / n) 
+        \end{pmatrix}\begin{pmatrix}-1&0\\0&1\end{pmatrix}=\\
+        &=\begin{pmatrix} \cos(2 \pi / n) & \sin(2 \pi / n)\\ -\sin(2 \pi / n) & \cos(2 \pi / n) \end{pmatrix}
+    \end{align*}
+    Che corrisponde ad una rotazione di $-2 \pi/n$.
+\end{proof}
+
+Grazie ai Lemmi \ref{lemma_relazione_diedrali} e \ref{lemma_rk_srh_distinti} ora possiamo osservare che gli elementi di $D_n$ sono della forma $r^k$ o $sr^h$ per $k,h \in \mathbb{Z}$. Infatti, ogni elemento del tipo $sr^{m_0}sr^{m_1}\dots$ può essere ricondotto ad una delle due forme precedenti tramite la relazione appena dimostrata.
+La relazione \eqref{eq_relazione_diedrali} ha anche un'ottima interpretazione geometrica.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.375]{disegno.pdf}
+    \caption{Esempio della relazione \eqref{eq_relazione_diedrali} nel caso di un triangolo regolare.}
+\end{figure}
+
+Considerando $D_n$ come gruppo di permutazioni degli $n$ vertici del poligono si può osservare che è isomorfo ad un sottogruppo di $S_n$. In virtù di questa osservazione dimostriamo il seguente
+
+\begin{prop}[Cardinalità del gruppo diedrale]
+Se $n\ge 3$, allora $|D_n|=2n$.
+\end{prop}
+\begin{proof}
+    Numeriamo ciclicamente con $1,2,\dots,n$ i vertici del poligono regolare di $n$ lati.
+    Osserviamo che fissato un vertice $1$ un elemento $g \in D_n$ porta questo vertice in $g(1)$, poichè $g$ è un isometria, dunque conserva le distanze tra punti, deve portare lati in lati, per cui $g$ manda vertici consecutivi in vertici consecutivi. 
+
+    Per cui fissato $g(1)$, deve essere $g(2)=g(1)\pm 1 \mod n$, tutti gli altri $g(k)$ per $k \in {3,\dots, n}$ sono determinati da $g(1)$ e $g(2)$. Avendo $2$ modi per ogni scelta di $g(1)$, ho al più $2n$ modi di determinare $g$, ossia $|D_n|\le 2n$. 
+
+    Abbiamo visto che gli elementi di $D_n$ sono necessariamente della forma $r^k$ oppure $sr^h$ e che queste due forme sono distinte per ogni $h,k$ interi. 
+    Ora poichè $r^k$ sono elementi del sottogruppo ciclico $\mathcal{R}$ devono essere tutti distinti. Inoltre $sr^h=sr^j\iff r^h=r^j\iff h=j \mod n$, dunque anche gli elementi di questa forma sono tutti distinti, per cui $D_n$ deve avere almeno $2n$ elementi, questo conclude la dimostrazione.
+\end{proof}
+
+\begin{corollario}
+Il gruppo diedrale $D_n$ è generato da $r$ ed $s$, ossia $D_n=\gen{r,s}$.
+In particolare gli elementi distinti di $D_n$ sono tutti gli $r^k$ e $sr^h$ per $0\le h,k < n$.
+\end{corollario}
+
+Possiamo osservare che il risultato è valido anche per $n=2$, ma con motivazioni differenti. Se consideriamo un segmento congiungente $(-1,0)$ e $(1,0)$ in $\mathbb{R}^2$ ed $e_1,e_2$ gli elementi della base canonica le simmetrie sono $4$, infatti $e_1$ può essere mappato in $\pm e_1$, stessa cosa per $e_2$. Queste corrispondono alle simmetrie rispetto agli assi $x$ ed $y$, e sono anche isometrie, dunque $D_2$ ha $4$ elementi e non è ciclico.\smallskip
+
+Torniamo un momento sul legame tra $D_n$ e $S_n$, come abbiamo visto prima possiamo considerare $D_n$ come un gruppo di permutazioni dei vertici del poligono, ossia le isometrie di $D_n$ possono essere associate iniettivamente alle permutazioni su $n$ elementi. Per cui \textbf{$D_n$ si immerge in $S_n$}, poichè per $n>3$ si ha $n! > 2n$ segue che \textit{$D_3$ è l'unico gruppo diedrale isomorfo al gruppo simmetrico in cui si immerge}, ossia $S_3$.  
+
+\begin{figure}[H]
+    \centering
+    \tikzcdset{every diagram/.append style={
+        column sep={4.3em, between origins},
+        row sep={4.3em, between origins}
+    }}
+    \scalebox{0.7}{\input{quiver_diagrams/D3.tex}}
+    \hspace{0.05\textwidth}
+    \scalebox{0.7}{\input{quiver_diagrams/S3.tex}}
+    \caption{Diagramma di Cayley di $D_3$ (a sinistra) e di $S_3$ (a destra).}
+\end{figure}
+
+Vediamo ora un ulteriore esempio di questa immersione. 
+\begin{esempio}[Immersione di $D_5$ in $S_5$]
+Siano $\sigma=\ciclo{1,2,3,4,5}$ e $\tau=\ciclo{2,5}\ciclo{3,4}$ elementi di $S_5$ e si consideri il sottogruppo $H=\gen{\sigma,\tau}$ di $S_5$.
+Osserviamo che 
+\begin{equation}\label{eq_esempio_immersione_D5S5}
+    \tau \sigma \tau^{-1} = \ciclo{1,5,4,3,2}=\sigma^{-1}.
+\end{equation}
+Questa relazione già suggerisce il legame tra $D_5$ ed $H$. Inoltre, poiché $o(\sigma)=5$ e $o(\tau)=2$, il sottogruppo $H$ soddisfa tutte le relazioni di $D_5$ ed è quindi isomorfo ad un suo quoziente\footnote{L'assegnazione $r \mapsto \sigma$ e $s \mapsto \tau$ rispetta tutte le relazioni di $D_5$, ossia l'estensione garantita dalla proprietà universale dei gruppi liberi $\varphi:F(r,s)\to H$ verifica $\{r^5,s^2,srs^{-1}r\}\subset\ker \varphi$. 
+Dunque induce un omomorfismo $\Phi:D_5\cong\pres{r,s}{r^5,s^2,srs^{-1}=r^{-1}}\to H$. 
+Dal primo teorema di isomorfismo $H$ è isomorfo ad un quoziente di $D_5$.}.
+Dalla \eqref{eq_esempio_immersione_D5S5} segue che $\gen{\sigma}\gen{\tau}=\gen{\tau}\gen{\sigma}$, dunque, per il Teorema \ref{teo_condizione_prodotto_è_sottogruppo}, deve essere $\gen{\sigma}\gen{\tau}\le H$ dunque\footnote{Per minimalità di $\gen{\sigma,\tau}$ si ha $\gen{\sigma,\tau}\subset\gen{\sigma}\gen{\tau}$, l'altra inclusione è ovvia per chiusura dell'operazione.} $H=\gen{\sigma}\gen{\tau}$.
+Dal momento che $\gen{\sigma}\cap\gen{\tau}$ è banale, vale $|H|=|\gen{\sigma}||\gen{\tau}|=5 \cdot 2 = 10 = |D_5|$. \smallskip
+
+Dunque $H$ è in particolare isomorfo a $D_5$ stesso. Infatti l'assegnazione $r \mapsto \sigma$ e $s \mapsto \tau$ rappresenta l'immersione naturale di $D_5$ in $S_5$, come rappresenta la seguente figura
+
+\begin{figure}[H]
+    \centering
+    \tikzcdset{every diagram/.append style={
+        column sep={3em, between origins},
+        row sep={3em, between origins}
+    }}
+    \scalebox{0.7}{\input{quiver_diagrams/D5.tex}}
+    \hspace{0.05\textwidth}
+    \scalebox{1.1}{\input{quiver_diagrams/D5inS5.tex}}
+    \caption{Diagramma di Cayley di $D_5$ (a sinistra) e la sua interpretazione immersione in $S_5$ (a destra).}
+\end{figure}
+\end{esempio}
+
+
+\subsection{Sottogruppi}
+Studiamo ora i sottogruppi del gruppo diedrale. 
+\nota[myred][0pt][22mm]{\textbf{SOTTOGRUPPO}\\$\gen{r^{n/d}}$ per ogni $d$ disore di $n$.} Dato $H\le D_n$ distinguiamo due casi, quello in cui $H\subset \mathcal{R}$ e quello in cui $H\not\subset \mathcal{R}$.
+Nel primo caso, poichè $\mathcal{R}$ è ciclico, $H$ sarebbe l'unico sottogruppo di $\mathcal{R}$ di ordine $|H|$ e sarebbe $H=\gen{r^{n/|H|}}$. \smallskip
+
+Studiamo dunque i sottogruppi $H\not\subset \mathcal{R}$. 
+
+\begin{lemma}
+Sia $H$ un sottogruppo di $D_n$ tale che $H\not\subset \mathcal{R}$. Allora $|H\cap \mathcal{R}|=\frac{1}{2}|H|$.
+\end{lemma}
+\begin{proof}
+    Osserviamo che $\mathcal{R}\trianglelefteq D_n$ in quanto ha indice $2$, per cui il quoziente $D_n/\mathcal{R}$ è un gruppo isomorfo a $\mathbb{Z}_2$. Consideriamo quindi la proiezione $\pi$, poiché $H\not\subset \mathcal{R}$ e poichè il quoziente ha solo $2$ sottogruppi ($\mathcal{R}$ e se stesso) deve essere $\pi(H)=D_n/\mathcal{R}$.
+
+    Consideriamo la restrizione $\pi|_H:H\to D_n/\mathcal{R}$, allora $\ker \pi|_H=\mathcal{R}\cap H$. Dal Primo Teorema di Isomorfismo segue che $H/H\cap \mathcal{R}\cong D_n/\mathcal{R}\cong \mathbb{Z}_2$, da cui $\frac{1}{2}|H|=|H\cap \mathcal{R}|$.
+\end{proof}
+
+\begin{prop}
+Sia $H$ un sottogruppo di $D_n$ tale che $H\not\subset \mathcal{R}$. Se $r$ è un generatore ...
+\end{prop}
+\begin{proof}
+    
+\end{proof}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage
 \section{Quaternioni}
 Il gruppo dei quaternioni è l'insieme $\{1,-1,i,-i,j,-j,k,-k\}$ con l'operazione, si indica con $\mathcal{Q}$. 
 

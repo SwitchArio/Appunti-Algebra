@@ -1,2 +1,27 @@
-\section{Sottogruppi normali, coniugio e teoremi di isomorfismo}
-In questa sezione stiamo seguendo i risultati e l'esposizione di \cite[\S1.2]{machi07}
+\section{Classi laterali e teorema di Lagrange}
+In questa sezione stiamo seguendo i risultati e l'esposizione di \cite[\S1.2]{machi07}.
+
+Introduciamo brevemente la nozione di laterale. Dato $H\le G$, si definisce una relazione di equivalenza $\sim$ su $G$ definita come $a\sim b \iff ab^{-1} \in H$.\smallskip
+
+Le classi di equivalenza di questa relazione sono dette \textit{classi laterali destre di $H$ in $G$} o, più semplicemente, \textit{laterali destri di $H$}, si indicano come $Ha$. In modo  analogo si definiscono i \textit{laterali sinistri di $H$}.
+L'insieme dei laterali destri è detto \textit{insieme quoziente}, si indica con $G/\sim$ (o $G/H$ nel caso $H$ sia \textit{normale} come vedremo nella prossima sezione).\smallskip
+
+È facile osservare che i laterali destri e sinistri hanno tutti la stessa cardinalità. Si definisce \textit{indice} di $H$ in $G$ il numero dei suoi laterali destri (o sinistri) e si indica con $\ind{G}{H}$.
+
+\begin{teo}[Lagrange]
+Se $H\le G$ e $G$ è finito, allora $|H|\mid |G|$. 
+\end{teo}
+
+Diamone ora alcune conseguenze.
+
+\begin{corollario}
+Sia $G$ un gruppo finito. Allora per ogni $g \in G$ si ha $o(g)\mid |G|$ e $g^{|G|} = 1_G$.  
+\end{corollario}
+
+\begin{corollario}
+Ogni gruppo di ordine primo è ciclico.
+\end{corollario}
+
+\begin{corollario}
+Un gruppo finito privo di sottogruppi propri non banali è finito e ha ordine primo.
+\end{corollario}

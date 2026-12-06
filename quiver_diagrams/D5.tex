@@ -1,0 +1,24 @@
+% https://q.uiver.app/#q=WzAsMTAsWzQsNCwic3JeMiJdLFs1LDIsInNyIl0sWzMsMSwicyJdLFs1LDUsInJeMiJdLFs2LDEsInIiXSxbMywwLCJlIl0sWzEsNSwicl4zIl0sWzAsMSwicl40Il0sWzIsNCwic3JeMyJdLFsxLDIsInNyXjQiXSxbMCwzLCIiLDEseyJjb2xvdXIiOlsxMTQsMTAwLDYwXSwic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoiYXJyb3doZWFkIn19fV0sWzAsMSwiIiwyLHsiY29sb3VyIjpbMzYwLDEwMCw2MF19XSxbNCwxLCIiLDEseyJjb2xvdXIiOlsxMTQsMTAwLDYwXSwic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoiYXJyb3doZWFkIn19fV0sWzEsMiwiIiwyLHsiY29sb3VyIjpbMzYwLDEwMCw2MF19XSxbNSwyLCIiLDEseyJjb2xvdXIiOlsxMTQsMTAwLDYwXSwic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoiYXJyb3doZWFkIn19fV0sWzUsNCwiIiwxLHsiY29sb3VyIjpbMzYwLDEwMCw2MF19XSxbMyw2LCIiLDEseyJjb2xvdXIiOlszNjAsMTAwLDYwXX1dLFs2LDcsIiIsMSx7ImNvbG91ciI6WzM2MCwxMDAsNjBdfV0sWzcsNSwiIiwxLHsiY29sb3VyIjpbMzYwLDEwMCw2MF19XSxbOCwwLCIiLDIseyJjb2xvdXIiOlszNjAsMTAwLDYwXX1dLFsyLDksIiIsMix7ImNvbG91ciI6WzM2MCwxMDAsNjBdfV0sWzksOCwiIiwyLHsiY29sb3VyIjpbMzYwLDEwMCw2MF19XSxbOSw3LCIiLDEseyJjb2xvdXIiOlsxMTQsMTAwLDYwXSwic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoiYXJyb3doZWFkIn19fV0sWzgsNiwiIiwxLHsiY29sb3VyIjpbMTE0LDEwMCw2MF0sInN0eWxlIjp7InRhaWwiOnsibmFtZSI6ImFycm93aGVhZCJ9fX1dLFs0LDMsIiIsMSx7ImNvbG91ciI6WzM2MCwxMDAsNjBdfV1d
+\begin{tikzcd}
+	&&& e &&& \\
+	{r^4} &&& s &&& r \\
+	& {sr^4} &&&& sr \\
+	\\
+	&& {sr^3} && {sr^2} \\
+	& {r^3} &&&& {r^2}
+	\arrow[tail reversed, from=1-4, to=2-4]
+	\arrow[from=1-4, to=2-7]
+	\arrow[from=2-1, to=1-4]
+	\arrow[from=2-4, to=3-2]
+	\arrow[tail reversed, from=2-7, to=3-6]
+	\arrow[from=2-7, to=6-6]
+	\arrow[tail reversed, from=3-2, to=2-1]
+	\arrow[from=3-2, to=5-3]
+	\arrow[from=3-6, to=2-4]
+	\arrow[from=5-3, to=5-5]
+	\arrow[tail reversed, from=5-3, to=6-2]
+	\arrow[from=5-5, to=3-6]
+	\arrow[tail reversed, from=5-5, to=6-6]
+	\arrow[from=6-2, to=2-1]
+	\arrow[from=6-6, to=6-2]
+\end{tikzcd}

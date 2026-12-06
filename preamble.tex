@@ -1,7 +1,7 @@
 % Lingua
 \usepackage[T1]{fontenc}
 \usepackage[italian]{babel}
-\usepackage{microtype}
+\usepackage[nopatch=footnote]{microtype}
 \usepackage[normalem]{ulem}
 \usepackage{csquotes}
 \usepackage{epigraph}
@@ -44,6 +44,7 @@
 \usepackage{placeins}
 \usepackage{tikz}
 \usepackage{float}
+\usepackage{quiver}
 
 \graphicspath{ {./images/} }
 
@@ -56,6 +57,7 @@
 \addbibresource{references.bib}
 
 % Hyperlinks e numerazione automatica
+\usepackage[bottom]{footmisc}
 \usepackage[hidelinks]{hyperref}
 \setcounter{tocdepth}{3}
 
@@ -65,17 +67,6 @@
 \colorlet{myblue}{blue!70!black}
 \colorlet{myred}{red!70!black}
 \colorlet{mygreen}{green!60!black}
-
-\newtcolorbox{nota}{
-    enhanced,
-    colback=green!3,
-    colupper=mygreen,
-    frame hidden,
-    left=5pt,
-    right=5pt,
-    boxsep=0pt,
-    borderline west={0.8pt}{0pt}{mygreen},
-}
 
 \newtcolorbox{highlight}{
     enhanced,
@@ -181,6 +172,18 @@
     \par\addvspace{8pt}%
 }
 
+% NOTA A MARGINE SEMPLICE
+\NewDocumentCommand{\nota}{O{myred} O{0pt} O{30mm} m}{%
+    \leavevmode\marginnote{%
+        \parbox[t]{#3}{%
+            \raggedleft
+            \scriptsize\sffamily
+            \color{#1}%
+            #4%
+        }\hspace*{1mm}%
+    }[#2]%
+}
+
 % Alcune macro
 \usepackage{xparse} % pacchetto per macro
 
@@ -191,7 +194,7 @@
 \newcommand{\Imm}{\operatorname{Imm}}
 \newcommand{\Orb}{\operatorname{Orb}}
 \newcommand{\gen}[1]{\langle #1 \rangle}
-\NewDocumentCommand{\ind}{mm}{[#1:#2]}
+\NewDocumentCommand{\ind}{m m}{[#1:#2]}
 \NewDocumentCommand{\ngen}{m g}{a
   \langle\!\langle #1 \rangle\!\rangle_{\IfNoValueTF{#2}{}{#2}}
 }

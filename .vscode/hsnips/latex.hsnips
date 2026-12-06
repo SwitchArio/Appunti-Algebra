@@ -44,6 +44,11 @@ snippet CCC "Calligraphic C" wA
 \mathcal{C}
 endsnippet
 
+context math(context)
+snippet mcal "mathcal" wA
+\mathcal{$1}$0
+endsnippet
+
 # =============================================================================
 # MATHEMATICAL TEMPLATES
 # Expansion is automatic. Tab only moves through the editable positions.
@@ -310,6 +315,16 @@ endsnippet
 context math(context)
 snippet `(?<![A-Za-z\\\_])in` "Set membership" A
 \in 
+endsnippet
+
+context math(context)
+snippet `(?<![a-z\\])le` "Less or Equal" A
+\le
+endsnippet
+
+context math(context)
+snippet `(?<![a-z\\])ge` "Greater or Equal" A
+\ge
 endsnippet
 
 context math(context)
