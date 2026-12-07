@@ -92,7 +92,7 @@ Se $n\ge 3$, allora $|D_n|=2n$.
     Ora poichè $r^k$ sono elementi del sottogruppo ciclico $\mathcal{R}$ devono essere tutti distinti. Inoltre $sr^h=sr^j\iff r^h=r^j\iff h=j \mod n$, dunque anche gli elementi di questa forma sono tutti distinti, per cui $D_n$ deve avere almeno $2n$ elementi, questo conclude la dimostrazione.
 \end{proof}
 
-\begin{corollario}
+\begin{corollario}\label{coro_card_diedrali}
 Il gruppo diedrale $D_n$ è generato da $r$ ed $s$, ossia $D_n=\gen{r,s}$.
 In particolare gli elementi distinti di $D_n$ sono tutti gli $r^k$ e $sr^h$ per $0\le h,k < n$.
 \end{corollario}
@@ -126,7 +126,7 @@ Dal primo teorema di isomorfismo $H$ è isomorfo ad un quoziente di $D_5$.}.
 Dalla \eqref{eq_esempio_immersione_D5S5} segue che $\gen{\sigma}\gen{\tau}=\gen{\tau}\gen{\sigma}$, dunque, per il Teorema \ref{teo_condizione_prodotto_è_sottogruppo}, deve essere $\gen{\sigma}\gen{\tau}\le H$ dunque\footnote{Per minimalità di $\gen{\sigma,\tau}$ si ha $\gen{\sigma,\tau}\subset\gen{\sigma}\gen{\tau}$, l'altra inclusione è ovvia per chiusura dell'operazione.} $H=\gen{\sigma}\gen{\tau}$.
 Dal momento che $\gen{\sigma}\cap\gen{\tau}$ è banale, vale $|H|=|\gen{\sigma}||\gen{\tau}|=5 \cdot 2 = 10 = |D_5|$. \smallskip
 
-Dunque $H$ è in particolare isomorfo a $D_5$ stesso. Infatti l'assegnazione $r \mapsto \sigma$ e $s \mapsto \tau$ rappresenta l'immersione naturale di $D_5$ in $S_5$, come rappresenta la seguente figura
+Dunque $H$ è in particolare isomorfo a $D_5$ stesso. Infatti l'assegnazione $r \mapsto \sigma$ e $s \mapsto \tau$ rappresenta l'immersione naturale di $D_5$ in $S_5$, come mostra la seguente figura
 
 \begin{figure}[H]
     \centering
@@ -145,28 +145,63 @@ Dunque $H$ è in particolare isomorfo a $D_5$ stesso. Infatti l'assegnazione $r 
 \subsection{Sottogruppi}
 Studiamo ora i sottogruppi del gruppo diedrale. 
 \nota[myred][0pt][22mm]{\textbf{SOTTOGRUPPO}\\$\gen{r^{n/d}}$ per ogni $d$ disore di $n$.} Dato $H\le D_n$ distinguiamo due casi, quello in cui $H\subset \mathcal{R}$ e quello in cui $H\not\subset \mathcal{R}$.
-Nel primo caso, poichè $\mathcal{R}$ è ciclico, $H$ sarebbe l'unico sottogruppo di $\mathcal{R}$ di ordine $|H|$ e sarebbe $H=\gen{r^{n/|H|}}$. \smallskip
+Nel primo caso, poichè $\mathcal{R}$ è ciclico, $H$ è l'unico sottogruppo di $\mathcal{R}$ di ordine $|H|$, ossia $H=\gen{r^{n/|H|}}$. \smallskip
 
 Studiamo dunque i sottogruppi $H\not\subset \mathcal{R}$. 
 
-\begin{lemma}
-Sia $H$ un sottogruppo di $D_n$ tale che $H\not\subset \mathcal{R}$. Allora $|H\cap \mathcal{R}|=\frac{1}{2}|H|$.
+\begin{lemma}\label{lemma_sgr_diedrali}
+Sia $H$ un sottogruppo di $D_n$ tale che $H\not\subset \mathcal{R}$. Allora $|H\cap \mathcal{R}|=\frac{1}{2}|H|$ e $H \mathcal{R} = D_n$.
 \end{lemma}
-\begin{proof}
-    Osserviamo che $\mathcal{R}\trianglelefteq D_n$ in quanto ha indice $2$, per cui il quoziente $D_n/\mathcal{R}$ è un gruppo isomorfo a $\mathbb{Z}_2$. Consideriamo quindi la proiezione $\pi$, poiché $H\not\subset \mathcal{R}$ e poichè il quoziente ha solo $2$ sottogruppi ($\mathcal{R}$ e se stesso) deve essere $\pi(H)=D_n/\mathcal{R}$.
-
-    Consideriamo la restrizione $\pi|_H:H\to D_n/\mathcal{R}$, allora $\ker \pi|_H=\mathcal{R}\cap H$. Dal Primo Teorema di Isomorfismo segue che $H/H\cap \mathcal{R}\cong D_n/\mathcal{R}\cong \mathbb{Z}_2$, da cui $\frac{1}{2}|H|=|H\cap \mathcal{R}|$.
+\begin{proof}[Dimostrazione]
+    Osserviamo che $\mathcal{R}\trianglelefteq D_n$ in quanto ha indice $2$, quindi $H \mathcal{R}\le D_n$.
+    Inoltre $\mathcal{R}\subsetneqq H \mathcal{R}$ poiché $H\not\subset \mathcal{R}$, per cui da $n<|H \mathcal{R}|$ e $|H \mathcal{R}|\mid |D_n|=2n$ segue $H \mathcal{R}=D_n$. 
+    Dunque $|D_n|=|H \mathcal{R}|=|H||\mathcal{R}|/|H\cap \mathcal{R}|$, da cui $2|H\cap \mathcal{R}|=|H|$.
 \end{proof}
 
-\begin{prop}
-Sia $H$ un sottogruppo di $D_n$ tale che $H\not\subset \mathcal{R}$. Se $r$ è un generatore ...
+Dunque tutti i sottogruppi che non sono sottogruppi di $\mathcal{R}$ sono composti per metà da rotazioni e il loro prodotto con $\mathcal{R}$ riempie $D_n$. 
+Inoltre, si può osservare che il Lemma \ref{lemma_sgr_diedrali} può essere facilmente generalizzato per qualsiasi sottogruppo normale $N$ con indice nel gruppo uguale ad un primo.
+
+\begin{prop}\label{prop_sgr_diedrali}
+Sia $H$ un sottogruppo di $D_n$ tale che $H\not\subset \mathcal{R}$. Allora $H=\gen{r^k}\gen{sr^h}$ per qualche simmetria $sr^h$ e rotazione $r^k$ tale che $H\cap \mathcal{R}=\gen{r^k}$ e $k\mid n$.
 \end{prop}
 \begin{proof}
-    
+Si ha $H\cap \mathcal{R} \le\mathcal{R}$, per cui è ciclico, ossia $H\cap \mathcal{R}=\gen{r^k}$ per qualche $k$ divisore di $n$. 
+Poiché $H\not\subset \mathcal{R}$ deve essere $\gen{sr^h} \le H$ per qualche simmetria $sr^h$. 
+Inoltre $|H|=2|\gen{r^k}|$ per il Lemma \ref{lemma_sgr_diedrali}, dunque $\gen{r^k}\trianglelefteq H$ in quanto ha indice $2$, pertanto\footnote{Il prodotto di un sottogruppo normale per un altro sottogruppo è ancora un sottogruppo.} $\gen{r^k}\gen{sr^h} \le H$. 
+Ma dal Lemma \ref{lemma_rk_srh_distinti} si ha $\gen{r^k}\subsetneqq \gen{r^k}\gen{sr^h}$, per cui $|\gen{r^k}|<|\gen{r^k}\gen{sr^h}|$ e $|\gen{r^k}\gen{sr^h}|\mid |H|=2|\gen{r^k}|$ quindi $\gen{r^k}\gen{sr^h}=H$.
 \end{proof}
 
+Dalla dimostrazione segue anche che $\gen{r^k}\gen{sr^h}=\gen{r^k,sr^h}$ per ogni $k,h$ in quanto $\gen{r^k}$ è normale in $H$.
+Siamo pronti per completare la classificazione dei sottogruppi di $D_n$.
 
+\begin{teo}[Classificazione dei sottogruppi di $D_n$]
+I sottogruppi distinti di $D_n$ sono tutti e soli quelli della forma
+\begin{enumerate}
+    \item $\gen{r^k}$ con $k\mid n$
+    \item $\gen{r^k,sr^h}$ con $k\mid n$ e $0\le h < k$
+\end{enumerate}
+\end{teo}
+\begin{proof}
+    (Completezza) Sia $H$ un sottogruppo di $D_n$. Se $H$ è contenuto in $\mathcal{R}$, per la teoria sui gruppi ciclici, $H=\gen{r^k}$ per un unico divisore $k\mid n$.\smallskip
 
+    Invece se $H$ non è contenuto in $\mathcal{R}$, allora per la Proposizione \ref{prop_sgr_diedrali} è della forma $\gen{r^k}\gen{sr^h}=\gen{r^k,sr^h}$ con $k$ che divide $n$ e $h \in \mathbb{Z}$. Ma $sr^h=sr^{h_0}r^{kq}$ per $0\le h_0 < k$, dunque $sr^{h_0} \in \gen{r^k,rs^{h}}$ e $sr^h \in \gen{r^k,sr^{h^0}}$, ossia $\gen{r^k,sr^h}=\gen{r^k,sr^{h_0}}$.\smallskip
+
+    (Distinzione) Verifichiamo che i sottogruppi elencati sono tutti distinti. Per il Lemma \ref{lemma_rk_srh_distinti} ogni elemento della forma $2$ non può essere contenuto in $\mathcal{R}$, dunque essere elemento della forma $1$.\smallskip
+    
+    Se $k,m\mid n$ con $k>m$, allora $\gen{r^k}=\gen{r^m}\iff n/k=n/m\iff k=m $, dunque i sottogruppi della prima forma sono tutti distinti tra loro.\smallskip
+
+    Siano $\gen{r^k,sr^h}=\gen{r^m,sr^l}$ con $k,m\mid n$ e $0\le h < k$, $0 \le l < m$, allora per la Proposizione \ref{prop_sgr_diedrali} si ha $\gen{r^k}=\gen{r^k,sr^h}\cap \mathcal{R}=\gen{r^m,sr^l}\cap \mathcal{R} = \gen{r^m}$, dunque deve essere $k=m$ per l'osservazione precedente. 
+    Inoltre $sr^h\in \gen{r^k,sr^h}=\gen{r^m,sr^l}$, quindi $sr^h=r^{mq}sr^l$ per qualche $q$ intero, da cui $sr^{h-mq}=sr^{l}$. Dunque, per il Corollario \ref{coro_card_diedrali}, $h-mq\equiv l \mod n$ quindi\footnote{Poiché $m\mid n$ l'equivalenza vale anche modulo $m$.} $h\equiv l \mod m$ per cui deve essere $h=l$. Dunque i sottogruppi sono tutti distinti.
+\end{proof}
+
+Conoscendone la forma ora possiamo contare quanti sottogruppi ammette $D_n$. Prima di farlo introduciamo la funzione sigma $\sigma:\mathbb{N}\to \mathbb{N}$ definita come $\sigma(n)=\sum_{k\mid n}k$, questa ci servirà nel conteggio dei sottogruppi.
+
+\begin{corollario}[Numero di sottogruppi di $D_n$]
+Il gruppo diedrale $D_n$ ha $\sigma(n)+\varphi(n)$ sottogruppi. 
+\end{corollario}
+\begin{proof}
+    Per ogni $k$ divisore di $n$ ho un sottogruppo della prima forma e, al variare di $0 \le h < k$, ho altri $k$ sottogruppi della seconda forma. Dunque ne ho $\sum_{k\mid n} (k + 1)=\sum_{k\mid n}k + |\{k:k\mid n\}|=\sigma(n)+\varphi(n)$.   
+\end{proof}
 
 
 
