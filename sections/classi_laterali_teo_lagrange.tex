@@ -6,17 +6,38 @@ Introduciamo brevemente la nozione di laterale. Dato $H\le G$, si definisce una 
 Le classi di equivalenza di questa relazione sono dette \textit{classi laterali destre di $H$ in $G$} o, più semplicemente, \textit{laterali destri di $H$}, si indicano come $Ha$. In modo  analogo si definiscono i \textit{laterali sinistri di $H$}.
 L'insieme dei laterali destri è detto \textit{insieme quoziente}, si indica con $G/\sim$ (o $G/H$ nel caso $H$ sia \textit{normale} come vedremo nella prossima sezione).\smallskip
 
-È facile osservare che i laterali destri e sinistri hanno tutti la stessa cardinalità. Si definisce \textit{indice} di $H$ in $G$ il numero dei suoi laterali destri (o sinistri) e si indica con $\ind{G}{H}$.
+È facile osservare che i laterali destri e sinistri hanno tutti la stessa cardinalità. Si definisce \textit{indice} di $H$ in $G$ il numero dei suoi laterali destri (o sinistri) e si indica con $\ind{G}{H}$. 
+
+Questa osservazione è particolarmente interessante quando $H$ è finito, perchè in tal caso significa che i laterali hanno lo stesso numero di elementi. Ma $H$ stesso è un laterale, dunque ogni laterale ha lo stesso numero di elementi di $H$. Poiché i laterali partizionano $G$, il numero di laterali di $H$ in $G$, ossia l'indice $\ind{G}{H}$, moltiplicato per $|H|$ ci restituisce il numero di elementi di $G$. Abbiamo così dimostrato il celebre teorema dovuto a Lagrange.
 
 \begin{teo}[Lagrange]
 Se $H\le G$ e $G$ è finito, allora $|H|\mid |G|$. 
 \end{teo}
 
-Diamone ora alcune conseguenze.
+A questo può non apparire evidente l'importanza di quetso risultato, importanza che diventerà sempre più chiara man mano che si procederà nello sviluppo della teoria.
 
-\begin{corollario}
+È importante osservare che il teorema di Lagrange non si inverte, ossia se $m$ è un divisore dell'ordine di $G$ non è detto che esista in $G$ un sottogruppo di ordine $m$.\smallskip
+
+Enunciamo ora alcuni corollari di questo teorema.
+
+\begin{corollario} \label{coro_lagrange_1}
 Sia $G$ un gruppo finito. Allora per ogni $g \in G$ si ha $o(g)\mid |G|$ e $g^{|G|} = 1_G$.  
 \end{corollario}
+
+È interessante vedere come da questo corollario si possa ottenere facilmente un risultato già noto. Infatti un caso particolare di questo corollario è di grande interesse per la teoria dei numeri.
+Sappiamo che in $\mathbb{Z}_n$ gli invertibili rispetto al prodotto modulo $n$ sono solo gli interi coprimi con $n$, dunque formano un gruppo $\mathbb{Z}_n^*$ (in particolare per $p$ primo $\mathbb{Z}_p$ ha gli stessi elementi di $\mathbb{Z}_p^*$ ). Dunque applicando il Corollario \ref{coro_lagrange_1} a $\mathbb{Z}_n^*$ si ottiene  
+
+\begin{corollario}[Eulero]
+Se $n$ è intero positivo coprimo e $a$ è primo con $n$, allora $a^{\varphi(n)}\equiv 1$. 
+\end{corollario}
+
+In particolare se $a \le n$ basta sostituirlo con il suo resto modulo $n$. Nel caso di $n$ primo si ottiene il famoso teorema dovuto a Fermat
+
+\begin{corollario}[Fermat]
+Se $p$ è un primo e $a$ un intero allora $a^p\equiv a \mod p$.
+\end{corollario}
+
+Si hanno poi anche i seguenti risultati.
 
 \begin{corollario}
 Ogni gruppo di ordine primo è ciclico.

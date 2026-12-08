@@ -172,7 +172,7 @@ Ma dal Lemma \ref{lemma_rk_srh_distinti} si ha $\gen{r^k}\subsetneqq \gen{r^k}\g
 \end{proof}
 
 Dalla dimostrazione segue anche che $\gen{r^k}\gen{sr^h}=\gen{r^k,sr^h}$ per ogni $k,h$ in quanto $\gen{r^k}$ è normale in $H$.
-Siamo pronti per completare la classificazione dei sottogruppi di $D_n$.
+Siamo pronti per la classificazione dei sottogruppi di $D_n$.
 
 \begin{teo}[Classificazione dei sottogruppi di $D_n$]
 I sottogruppi distinti di $D_n$ sono tutti e soli quelli della forma
@@ -197,14 +197,21 @@ I sottogruppi distinti di $D_n$ sono tutti e soli quelli della forma
 Conoscendone la forma ora possiamo contare quanti sottogruppi ammette $D_n$. Prima di farlo introduciamo la funzione sigma $\sigma:\mathbb{N}\to \mathbb{N}$ definita come $\sigma(n)=\sum_{k\mid n}k$, questa ci servirà nel conteggio dei sottogruppi.
 
 \begin{corollario}[Numero di sottogruppi di $D_n$]
-Il gruppo diedrale $D_n$ ha $\sigma(n)+\varphi(n)$ sottogruppi. 
+Il gruppo $D_n$ ha $\sigma(n)+\varphi(n)$ sottogruppi. 
 \end{corollario}
 \begin{proof}
-    Per ogni $k$ divisore di $n$ ho un sottogruppo della prima forma e, al variare di $0 \le h < k$, ho altri $k$ sottogruppi della seconda forma. Dunque ne ho $\sum_{k\mid n} (k + 1)=\sum_{k\mid n}k + |\{k:k\mid n\}|=\sigma(n)+\varphi(n)$.   
+    Per ogni $k$ divisore di $n$ ho un sottogruppo della prima forma e, al variare di $0 \le h < k$, ho altri $k$ sottogruppi della seconda forma. Dunque ne ho $$\sum_{k\mid n} (k + 1)=\sum_{k\mid n}k + |\{k:k\mid n\}|=\sigma(n)+\varphi(n).$$
 \end{proof}
 
+\subsection{Sottogruppi Normali}
+Continuiamo lo studio dei sottogruppi concentrandoci ora sulla normalità.
 
-
+\begin{prop}
+    Ogni sottogruppo di $\mathcal{R}$ è normale.
+\end{prop}
+\begin{proof}
+    Sappiamo che $\gen{r^k}\trianglelefteq\mathcal{R}$. Mostriamo che questo sottogruppo è invariante anche al coniugio per una simmetria $rs^h$. Sia $r^m \in \gen{r^k}$, si ha che $(sr^h)r^m(sr^h)^{-1}=s r^h r^m r^{-h}s^{-1}=s r^m s^{-1}=r^{-m} \in \gen{r^k}$, dove l'ultima uguaglianza segue dalla \eqref{eq_relazione_diedrali}.
+\end{proof}
 
 
 

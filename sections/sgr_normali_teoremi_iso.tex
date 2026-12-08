@@ -15,9 +15,13 @@ Si può osservare anche come il prodotto sottogruppi non sia a sua volta un sott
 Siano $A,B\le G$. Allora $AB$ è un sottogruppo se e solo se $AB=BA$. 
 \end{teo}
 
-Il fatto che commutino mi garantisce la chiusura rispetto all'inverso, ossia che l'inverso  di un elemento $(kh)^{-1}=h^{-1}k^{-1}$ sia ancora scrivibile come $k'h'$.
+Il fatto che commutino mi garantisce la chiusura rispetto all'inverso, ossia che l'inverso  di un elemento $(kh)^{-1}=h^{-1}k^{-1}$ sia ancora scrivibile come $k'h'$.\smallskip
 
-Questo fatto è vero più in generale per spazi vettoriali, anelli e altre strutture algebriche. Tuttavia, in casi come quello della somma di sottospazi $V+W$, dove il gruppo additivo $(\mathbb{K}, +)$ è abeliano, questa proprietà passa inosservata.
+Questo fatto è vero più in generale per spazi vettoriali, anelli e altre strutture algebriche. 
+Tuttavia, in casi come quello della somma di sottospazi $V+W$, dove il gruppo additivo $(\mathbb{K}, +)$ è abeliano, questa proprietà passa inosservata.
+Infatti nel caso particolare di gruppi abeliani si ha che il prodotto è sempre un sottogruppo.\smallskip
+
+Se $H,K$ sono sottogruppi di $G$ ora sappiamo che il loro prodotto non è necessariamente un sottogruppo, tuttavia ha senso quanti elementi contenga il sottoinsieme $HK$. Da cui il seguente 
 
 \begin{marginalcontent}[myblue]{
     \textbf{IDEA}\\
@@ -35,7 +39,21 @@ In particolare, se $HK$ è finito,
 \end{teo}
 \end{marginalcontent}
 La cardinalità dell'intersezione $H\cap K$ ci dice \textit{quante volte ogni elemento è ripetuto} nel prodotto $HK$, ossia il numero di modi in cui un elemento di $HK$ può essere scritto come prodotto di un elemento di $H$ per uno di $K$. 
-In altre parole $g=hk$ può essere scritto come $g=(hx)(x^{-1}k)$ per ogni $x\in H\cap K$. Inoltre la \eqref{eq_card_prod} ricorda $mcm(a,b)=\frac{a \cdot b}{(a,b)}$.
+In altre parole $g=hk$ può essere scritto come $g=(hx)(x^{-1}k)$ per ogni $x\in H\cap K$. Inoltre la \eqref{eq_card_prod} ricorda $mcm(a,b)=\frac{a \cdot b}{(a,b)}$.\smallskip
+
+\begin{corollario}[{\cite[48]{herstein}}]
+Se $H,K\le G$ e $|H|,|K|> \sqrt{|G|}$, allora $H\cap K$ non è banale. 
+\end{corollario}
+
+La dimostrazione segue dalla \eqref{eq_card_prod}, infatti $|H\cap K||HK|=|H||K|>|G|$.
+
+Un'applicazione interessante di questo corollario è ai gruppi di ordine $pq$ per $p>q$ entrambi primi. Infatti dal corollario segue che questi gruppi hanno al più un sottogruppo di ordine $p$. Infatti se ci fossero $H,K \le G$ di ordine $p$ avremmo che $|H\cap K|\mid |H|,|K|$. Ma dal corollario sappiamo che l'intersezione non è banale, dunque deve essere $H=H\cap K=K$. Abbiamo quindi dimostrato il seguente
+
+\begin{corollario}
+Un gruppo di ordine $pq$ con $p>q$ ha al più un sottogruppo di ordine $p$.
+\end{corollario}
+
+Vedremo che più avanti che $G$ in realtà ha almeno un sottogruppo di ordine $p$, uniremo i due fatti per dedurre che ha esattamente un sottogruppo di ordine $p$. Questo ci permetterà di dedurre la struttura di $G$.
 
 \begin{teo}\label{teo_griglia}
 Siano $H,K \le G$ con $G$ finito tali che $\ind{G}{H},\ind{G}{K}$ sono coprimi. Allora $G=HK$ e $\ind{G}{H\cap K}=\ind{G}{H}\ind{G}{K}$.   
@@ -63,9 +81,12 @@ Osserviamo che le seguenti condizione sono tutte equivalenti alla \eqref{eq_norm
 \end{enumerate}
 In particolare se vale una di queste condizioni allora l'insieme dei laterali è un gruppo rispetto 
 \begin{equation}\label{eq_prodotto_laterali}
-    Ha\cdot Hb = Hab,
+    Ha\cdot Hb = Hab.
 \end{equation}
-ossia il prodotto tra insiemi definito nella sezione precedente, e tale sottogruppo $H$ è detto \textit{normale} in $G$. Diamo ora alcuni risultati sui sottogruppi normali.
+In tal caso il sottogruppo $H$ è detto \textit{normale} in $G$.\smallskip
+
+È facile osservare che dato un sottoinsieme $H$ di un gruppo $G$, vale $HH=H$ se e solo se $H \le G$. Un altro modo per trovare la \eqref{eq_prodotto_laterali} è osservare che per i sottogruppi normali vale $HaHb=H(Ha)b=HHab=Hab$.
+Diamo ora alcuni risultati sui sottogruppi normali.
 
 \begin{lemma}[I sottogruppi normali permutano con altri sottogruppi]\label{lemma_sgr_normali_permutano}
 Sia $H\trianglelefteq G$ e $K\le G$. Allora $HK=KH$.

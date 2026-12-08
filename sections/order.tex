@@ -1,4 +1,13 @@
 \chapter{Ordine}
+
+\textbf{Nota sulle dispense integrate:} In ogni punto le integrazioni rispetto a Herstein e Machì sono suddivise esplicitamente tra:
+\begin{itemize}
+    \item \textbf{\textit{Appunti Algebra 1} (Del Corso):} appunti delle lezioni di teoria (riferiti a sezioni e pagine delle dispense di Diego Monaco).
+    \item \textbf{\textit{Complementi di Algebra 1} (Lombardo):} appunti delle lezioni complementari/esercitazioni (riferiti a sezioni e pagine delle relative dispense; il simbolo $\star$ contrassegna gli approfondimenti opzionali).
+\end{itemize}
+Tutti i riferimenti sono stati riordinati rispettando le propedeuticità teoriche, così da non affrontare risultati dei \textit{Complementi} prima di aver studiato la relativa teoria.
+
+% ============================================================================
 \section*{MODULO 1: Teoria dei Gruppi}
 
 \textbf{Premessa:} Per la Teoria dei Gruppi utilizzerai entrambi i manuali, in quanto il Machì offre una trattazione moderna, strutturale e focalizzata sulle azioni, mentre l'Herstein fornisce un'ottima intuizione algebrica.
@@ -6,144 +15,231 @@
 \begin{enumerate}
     \item \textbf{Fondamenti, Sottogruppi, Omomorfismi, Quozienti e Teorema di Lagrange:}
     \begin{itemize}
-        \item Studia prima: Herstein da Cap. 2.1 a Cap. 2.7 per acquisire un'eccellente comprensione concettuale e graduale dei concetti di base.
-        \item Poi passa a: Machì da Cap. 1.1 a Cap. 1.2 e Machì Cap. 2.1 e 2.2 per approfondire con rigore il prodotto di Frobenius $HK$ (Cap. 2.1), l'indice $[G:H]$ e le classi laterali (Cap. 1.2).
-        \item \textbf{Integrazione dagli Appunti:} Studio del gruppo diedrale $D_n$ (generatori $r, s$, relazione $srsr=1$, reticolo dei sottogruppi, sottogruppi normali e classi di coniugio; Lezione 3) e criterio dell'indice minimo primo (se $[G:H]=p$ con $p$ minimo primo che divide $|G|$, allora $H \triangleleft G$; Lezione 6).
+        \item Studia: Herstein Cap. 2.1--2.4 (definizioni, esempi, sottogruppi, laterali e Teorema di Lagrange), Cap. 2.5 (limitatamente al prodotto $HK$ e alla formula di conteggio; rimanda centralizzante e centro al Punto 2 e i laterali doppi al Punto 8) e Cap. 2.6--2.7 (sottogruppi normali, quozienti, omomorfismi e teoremi di isomorfismo).
+        \item Integra da Machì (solo per approfondire, senza rileggere le basi): Machì Cap. 2.1 (solo Corollario 2.7 sul prodotto $HK$ con indici coprimi) e, se preferisci l'impostazione strutturale, consulta Machì Cap. 1.1--1.2 e 2.2 saltando Cayley (p. 16) e Cauchy (p. 32), che affronterai al Punto 4.
+        \item \textbf{Integrazione da \textit{Appunti Algebra 1} (Del Corso):} Nessuna integrazione teorica obbligatoria in questa fase di base (tutti i fondamenti sono già coperti da Herstein e Machì).
+        \item \textbf{Integrazione da \textit{Complementi di Algebra 1} (Lombardo):}
+        \begin{itemize}
+            \item \S 1.1--\S 1.2 (pp. 5--7): Descrizione del sottogruppo generato $\langle X \rangle$ tramite parole finite in $X \cup X^{-1}$, definizione di gruppo libero $F_n$, proprietà universale e nozione di presentazione $\langle S \mid R \rangle$.
+            \item \S 1.4 (solo pp. 9--12, prima parte su $D_n$): Definizione geometrica del gruppo diedrale $D_n$, ordine $2n$, presentazione $\langle r, s \mid r^n = s^2 = 1,\, srsr = 1 \rangle$, classificazione e conteggio dei sottogruppi ($d(n)+\sigma(n)$). \textit{(Rimanda le pp. 13--18 di \S 1.4 al Punto 3, dopo aver studiato coniugio, automorfismi e sottogruppi caratteristici; rimanda il criterio dell'indice minimo primo al Punto 4, dopo le azioni di gruppo).}
+        \end{itemize}
     \end{itemize}
 
     \item \textbf{Automorfismi, Coniugio, Centralizzanti e Normalizzanti:}
     \begin{itemize}
-        \item Studia: Machì da Cap. 1.3 a Cap. 2.4 (dove vengono definiti in modo impeccabile $\text{Aut}(G)$, $\text{Inn}(G)$, il centralizzatore $C_G(H)$ e il normalizzatore $N_G(H)$).
-        \item Integra con: Herstein Cap. 2.8.
-        \item \textbf{Integrazione dagli Appunti:} Teorema $N/C$ ($N_G(H)/C_G(H) \hookrightarrow \text{Aut}(H)$; Lezione 9), calcolo esplicito di $\text{Aut}(D_n)$, $\text{Aut}(\mathbb{Z} \times \mathbb{Z}/n\mathbb{Z})$, $\text{Aut}(K \times H)$ con fattori caratteristici, struttura vettoriale di $(\mathbb{Z}/p\mathbb{Z})^n$ con gruppo degli automorfismi $\text{GL}_n(\mathbb{F}_p)$ (Lezione 5), $\text{Aut}(A_4) \cong S_4$ e costruzione di un automorfismo esterno di $S_6$ (Lezioni 17 e 18).
+        \item Studia: Machì Cap. 1.3 (se non già svolto), Cap. 2.3 (escludendo \S 2.3.1 sul coniugio in $S_n$, rimandato al Punto 5, e rimandando Cauchy al Punto 4) e Cap. 2.4.
+        \item Integra con: Herstein Cap. 2.8 (per la parte sugli automorfismi; per centralizzante e centro vedi la parte di Herstein Cap. 2.5 rimandata dal Punto 1).
+        \item \textbf{Integrazione da \textit{Appunti Algebra 1} (Del Corso):} \S 1.1--\S 1.2 (pp. 4--8): Esempi espliciti sul gruppo degli automorfismi e sugli automorfismi interni, in particolare il calcolo $\text{Aut}(S_3) \cong S_3$.
+        \item \textbf{Integrazione da \textit{Complementi di Algebra 1} (Lombardo):} \S 1.3 (p. 8): Struttura di spazio vettoriale di $(\mathbb{Z}/p\mathbb{Z})^n$ su $\mathbb{F}_p$, isomorfismo $\text{Aut}((\mathbb{Z}/p\mathbb{Z})^n) \cong \text{GL}_n(\mathbb{F}_p)$, formula della sua cardinalità e conteggio dei sottogruppi di ordine $p$ e $p^{n-1}$. \textit{(Nota sulle propedeuticità: rimanda \S 1.5 su $\text{Aut}(H \times K)$ al Punto 6 dopo caratteristici e prodotti diretti; il Lemma $N/C$ al Punto 4 insieme a \S 1.7; $\text{Aut}(S_n)$ e $\text{Aut}(A_4)$ al Punto 5; l'automorfismo esterno di $S_6$ al Punto 8 dopo i Teoremi di Sylow).}
     \end{itemize}
 
     \item \textbf{Sottogruppi Caratteristici e Sottogruppo Derivato:}
     \begin{itemize}
-        \item Studia: Machì Cap. 2.9 (dedicato interamente al derivato $G'$ e alla sua proprietà universale).
-        \item \textbf{Carenza dei libri (Vedi dagli Appunti):} La dimostrazione formale del Teorema delle catene di normalità (``Se $A \text{ car } B \triangleleft C$, allora $A \triangleleft C$'') va vista dagli appunti delle Lezioni 1 e 3, poiché nei libri compare soltanto tra gli esercizi o in forma implicita.
-        \item \textbf{Teorema Extra da fare:} Studia tutto Machì Cap. 2.9 (Il Derivato $G'$): comprenderai a fondo la costruzione del quoziente abeliano massimo $G/G'$ e l'uso dei commutatori.
+        \item Studia: Machì Cap. 2.9 (derivato $G'$, commutatori e proprietà universale del quoziente abeliano massimo $G/G'$; rimanda ai Punti 5--6 eventuali esempi su $S_n$ o prodotti).
+        \item \textbf{Integrazione da \textit{Appunti Algebra 1} (Del Corso) [Carenza dei libri]:} Definizione e proprietà dei sottogruppi caratteristici (\S 1.1--\S 1.2) e dimostrazione formale del Teorema delle catene di normalità (``Se $A \text{ car } B \triangleleft C$, allora $A \triangleleft C$''), che nei manuali compare soltanto tra gli esercizi o in forma implicita.
+        \item \textbf{Integrazione da \textit{Complementi di Algebra 1} (Lombardo):}
+        \begin{itemize}
+            \item \S 1.4 (pp. 13--18, completamento di $D_n$): Ora che disponi di coniugio, automorfismi e sottogruppi caratteristici, completa lo studio di $D_n$ con il lemma sulle catene di normalità, i sottogruppi normali (distinzione $n$ pari/dispari), le classi di coniugio, il centro $Z(D_n)$, la caratterizzazione di $\text{Hom}(D_n, G)$ e il calcolo dell'ordine $|\text{Aut}(D_n)| = n\varphi(n)$ (la sua struttura come prodotto semidiretto si completa al Punto 6).
+            \item \S 1.6 (pp. 23--24): Commutatori $[x,y]$, caratteristicità del derivato $G'$, proprietà universale dell'abelianizzato $G_{\text{ab}} = G/G'$ ($\text{Hom}(G, A) \leftrightarrow \text{Hom}(G_{\text{ab}}, A)$ per $A$ abeliano), esempio di $S_3$ e cenno a serie derivata e gruppi risolubili.
+        \end{itemize}
     \end{itemize}
 
     \item \textbf{Azioni di Gruppo, Formula delle Classi, Teoremi di Cayley, Cauchy e Poincaré:}
     \begin{itemize}
-        \item Studia: Machì Cap. 3.1 e Cap. 3.4, poi Herstein Cap. 2.9 (Teorema di Cayley) e Herstein Cap. 2.11 (Equazione delle classi e Teorema di Cauchy).
-        \item \textbf{Carenza dei libri (Vedi dagli Appunti):} A lezione (Lez. 2 e 6) il Teorema di Cauchy e il Piccolo Teorema di Fermat vengono dimostrati tramite l'azione del gruppo ciclico $\mathbb{Z}/p\mathbb{Z}$ su $p$-uple (i libri usano dimostrazioni algebriche classiche). Inoltre il Teorema di Poincaré (sull'indice del sottogruppo normale contenuto in $H$) in Machì è confinato all'esercizio 6 del Cap. 3; vedilo direttamente dagli appunti della Lezione 6.
-        \item \textbf{Ulteriori risultati dalle Lezioni:} Corrispondenza biunivoca tra orbita e classi laterali dello stabilizzatore (Lezione 1), esistenza di catene normali a quozienti di ordine $p$ nei $p$-gruppi finiti (Lezione 2), azioni transitive e Teorema di Jordan (esistenza di un elemento senza punti fissi su insiemi con almeno 2 elementi e non-ricopribilità di un gruppo finito tramite i coniugati di un sottogruppo proprio; Lezione 5).
+        \item Studia: Machì Cap. 3.1 (azioni di gruppo, orbite e stabilizzatori) e le sole sezioni di Machì Cap. 3.4 che non dipendono dai Teoremi di Sylow (rimandando eventuali applicazioni con Sylow al Punto 8).
+        \item Integra con: Herstein Cap. 2.9 (Teorema di Cayley, solo se non già studiato in Machì Cap. 1.1) e Herstein Cap. 2.11 (limitatamente all'equazione delle classi e al Teorema di Cauchy; salta la reintroduzione del coniugio già vista in Machì Cap. 2.3 e rimanda gli esempi su $S_n$ al Punto 5).
+        \item \textbf{Integrazione da \textit{Appunti Algebra 1} (Del Corso) [Carenza dei libri]:} \S 1.3--\S 1.4 (pp. 9--16 e sezione sui $p$-gruppi): Corrispondenza biunivoca tra orbita e classi laterali dello stabilizzatore; dimostrazione del Teorema di Cauchy e del Piccolo Teorema di Fermat tramite l'azione del gruppo ciclico $\mathbb{Z}/p\mathbb{Z}$ su $p$-uple (i libri usano dimostrazioni algebriche classiche); applicazioni strutturali dell'equazione delle classi ai $p$-gruppi finiti (centro non banale, abelianità dei gruppi di ordine $p^2$, esistenza di una catena di sottogruppi normali a quozienti di ordine $p$ e proprietà $H \lneq N_G(H)$ per ogni sottogruppo proprio $H \lneq G$).
+        \item \textbf{Integrazione da \textit{Complementi di Algebra 1} (Lombardo):}
+        \begin{itemize}
+            \item \S 1.7 (pp. 25--33): Teorema di Jordan (esistenza di un elemento senza punti fissi in azioni transitive con $|X| \ge 2$ e impossibilità per un gruppo finito di essere unione dei coniugati di un sottogruppo proprio); criterio dell'indice minimo primo (se $[G:H]=p$ con $p$ minimo primo che divide $|G|$, allora $H \triangleleft G$); Lemma normalizzatore-centralizzatore ($N_G(H)/C_G(H) \hookrightarrow \text{Aut}(H)$); dimostrazione alternativa di Cauchy e Piccolo Teorema di Fermat; ciclicità dei gruppi di ordine $15$; Teorema di Poincaré (esistenza di $N \le H$ normale in $G$ con $n \mid [G:N] \mid n!$, in Machì confinato all'es. 6 del Cap. 3). \textit{(Rimanda al Punto 5 l'esercizio di \S 1.7 sul sottogruppo normale di indice $2$ nei gruppi di ordine $2d$ con $d$ dispari, che utilizza la parità delle permutazioni).}
+            \item \textit{Approfondimenti opzionali ($\star$):} \S 1.7 (Es. 1.69 e Approf. 1.70: immersione di un gruppo finito in $\text{GL}_n(K)$ e dei $p$-gruppi nelle matrici triangolari superiori) e \S 1.8 (p. 34: Lemma di Burnside sul conteggio delle orbite tramite punti fissi e formula per il numero di classi di coniugio $k(G)$).
+        \end{itemize}
     \end{itemize}
 
     \item \textbf{Gruppi di Permutazioni ($S_n, A_n$) e Semplicità di $A_n$:}
     \begin{itemize}
-        \item Studia prima: Herstein Cap. 2.10.
-        \item Poi passa a: Machì Cap. 2.8 e Cap. 3.6 per la decomposizione in cicli disgiunti, la parità, la struttura delle classi di coniugio e la dimostrazione della semplicità di $A_5$ e $A_n$ ($n \ge 5$).
-        \item \textbf{Integrazione dagli Appunti/Esercitazioni:} Conteggio delle permutazioni con struttura ciclica assegnata (Lezione 4), sdoppiamento (splitting) delle classi di coniugio pari di $S_n$ in $A_n$, centralizzatori e normalizzatori di cicli e prodotti di cicli in $S_n$, sottogruppi abeliani transitivi e di cardinalità massima in $S_n$ (Lezioni 8 e 9) e unicità di $A_n$ come sottogruppo normale proprio non banale di $S_n$ per $n \ge 5$ (Lezione 15).
+        \item Studia la parte base su uno dei due testi (senza ripeterla su entrambi): Herstein Cap. 2.10 (più intuitivo) oppure Machì Cap. 2.8 (più compatto) per decomposizione in cicli disgiunti, parità e gruppo alterno $A_n$.
+        \item Poi passa a: Machì Cap. 2.3.1 (struttura delle classi di coniugio in $S_n$, rimandato dal Punto 2; confrontabile con gli esempi su $S_n$ di Herstein Cap. 2.11) e Machì Cap. 3.6 (dimostrazione della semplicità di $A_5$ e $A_n$ per $n \ge 5$).
+        \item \textbf{Integrazione da \textit{Appunti Algebra 1} (Del Corso):} Sezione su $S_n$: Conteggio delle permutazioni con struttura ciclica assegnata e criterio sui quadrati in $S_n$ (una permutazione è un quadrato se e solo se i cicli di lunghezza pari compaiono in numero pari per ciascuna lunghezza).
+        \item \textbf{Integrazione da \textit{Complementi di Algebra 1} (Lombardo):}
+        \begin{itemize}
+            \item \S 1.7 (parte rimandata dal Punto 4): Esistenza e unicità del sottogruppo normale di indice $2$ nei gruppi di ordine $2d$ ($d$ dispari) tramite immersione di Cayley in $S_{2d}$ e omomorfismo segno.
+            \item \S 1.9.1--\S 1.9.3 e \S 1.9.5--\S 1.9.10 (pp. 35--37, 39--49): Insiemi di generatori di $S_n$ e $A_n$; formula del coniugio, centralizzatori e normalizzatori di cicli e prodotti di cicli in $S_n$; sottogruppi abeliani transitivi di $S_n$ ($|G|=n$); sottogruppi derivati $S_n'$ e $A_n'$; criterio di sdoppiamento (splitting) delle classi di coniugio pari di $S_n$ in $A_n$ con tabelle di $A_5$ e $A_6$; Lemma 1.91 (elementi di ordine coprimo con $[G:N]$ stanno in $N$) e semplicità di $A_n$ per $n \ge 5$; centro banale e classificazione dei sottogruppi normali di $S_n$ (unicità di $A_n$ come sottogruppo normale proprio non banale per $n \ge 5$); sottogruppi di $S_n$ di indice $n$ isomorfi a $S_{n-1}$.
+            \item \textit{Approfondimenti opzionali ($\star$):} \S 1.9.4 (pp. 37--39: sottogruppi abeliani di cardinalità massima in $S_n$ nei casi $3m$, $3m+1$, $3m+2$) e \S 1.9.11 (pp. 49--51: dimostrazione che $\text{Aut}(S_n) = \text{Inn}(S_n) \cong S_n$ per $n \ne 2, 6$; dalle esercitazioni del corso integra inoltre $\text{Aut}(A_4) \cong S_4$). \textit{(Rimanda \S 1.9.12 sull'automorfismo esterno di $S_6$ al Punto 8, perché usa i sei $5$-Sylow di $S_5$).}
+        \end{itemize}
     \end{itemize}
 
-    \item \textbf{Teoremi di Sylow e Classificazione dei Gruppi Finiti:}
+    \item \textbf{Prodotti Diretti, Prodotti Semidiretti e Olomorfo:} \textit{(Collocato prima di Abeliani Finiti e Sylow in quanto prerequisito diretto per entrambi).}
     \begin{itemize}
-        \item Studia prima: Herstein Cap. 2.12 per comprendere l'esistenza dei $p$-Sylow (inclusa l'elegante dimostrazione di Wielandt).
-        \item Poi passa a: Machì Cap. 3.2 per un'ampia ed eccellente casistica applicativa alla non-semplicità dei gruppi.
-        \item \textbf{Carenza dei libri (Vedi dagli Appunti/Esercitazioni):} La tecnica procedurale di Classificazione dei gruppi di ordine piccolo (ordini $pq, 8, 12, 15, 30, 44, 45, 60, 75, 105$) mediante il conteggio dei Sylow e i prodotti semidiretti va integrata dagli appunti delle esercitazioni (Lezioni 11, 12, 14, 15, 17, 18).
-        \item \textbf{Integrazione sugli Esempi Notevoli:} Studio del gruppo dei quaternioni $Q_8$ (rappresentazione regolare sinistra e non-immergibilità in $S_6$; Lezione 12), del gruppo speciale lineare $\text{SL}_2(\mathbb{F}_3)$ (Lezione 18) e tecniche di non-semplicità tramite azioni sui $p$-Sylow o sui laterali e intersezioni di $p$-Sylow (Lezione 15).
+        \item Studia: Machì Cap. 2.6 e Cap. 2.7 (prodotti diretti interni ed esterni, prodotti semidiretti $N \rtimes_\varphi H$ e gruppo olomorfo).
+        \item Consultazione facoltativa: Herstein Cap. 2.13 (solo se desideri esercizi aggiuntivi sui prodotti diretti in preparazione a Herstein Cap. 2.14, senza ristudiare la teoria).
+        \item \textbf{Integrazione da \textit{Appunti Algebra 1} (Del Corso):} \S 1.11--\S 1.12 (pp. 28--35): Costruzione di $H \rtimes_\varphi K$ e teoremi di riconoscimento/decomposizione interna per prodotti diretti e semidiretti.
+        \item \textbf{Integrazione da \textit{Complementi di Algebra 1} (Lombardo):}
+        \begin{itemize}
+            \item \S 1.5 (pp. 19--22, rimandato dal Punto 2): Criterio $\text{Aut}(H \times K) \cong \text{Aut}(H) \times \text{Aut}(K)$ per fattori caratteristici, caso $(|H|,|K|)=1$, controesempio $\text{Aut}(\mathbb{Z} \times \mathbb{Z}/n\mathbb{Z})$ e applicazione al Teorema Cinese del Resto per $(\mathbb{Z}/mn\mathbb{Z})^*$.
+            \item \S 1.10 (pp. 55--61): Decomposizione $S_4 \cong V_4 \rtimes S_3$; struttura di prodotto semidiretto del gruppo delle sostituzioni lineari $\text{Aff}(\mathbb{Z}/n\mathbb{Z}) \cong \mathbb{Z}/n\mathbb{Z} \rtimes (\mathbb{Z}/n\mathbb{Z})^* \cong \text{Aut}(D_n)$; esempi di prodotti semidiretti con $\varphi$ non banale isomorfi al prodotto diretto ($\text{GL}_3(\mathbb{R})$ e $G \rtimes_\varphi G \cong G \times G$); criteri sufficienti di isomorfismo (caso $\mathbb{Z}/p\mathbb{Z} \rtimes \mathbb{Z}/q\mathbb{Z}$) e di non-isomorfismo tra prodotti semidiretti (\S 1.10.4, da riprendere operativamente nel Punto 8).
+        \end{itemize}
     \end{itemize}
 
     \item \textbf{Teorema di Struttura dei Gruppi Abeliani Finiti:}
     \begin{itemize}
-        \item Studia: Herstein Cap. 2.14 (trattazione diretta ed essenziale per il caso finito; Machì lo colloca al Cap. 4.3 all'interno del caso infinitamente generato).
+        \item Studia: Herstein Cap. 2.14 (trattazione diretta ed essenziale per il caso finito; Machì lo colloca al Cap. 4.3 all'interno del caso finitamente generato). \textit{(Nota: pur trovandosi dopo Cap. 2.12 in Herstein, la decomposizione in $p$-sottogruppi per i gruppi abeliani finiti discende direttamente dal Teorema di Cauchy già studiato al Punto 4 e non richiede i Teoremi di Sylow generali).}
+        \item \textbf{Integrazione da \textit{Appunti} / \textit{Complementi}:} Nessuna carenza rilevante rispetto a Herstein Cap. 2.14 (da padroneggiare qui prima del Punto 8 per elencare i gruppi abeliani nelle classificazioni di ordine assegnato).
     \end{itemize}
 
-    \item \textbf{Prodotti Diretti, Prodotti Semidiretti e Olomorfo:}
+    \item \textbf{Teoremi di Sylow e Classificazione dei Gruppi Finiti:}
     \begin{itemize}
-        \item \textbf{Studia dai libri:} Herstein Cap. 2.13 (Prodotti diretti interni ed esterni) e Machì Cap. 2.6 e Cap. 2.7 (Prodotti diretti, prodotti semidiretti $N \rtimes_\varphi H$ e gruppo olomorfo).
-        \item \textbf{Integrazione dagli Appunti/Esercitazioni:} Teoremi di riconoscimento/decomposizione per prodotti diretti e semidiretti interni (Lezione 7), criteri sufficienti di isomorfismo e non-isomorfismo tra prodotti semidiretti, casi in cui $N \rtimes_\varphi H \cong N \times H$ con $\varphi$ non banale (Lezioni 14 e 18), presentazioni di gruppi e gruppo delle sostituzioni lineari $\text{Aff}(\mathbb{Z}/n\mathbb{Z}) \cong \mathbb{Z}/n\mathbb{Z} \rtimes (\mathbb{Z}/n\mathbb{Z})^* \cong \text{Aut}(D_n)$ (Lezioni 5 e 18).
+        \item Studia i Teoremi di Sylow su un solo testo portante: ad esempio Machì Cap. 3.2 (in continuità con le azioni di Machì Cap. 3.1, inclusa l'ampia casistica sulla non-semplicità dei gruppi) e integra da Herstein Cap. 2.12 solo la dimostrazione di Wielandt (e l'uso dei laterali doppi di Cap. 2.5, se di interesse); in alternativa, studia la teoria su Herstein Cap. 2.12 e usa Machì Cap. 3.2 solo per le applicazioni alla non-semplicità.
+        \item \textbf{Integrazione da \textit{Appunti Algebra 1} (Del Corso) [Carenza dei libri]:} Sezione sui Teoremi di Sylow e \S 1.15 (pp. 51--55): Tecnica procedurale di classificazione dei gruppi di ordine piccolo (ordini $pq, 8, 12, 15, 30, 44, 45, 60, 75, 105$) mediante conteggio dei $p$-Sylow e prodotti semidiretti; studio completo del gruppo dei quaternioni $Q_8$ (presentazione, normalità di tutti i sottogruppi, non-immergibilità in $S_6$ e immersione minima in $S_8$ tramite rappresentazione regolare sinistra).
+        \item \textbf{Integrazione da \textit{Complementi di Algebra 1} (Lombardo):}
+        \begin{itemize}
+            \item \S 1.10.4 (ripresa applicativa): Uso dei criteri di isomorfismo e non-isomorfismo tra prodotti semidiretti nella classificazione dei gruppi di ordine piccolo.
+            \item \S 1.11 (pp. 62--65): Classificazione dei gruppi semplici di ordine $\le 100$ (tecniche di non-semplicità tramite azioni sui $p$-Sylow o sui laterali e intersezioni di $p$-Sylow, con studio dei casi $56$, $72$ e $80$), conteggio dei $2$-Sylow di $A_5$ ($n_2 = 5$) e dimostrazione che $A_5$ è l'unico gruppo semplice di ordine $60$.
+            \item \textit{Approfondimenti opzionali ($\star$):} \S 1.9.12 (pp. 51--54, rimandato dal Punto 5): Costruzione di un automorfismo esterno di $S_6$ tramite i sei $5$-Sylow di $S_5$ e $\text{Out}(S_6) \cong \mathbb{Z}/2\mathbb{Z}$; \S 1.12 (pp. 66--67): Studio del gruppo speciale lineare $\text{SL}_2(\mathbb{F}_3)$ (ordine $24$, calcolo del centro, isomorfismo $\text{SL}_2(\mathbb{F}_3)/Z \cong A_4$ e unico $2$-Sylow isomorfo a $Q_8$ coincidente con il sottogruppo derivato).
+        \end{itemize}
     \end{itemize}
 \end{enumerate}
 
 % ============================================================================
 \section*{MODULO 2: Teoria degli Anelli, Polinomi e Domini}
 
-\textbf{Premessa:} Antonio Machì non tratta la Teoria degli Anelli nei suoi libri. Pertanto, l'intero Modulo 2 si studia su Herstein e dagli appunti delle lezioni.
+\textbf{Premessa:} Antonio Machì non tratta la Teoria degli Anelli nei suoi libri. Pertanto, l'intero Modulo 2 si studia su Herstein e sulle dispense del corso.
 
 \begin{enumerate}
     \item \textbf{Aritmetica negli Interi, Anelli, Ideali e Anelli Quoziente:}
     \begin{itemize}
-        \item Studia: Herstein da Cap. 1.3 a Cap. 3.5 (scorrere prima Cap. 1.3 sugli interi e congruenze, poi i concetti fondamentali di anelli, ideali e teoremi d'isomorfismo nei Cap. 3.1--3.5).
-        \item \textbf{Integrazione dagli Appunti:} Operazioni tra ideali (somma, prodotto, intersezione), estensione e contrazione di ideali, Teorema di corrispondenza per anelli e Teorema di Krull sull'esistenza di ideali massimali (ogni ideale proprio di un anello commutativo unitario è contenuto in un ideale massimale, dimostrato tramite il Lemma di Zorn; Lezioni 13 e 16).
+        \item Studia: Herstein Cap. 1.3 (ripasso su interi e congruenze) e Cap. 3.1--3.5 (anelli, ideali, anelli quoziente, teoremi d'isomorfismo e prime proprietà su ideali primi e massimali).
+        \item \textbf{Integrazione da \textit{Appunti Algebra 1} (Del Corso):}
+        \begin{itemize}
+            \item Sezioni iniziali su anelli, ideali e omomorfismi: Operazioni tra ideali (somma $I+J$, prodotto $IJ$, intersezione $I \cap J$, ideale trasportatore/quoziente $(I:J)$ e definizione di radicale $\sqrt{I}$), estensione e contrazione di ideali tramite omomorfismi, Teorema di corrispondenza per anelli e semplicità dell'anello delle matrici $M_n(K)$ (assenza di ideali bilateri propri).
+            \item \S 2.5 (pp. 73--75): Lemma di Zorn e Teorema di Krull sull'esistenza di ideali massimali (ogni ideale proprio di un anello commutativo unitario è contenuto in un ideale massimale).
+        \end{itemize}
+        \item \textbf{Integrazione da \textit{Complementi di Algebra 1} (Lombardo):} \S 2.5 (solo p. 75, proprietà elementari del radicale $\sqrt{IJ} = \sqrt{I \cap J} = \sqrt{I} \cap \sqrt{J}$). \textit{(Rimanda le Proposizioni 2.12--2.13 sul nilradicale al Punto 3 dopo la localizzazione, e la Proposizione 2.14 sugli invertibili di $A[x]$ e i quozienti di $\mathbb{Q}[x,y]$ al Punto 5 dopo gli anelli di polinomi).}
     \end{itemize}
 
     \item \textbf{Teorema Cinese del Resto (TCR) e Operazioni tra Ideali:}
     \begin{itemize}
-        \item Studia: Herstein Cap. 3.4 (esercizi) e Cap. 1.3.
-        \item \textbf{Carenza del libro (Vedi dagli Appunti):} A lezione il TCR è formulato in forma algebrica generale per ideali comassimali ($I+J=A \Rightarrow A/(I \cap J) \cong A/I \times A/J$) e applicato all'interpolazione polinomiale e ad anelli di polinomi. Vedilo dagli appunti delle Lezioni 16 e 22.
+        \item Esercizi mirati su Herstein: Cap. 1.3 (es. 15 sul TCR in $\mathbb{Z}$) e Cap. 3.4 (esercizi sulle operazioni tra ideali), senza rileggere la teoria già svolta al Punto 1.
+        \item \textbf{Integrazione da \textit{Appunti Algebra 1} (Del Corso) [Carenza del libro]:} Formulazione algebrica generale del TCR per ideali comassimali ($I+J=A \Rightarrow A/(I \cap J) \cong A/I \times A/J$, esteso a $n$ ideali a due a due comassimali) e recupero del TCR aritmetico in $\mathbb{Z}$ come caso particolare.
+        \item \textbf{Integrazione da \textit{Complementi di Algebra 1} (Lombardo):} \S 2.5 (pp. 77--78, parte sulla coprimalità): Identità di coprimalità tra ideali (es.\ $I^n + J^n + K^n = A$ e $IJ + JK + IK = A$). \textit{(Rimanda \S 2.1 sull'interpolazione polinomiale tramite TCR al Punto 5, dopo aver studiato gli anelli di polinomi).}
     \end{itemize}
 
     \item \textbf{Anello delle Frazioni e Localizzazione:}
     \begin{itemize}
-        \item \textbf{GRAVE CARENZA NEL LIBRO (Vedi dagli Appunti del Corso):} Herstein al Cap. 3.6 costruisce esclusivamente il campo dei quozienti di un dominio d'integrità. La costruzione generale dell'anello delle frazioni $S^{-1}A$ per una generica parte moltiplicativa $S$, la localizzazione ad un ideale primo $A_{\mathfrak{p}} = (A \setminus \mathfrak{p})^{-1}A$, lo studio degli ideali di $S^{-1}A$ e l'anello $\mathbb{Z}_{\text{(dispari)}}$ devono essere studiati dagli appunti delle Lezioni 19 e 22.
-        \item \textbf{Approfondimenti dalle Lezioni:} Caratterizzazione degli elementi invertibili di $S^{-1}A$, corrispondenza biunivoca tra gli ideali primi di $S^{-1}A$ e gli ideali primi di $A$ disgiunti da $S$, e proprietà universale del campo dei quozienti (Lezione 19).
+        \item \textbf{GRAVE CARENZA NEL LIBRO:} Herstein al Cap. 3.6 costruisce esclusivamente il campo dei quozienti di un dominio d'integrità. L'argomento va quindi studiato integralmente dalle dispense. Salta Herstein Cap. 3.6 (o leggilo solo come consultazione rapida): la costruzione generale di $S^{-1}A$ negli \textit{Appunti} include il campo dei quozienti come caso particolare ed evita di ripetere due volte la costruzione.
+        \item \textbf{Integrazione da \textit{Appunti Algebra 1} (Del Corso):} Sezione su anello delle frazioni e localizzazione: Costruzione generale dell'anello delle frazioni $S^{-1}A$ per una generica parte moltiplicativa $S$, proprietà universale (inclusa quella del campo dei quozienti), caratterizzazione degli elementi invertibili di $S^{-1}A$, corrispondenza biunivoca tra gli ideali primi di $S^{-1}A$ e gli ideali primi di $A$ disgiunti da $S$, localizzazione ad un ideale primo $A_{\mathfrak{p}} = (A \setminus \mathfrak{p})^{-1}A$ e definizione di anello locale.
+        \item \textbf{Integrazione da \textit{Complementi di Algebra 1} (Lombardo):}
+        \begin{itemize}
+            \item \S 2.2 (pp. 70--71): Costruzione esplicita della localizzazione $\mathbb{Z}_{\mathfrak{p}} = S^{-1}\mathbb{Z}$ con $S = \mathbb{Z} \setminus \mathfrak{p}$, verifica che $S^{-1}\mathfrak{p}$ è l'unico ideale massimale, corrispondenza degli ideali primi ed esempio dettagliato di $\mathbb{Z}_{(2)}$ (ovvero $\mathbb{Z}_{\text{(dispari)}}$).
+            \item \S 2.5 (Proposizioni 2.12--2.13, pp. 75--76): Caratterizzazione del nilradicale $\sqrt{(0)} = \bigcap \mathfrak{p}$ e del radicale di un ideale $\sqrt{I} = \bigcap_{\mathfrak{p} \supseteq I} \mathfrak{p}$.
+        \end{itemize}
     \end{itemize}
 
     \item \textbf{Domini Euclidei, PID, UFD e Interi di Gauss $\mathbb{Z}[i]$:}
     \begin{itemize}
-        \item Studia: Herstein Cap. 3.7 e Cap. 3.8.
-        \item Integrazione dagli Appunti: Dagli appunti della Lezione 24 integra la dimostrazione che $|\mathbb{Z}[i]/(z)| = N(z) = a^2+b^2$.
-        \item \textbf{Integrazione dagli Appunti/Esercitazioni:} Applicazione degli interi di Gauss alle terne pitagoriche (Lezione 20), fattorizzazione in $\mathbb{Z}[i]$ dei primi razionali ($p=2$, $p \equiv 1 \pmod 4$, $p \equiv 3 \pmod 4$), classificazione completa degli elementi primi di $\mathbb{Z}[i]$ e dei quozienti per ideali primi, caratterizzazione degli interi rappresentabili come somma di due quadrati ($x^2+y^2=n$) e controesempio di PID non euclideo dato da $\mathbb{Z}\!\left[\frac{1+\sqrt{-19}}{2}\right]$ (Lezioni 23 e 24).
+        \item Studia: Herstein Cap. 3.7 e Cap. 3.8 (coprono esclusivamente Domini Euclidei e Interi di Gauss $\mathbb{Z}[i]$; la teoria generale di PID e UFD va studiata dagli \textit{Appunti} \S 2.8--\S 2.10, mentre in Herstein la definizione generale di UFD compare solo nel Cap. 3.11 al Punto 5).
+        \item \textbf{Integrazione da \textit{Appunti Algebra 1} (Del Corso):}
+        \begin{itemize}
+            \item \S 2.8--\S 2.10 (pp. 86--100): Catena $\text{ED} \Rightarrow \text{PID} \Rightarrow \text{UFD}$, caratterizzazione degli UFD tramite la condizione delle catene ascendenti sugli ideali principali (con cenno agli anelli noetheriani) e controesempi espliciti di domini non UFD ($\mathbb{Z}[\sqrt{-5}]$ e $K[\{x^{1/n}\}_{n \ge 1}]$).
+            \item \S 2.11 (pp. 101--103): Applicazione della fattorizzazione unica in $\mathbb{Z}[i]$ alla determinazione delle terne pitagoriche primitive (e cenno all'Ultimo Teorema di Fermat in $\mathbb{Z}[\zeta_p]$).
+        \end{itemize}
+        \item \textbf{Integrazione da \textit{Complementi di Algebra 1} (Lombardo):}
+        \begin{itemize}
+            \item \S 2.4 (p. 74, prima parte sui PID): Ogni ideale primo non nullo in un PID è massimale; ogni quoziente dominio di un PID $A$ è un campo oppure è isomorfo ad $A$. \textit{(Rimanda la caratterizzazione $C[x]$ PID $\iff C$ campo al Punto 5).}
+            \item \S 2.6 (pp. 80--86): Studio completo di $\mathbb{Z}[i]$: gruppo delle unità $\{\pm 1, \pm i\}$, fattorizzazione dei primi razionali ($p=2$, $p \equiv 1 \pmod 4$, $p \equiv 3 \pmod 4$), classificazione completa degli elementi primi di $\mathbb{Z}[i]$ (\S 2.6.1), descrizione dei quozienti per ideali primi (\S 2.6.2: $\mathbb{Z}[i]/(1+i) \cong \mathbb{F}_2$, $\mathbb{Z}[i]/(p) \cong \mathbb{F}_{p^2}$ per $p \equiv 3$, $\mathbb{Z}[i]/(a+bi) \cong \mathbb{F}_p$ per $p \equiv 1$), formula $|A/I^n| = |A/I|^n$ nei PID, dimostrazione che $|\mathbb{Z}[i]/(z)| = N(z) = a^2+b^2$ e applicazione al numero di soluzioni intere di $x^2+y^2=n$.
+            \item \S 2.7 (pp. 87--89): Controesempio di PID non euclideo dato da $\mathbb{Z}\!\left[\frac{1+\sqrt{-19}}{2}\right]$ (descrizione tramite polinomio minimo $x^2-x+5$, determinazione degli invertibili $\{\pm 1\}$ e dimostrazione per assurdo che non ammette alcuna funzione grado euclidea).
+        \end{itemize}
     \end{itemize}
 
     \item \textbf{Anelli di Polinomi, Lemma di Gauss e Criterio di Eisenstein:}
     \begin{itemize}
-        \item Studia: Herstein da Cap. 3.9 a Cap. 3.11.
-        \item \textbf{Teorema Extra da fare assolutamente:} Studia Herstein Cap. 3.11 (Teorema $A$ UFD $\Rightarrow A[x]$ UFD), teorema fondamentale per comprendere la fattorizzazione in più variabili ($\mathbb{Z}[x_1,\dots,x_n]$, $K[x_1,\dots,x_n]$).
-        \item \textbf{Carenza del libro (Vedi dagli Appunti):} La classificazione completa degli ideali primi di $\mathbb{Z}[x]$ (ideali $(0)$, $(p)$, $(f(x))$, e massimali $(p, f(x))$) e la nozione di radicale di un ideale ($\sqrt{I} = \bigcap_{\mathfrak{p} \supseteq I} \mathfrak{p}$) con l'ideale dei nilpotenti vanno studiate dagli appunti delle Lezioni 22 e 23.
-        \item \textbf{Ulteriori risultati dalle Esercitazioni:} Controesempi di UFD non PID ($\mathbb{Z}[x]$ e $K[x,y]$; Lezione 21), caratterizzazione degli elementi invertibili in un generico anello di polinomi $A[x]$ (anche in presenza di nilpotenti) e proprietà strutturali dei quozienti dei PID (Lezione 23).
+        \item Studia: Herstein Cap. 3.9--3.10 (anelli di polinomi, Lemma di Gauss e Criterio di Eisenstein) e Cap. 3.11 (in particolare la definizione generale di UFD e il Teorema fondamentale $A$ UFD $\Rightarrow A[x]$ UFD, essenziale per la fattorizzazione in più variabili $\mathbb{Z}[x_1,\dots,x_n]$ e $K[x_1,\dots,x_n]$).
+        \item \textbf{Integrazione da \textit{Appunti Algebra 1} (Del Corso):} Dimostrazione che $\mathbb{Z}[x]$ e $K[x,y]$ sono UFD ma non PID (controesempi alla freccia inversa $\text{UFD} \not\Rightarrow \text{PID}$).
+        \item \textbf{Integrazione da \textit{Complementi di Algebra 1} (Lombardo) [Carenze del libro]:}
+        \begin{itemize}
+            \item \S 2.1 (p. 69, rimandato dal Punto 2): Applicazione del Teorema Cinese del Resto all'interpolazione polinomiale in $\mathbb{Q}[x]$ (esistenza e unicità del polinomio interpolatore di grado $\le n-1$ e generalizzazioni).
+            \item \S 2.3 (pp. 72--73): Classificazione completa di tutti gli ideali primi e massimali di $\mathbb{Z}[x]$ — cioè $(0)$, $(p)$, $(f(x))$ e massimali $(p, f(x))$ con $\overline{f}$ irriducibile in $\mathbb{F}_p[x]$ — e dimostrazione che gli ideali principali $(f(x))$ non sono massimali (sfrutta $S^{-1}\mathbb{Z}[x] \cong \mathbb{Q}[x]$ e il fatto che $\mathbb{F}_p[x]$ e $\mathbb{Q}[x]$ sono PID).
+            \item \S 2.4 (p. 74, seconda parte): Dimostrazione che $C[x]$ è PID $\iff C$ è un campo.
+            \item \S 2.5 (Proposizione 2.14 e pp. 77--79, rimandato dal Punto 1): Caratterizzazione completa degli elementi invertibili in un generico anello di polinomi $A[x]$ ($a_0 \in A^*$ e $a_i$ nilpotenti per $i \ge 1$) ed esempi espliciti di quozienti di $\mathbb{Q}[x,y]$ ($\mathbb{Q}[x,y]/(x-1,y-1) \cong \mathbb{Q}$ e $\mathbb{Q}[x,y]/(x-y) \cong \mathbb{Q}[x]$).
+        \end{itemize}
     \end{itemize}
 \end{enumerate}
 
 % ============================================================================
 \section*{MODULO 3: Teoria dei Campi e Teoria di Galois}
 
-\textbf{Premessa:} Anche questo modulo si studia sul testo di Herstein e sugli appunti del corso.
+\textbf{Premessa:} Anche questo modulo si studia sul testo di Herstein e sulle dispense del corso.
 
 \begin{enumerate}
-    \item \textbf{Ampliamenti di Campi, Elementi Algebrici, Polinomi Minimi e Torri:}
+    \item \textbf{Ampliamenti di Campi, Polinomi Minimi, Torri e Campi di Spezzamento:}
     \begin{itemize}
-        \item Studia: Herstein Cap. 5.1.
-        \item \textbf{Integrazione dagli Appunti:} Esempi di estensioni algebriche di grado infinito e Teorema di esistenza e unicità della chiusura algebrica di un campo, con particolare riferimento alla chiusura algebrica $\overline{\mathbb{Q}}$ (Lezione 25).
+        \item Studia: Herstein Cap. 5.1 e Cap. 5.3.
+        \item \textbf{Integrazione da \textit{Appunti Algebra 1} (Del Corso):}
+        \begin{itemize}
+            \item \S 3.1 (pp. 104--111): Proprietà del composto di estensioni $LM$ (in particolare $\text{mcm}(m,n) \mid [LM:K]$), campo degli elementi algebrici ed esempi di estensioni algebriche di grado infinito (in particolare $\overline{\mathbb{Q}}$).
+            \item \S 3.2 (pp. 112--118) e \S 3.10 (p. 145): Definizione di chiusura algebrica $\overline{K}$, Teorema di esistenza e unicità della chiusura algebrica, costruzione di $\overline{\mathbb{Q}}$ e complementi sull'estensione degli omomorfismi di campi. \textit{(Poiché in Herstein i campi di spezzamento compaiono al Cap. 5.3, puoi leggerne la definizione prima di affrontare \S 3.2).}
+        \end{itemize}
+        \item \textbf{Integrazione da \textit{Complementi di Algebra 1} (Lombardo):} Nessuna integrazione in questa fase introduttiva (i \textit{Complementi} di Capitolo 3 partono dalle estensioni normali al Punto 3).
     \end{itemize}
 
-    \item \textbf{Immersioni, Criterio della Derivata e Campi Perfetti:}
+    \item \textbf{Immersioni, Criterio della Derivata, Separabilità e Campi Perfetti:}
     \begin{itemize}
         \item Studia: Herstein Cap. 5.5.
-        \item \textbf{Carenza del libro (Vedi dagli Appunti):} La definizione formale di campo perfetto (caratteristica 0 o endomorfismo di Frobenius surgettivo) e il calcolo esplicito del numero di immersioni per estensioni algebriche vanno integrati dagli appunti delle Lezioni 25 e 26.
-        \item \textbf{Approfondimenti dalle Lezioni:} Teorema dell'elemento primitivo per estensioni finite separabili (Herstein Cap. 5.5; Lezione 29) e caratterizzazione del polinomio minimo di un elemento in termini delle sue immersioni (Lezione 28).
+        \item \textbf{Integrazione da \textit{Appunti Algebra 1} (Del Corso) [Carenze del libro]:}
+        \begin{itemize}
+            \item Sezioni su separabilità e immersioni: Definizione esplicita di polinomio ed estensione separabile; definizione formale di campo perfetto (caratteristica $0$ oppure endomorfismo di Frobenius surgettivo); calcolo esplicito del numero di immersioni nella chiusura algebrica $\overline{K}$ (es.\ Esempio 3.42 su $\mathbb{Q}(\sqrt[3]{2})$) e caratterizzazione del polinomio minimo di un elemento in termini delle sue immersioni.
+            \item \S 3.6 (pp. 130--131): Enunciato e dimostrazione generale del Teorema dell'elemento primitivo per estensioni finite e separabili (non limitata al solo caso multiquadratico).
+        \end{itemize}
+        \item \textbf{Integrazione da \textit{Complementi di Algebra 1} (Lombardo):} Nessuna integrazione obbligatoria prima delle estensioni normali e di Galois (Punto 3).
     \end{itemize}
 
-    \item \textbf{Estensioni Normali, Campi di Spezzamento e Teorema di Galois:}
+    \item \textbf{Estensioni Normali e Teorema di Galois:}
     \begin{itemize}
-        \item Studia: Herstein Cap. 5.3 e Cap. 5.6.
-        \item \textbf{Integrazione dagli Appunti/Esercitazioni:} Lemma di Artin ($K/K^G$ è di Galois con gruppo $G$; Lezione 30), Teorema fondamentale della corrispondenza di Galois (corrispondenza antìtona tra sottogruppi e sottocampi intermedi, coniugio e sottogruppi normali, sottoestensioni abeliane; Lezione 29), comportamento del gruppo di Galois per traslazione e composto di estensioni ($\text{Gal}(KL/L) \cong \text{Gal}(K/K\cap L)$ e $\text{Gal}(K_1K_2/F) \hookrightarrow \text{Gal}(K_1/F) \times \text{Gal}(K_2/F)$; Lezioni 28 e 30), conteggio delle sottoestensioni quadratiche ($2^k - 1$; Lezione 32) e dimostrazione del Teorema Fondamentale dell'Algebra via Teoria di Galois (Lezione 30).
+        \item Studia: Herstein Cap. 5.6 (avvertenza: da fine Cap. 5.5 Herstein assume caratteristica $0$; per la validità del Teorema di Galois in caratteristica $p > 0$, necessaria al Punto 4 sui campi finiti, integra la formulazione per estensioni finite, normali e separabili dagli \textit{Appunti}).
+        \item \textbf{Integrazione da \textit{Appunti Algebra 1} (Del Corso):} Sezione sul Teorema fondamentale della corrispondenza di Galois (corrispondenza antìtona tra sottogruppi e sottocampi intermedi, coniugio e sottogruppi normali, sottoestensioni abeliane).
+        \item \textbf{Integrazione da \textit{Complementi di Algebra 1} (Lombardo):}
+        \begin{itemize}
+            \item \S 3.1 (pp. 91--92): Verifica esplicita di normalità e calcolo di $\text{Gal}$ in esempi chiave ($\mathbb{Q}(\sqrt{2},\sqrt{3})$ e $\mathbb{Q}(\sqrt[3]{2},\zeta_3)$).
+            \item \S 3.3 (pp. 96--97): Gruppi di Galois in uno stesso diagramma a confronto — Teorema delle irrazionalità naturali ($\text{Gal}(KL/L) \cong \text{Gal}(K/(K \cap L))$ per $K/F$ di Galois finita e $L/F$ finita) e comportamento del composto ($\text{Gal}(K_1K_2/F) \hookrightarrow \text{Gal}(K_1/F) \times \text{Gal}(K_2/F)$, con isomorfismo $\iff K_1 \cap K_2 = F$).
+            \item \S 3.5 (pp. 100--101, parte teorica): Lemma di Artin ($K/K^G$ è di Galois con gruppo $G$) e dimostrazione che ogni gruppo finito si realizza come gruppo di Galois di un'estensione di campi (cenni al problema inverso di Galois). \textit{(Il criterio per $\text{Gal}(f) \cong S_p$ contenuto in \S 3.5 può essere studiato qui oppure al Punto 5 insieme agli altri criteri sui polinomi).}
+            \item \S 3.8 (pp. 105--106): Conteggio generale delle sottoestensioni quadratiche di un'estensione di Galois (sempre della forma $2^k - 1$).
+            \item \S 3.12 (p. 114): Dimostrazione puramente algebrica del Teorema Fondamentale dell'Algebra tramite Teoria di Galois e $2$-Sylow.
+        \end{itemize}
     \end{itemize}
 
     \item \textbf{Campi Finiti $\mathbb{F}_{p^n}$ e Automorfismo di Frobenius:}
     \begin{itemize}
-        \item \textbf{Spostamento di collocazione nel libro:} Studia Herstein Cap. 7.1 (Teoremi 7.1.1 e 7.1.2). Herstein colloca i campi finiti nel Capitolo 7.1 (Argomenti scelti), ma nel programma di Pisa essi fanno parte del modulo di Galois (Lezione 27) e va analizzato $\text{Gal}(\mathbb{F}_{p^n}/\mathbb{F}_p)$ generato dal Frobenius $\sigma(x)=x^p$.
+        \item \textbf{Spostamento di collocazione nel libro:} Studia Herstein Cap. 7.1 (tutto il paragrafo, pp. 392--397, dedicato integralmente a esistenza, unicità e proprietà strutturali dei campi finiti). Herstein colloca i campi finiti nel Capitolo 7.1 (Argomenti scelti), ma nel programma di Pisa essi fanno parte del modulo di Galois.
+        \item \textbf{Integrazione da \textit{Appunti Algebra 1} (Del Corso):} Costruzione dei campi finiti come campi di spezzamento di $x^{p^n}-x$ su $\mathbb{F}_p$, ciclicità del gruppo moltiplicativo $\mathbb{F}_{p^n}^*$ e proprietà strutturali delle sottoestensioni.
+        \item \textbf{Integrazione da \textit{Complementi di Algebra 1} (Lombardo):} \S 3.1--\S 3.2 (pp. 91--95, parte su Frobenius): Analisi dell'automorfismo di Frobenius $\sigma(x)=x^p$ e dimostrazione che $\text{Gal}(\mathbb{F}_{p^n}/\mathbb{F}_p) = \langle \sigma \rangle \cong \mathbb{Z}/n\mathbb{Z}$.
     \end{itemize}
 
-    \item \textbf{Estensioni Ciclotomiche e Risolubilità per Radicali:}
+    \item \textbf{Estensioni Ciclotomiche, Calcolo Esplicito di Gruppi di Galois, Costruzioni e Risolubilità per Radicali:}
     \begin{itemize}
-        \item Studia: Herstein Cap. 5.6 (esercizi 16--18 su $\Phi_n(x)$), Cap. 5.7 (Risolubilità per radicali) e Cap. 5.8 (Gruppi di Galois sui razionali).
-        \item \textbf{Carenza del libro (Vedi dagli Appunti):} Il Teorema che $\text{Gal}(\mathbb{Q}(\zeta_n)/\mathbb{Q}) \cong (\mathbb{Z}/n\mathbb{Z})^*$ di ordine $\phi(n)$ e la costruzione dell'elemento primitivo per estensioni multiquadratiche vanno rivisti dalle Lezioni 27, 30 e 32.
-        \item \textbf{Ulteriori argomenti del Programma (Herstein Cap. 5.4 e Appunti):} Costruzioni con riga e compasso (Herstein Cap. 5.4: duplicazione del cubo, trisezione dell'angolo e poligoni regolari costruibili; Lezione 31), sottoestensione reale e sottocampo quadratico dei campi ciclotomici (Lezioni 28 e 32), Teorema fondamentale delle funzioni simmetriche (Herstein Cap. 5.6; Lezione 32), criterio del discriminante ($\text{Gal}(f) \le A_n \iff \Delta \in F^2$; Lezione 32), criterio per polinomi irriducibili di grado primo $p$ con esattamente due radici non reali ($\text{Gal}(f) = S_p$; Lezione 28) e cenni al problema inverso di Galois per gruppi finiti (Lezione 30).
+        \item Studia: Herstein Cap. 5.7 (Risolubilità per radicali, dove viene introdotta anche la nozione di gruppo risolubile) e Cap. 5.8 (Gruppi di Galois sui razionali).
+        \item Richiami su Herstein: Cap. 5.4 (Costruzioni con riga e compasso: in Herstein usa solo Cap. 5.1, quindi puoi leggerlo anche subito dopo il Punto 1, rimandando qui la parte sui poligoni regolari costruibili dagli \textit{Appunti} \S 3.8) e Cap. 5.6 (solo esercizi 16--18 su $\Phi_n(x)$, richiamando senza ristudiarlo il teorema sulle funzioni simmetriche già visto al Punto 3).
+        \item \textbf{Integrazione da \textit{Appunti Algebra 1} (Del Corso):}
+        \begin{itemize}
+            \item \S 3.8 (pp. 137--142): Costruzioni con riga e compasso — numeri costruibili, caratterizzazione tramite torri di estensioni quadratiche e impossibilità dei problemi classici (duplicazione del cubo, trisezione dell'angolo, quadratura del cerchio e poligoni regolari costruibili; integra Herstein Cap. 5.4).
+            \item \S 3.9 (pp. 143--144): Risolubilità per radicali (integra Herstein Cap. 5.7).
+        \end{itemize}
+        \item \textbf{Integrazione da \textit{Complementi di Algebra 1} (Lombardo) [Carenze del libro]:}
+        \begin{itemize}
+            \item \S 3.2 (pp. 93--95) e \S 3.9 (pp. 107--108): Estensioni ciclotomiche — separabilità di $x^n-1$, dimostrazione che $\text{Gal}(\mathbb{Q}(\zeta_n)/\mathbb{Q}) \cong (\mathbb{Z}/n\mathbb{Z})^*$ di ordine $\varphi(n)$, polinomi ciclotomici $\Phi_n(x)$, fattorizzazione $x^n - 1 = \prod_{d \mid n} \Phi_d(x)$, complementi sulle radici dell'unità e sottocampo quadratico di $\mathbb{Q}(\zeta_p)$.
+            \item \S 3.4 (pp. 98--99) e \S 3.6--\S 3.7 (pp. 102--105): Calcoli espliciti di gruppi di Galois — polinomi di grado $3$ (casi $S_3$ e $\mathbb{Z}/3\mathbb{Z}$, con sottocampo reale dei ciclotomici $[\mathbb{Q}(\zeta_n):\mathbb{Q}(\zeta_n)\cap\mathbb{R}]=2$); estensioni multiquadratiche $\text{Gal}(\mathbb{Q}(\sqrt{p_1},\dots,\sqrt{p_n})/\mathbb{Q}) \cong (\mathbb{Z}/2\mathbb{Z})^n$ con costruzione dell'elemento primitivo $\sum \sqrt{p_i}$; classificazione completa dei polinomi biquadratici $x^4+ax^2+b$ ($D_4$, $\mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}$ e $\mathbb{Z}/4\mathbb{Z}$).
+            \item \S 3.5 (pp. 100--101, parte sul criterio $S_p$): Generazione di $S_p$ da un $p$-ciclo e una trasposizione e criterio per polinomi irriducibili su $\mathbb{Q}$ di grado primo $p$ con esattamente $p-2$ radici reali e $2$ non reali ($\text{Gal}(f) = S_p$; integra Herstein Cap. 5.8).
+            \item \S 3.10 (pp. 109--112): Teorema fondamentale delle funzioni simmetriche (integra Herstein Cap. 5.6), definizione del discriminante polinomiale $\Delta$ e criterio del discriminante ($\text{Gal}(f) \le A_n \iff \Delta \in F^2$).
+            \item \textit{Approfondimento opzionale ($\star$):} \S 3.11 (p. 113): Risoluzione esplicita delle equazioni di terzo grado.
+        \end{itemize}
     \end{itemize}
 \end{enumerate}
 
 % ============================================================================
 \section*{Riepilogo delle Parti da ESCLUDERE dai Libri}
 
- Per ottimizzare il tempo ed evitare di disperdersi su argomenti fuori programma:
+Per ottimizzare il tempo ed evitare di disperdersi su argomenti fuori programma:
 
 \begin{itemize}
-    \item Dal testo di Machì: Escludi Cap. 3.5, Cap. 3.7 ($PSL(n,K)$ e gruppo 168), Cap. 4.2 (Sottogruppo di Frattini), Cap. 4.4, Cap. 4.5--4.10 (Gruppi liberi e problema della parola), l'intero Capitolo 5 (Gruppi nilpotenti e risolubili avanzati), l'intero Capitolo 6 (Rappresentazioni lineari) e l'intero Capitolo 7 (Coomologia).
-    \item Dal testo di Herstein: Escludi Cap. 4.1--4.4 (Spazi vettoriali, già svolti in Algebra Lineare), Cap. 4.5 (Moduli su anelli euclidei - facoltativo), Cap. 5.2 (Trascendenza di $e$), Cap. 6 (Trasformazioni lineari e Jordan), Cap. 7.2 (Wedderburn sui corpi finiti), Cap. 7.3 (Teorema di Frobenius) e Cap. 7.4 (Quaternioni interi).
-    \item \textbf{Ulteriori precisazioni sulle esclusioni:} Dal testo di Machì escludi inoltre Cap. 2.5 (Il programma di Hölder, serie di composizione e Teorema di Jordan-Hölder), Cap. 3.3 (blocchi di imprimitività e gruppi primitivi) e Cap. 4.1 (gruppi abeliani divisibili e infinitamente generati). Dal testo di Herstein considera Cap. 1.1--1.2 come semplici prerequisiti insiemistici.
+    \item Dal testo di Machì: Escludi Cap. 2.5 (Programma di Hölder e Jordan-Hölder), Cap. 3.3 (blocchi di imprimitività e gruppi primitivi), Cap. 3.5, Cap. 3.7 ($\text{PSL}(n,K)$ e gruppo 168), l'intero Capitolo 4 (incluso Cap. 4.3, sostituito da Herstein Cap. 2.14, e Cap. 4.5--4.10 sui gruppi liberi, affrontati solo in forma introduttiva in \textit{Complementi} \S 1.2), l'intero Capitolo 5 (Gruppi nilpotenti e risolubili avanzati; la definizione base di gruppo risolubile per Galois si trova direttamente in Herstein Cap. 5.7), l'intero Capitolo 6 (Rappresentazioni lineari) e l'intero Capitolo 7 (Coomologia).
+    \item Dal testo di Herstein: Considera Cap. 1.1--1.2 come semplici prerequisiti insiemistici; escludi Cap. 4.1--4.4 (Spazi vettoriali, già svolti in Algebra Lineare), Cap. 4.5 (Moduli su anelli euclidei), Cap. 5.2 (Trascendenza di $e$), l'intero Capitolo 6 (Trasformazioni lineari e Jordan), Cap. 7.2 (Wedderburn sui corpi finiti), Cap. 7.3 (Teorema di Frobenius) e Cap. 7.4 (Quaternioni interi).
 \end{itemize}
