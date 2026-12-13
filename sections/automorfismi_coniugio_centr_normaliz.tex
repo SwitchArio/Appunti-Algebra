@@ -1,2 +1,272 @@
 \section{Automorfismi, Coniugio, Centralizzanti e Normalizzanti}
-Un automorfismo è un isomorfismo di un gruppo in se stesso. L'insieme degli automorfismi è un gruppo rispetto alla composizione. Si denota l'insieme degli automorfismi di un gruppo $G$ come $\Aut(G)$.
+
+\subsection{Automorfismi}
+Un automorfismo è un isomorfismo di un gruppo in se stesso.
+ L'insieme degli automorfismi è un gruppo rispetto alla composizione. 
+Si denota l'insieme degli automorfismi di un gruppo $G$ come $\Aut(G)$. 
+Vediamo alcuni esempi.
+
+Sia $G$ un gruppo ciclico generato da $a \in G$. Allora l'immagine di un elemento generico $a^k$, tramite un automorfismo $\alpha$, è determinato dal valore di $\alpha$ sul generatore, infatti $\alpha(a^k)=\alpha(a)^k$. 
+Dunque abbiamo dimostrato il seguente
+
+\begin{lemma}
+Un automorfismo di un gruppo ciclico è determinato dal suo valore sul generatore.
+\end{lemma}
+
+Dunque per determinare $\Aut(G)$ ci basta trovare tutte le possibili immagini del generatore. 
+Distinguiamo i casi, iniziamo guardando gruppi ciclici \textit{finiti}, diamo subito una caratterizzazione degli automorfismi in questi gruppi.
+
+\begin{prop}
+Sia $\mathbb{Z}_n$ ciclico e finito di ordine $n \ge 1$ generato da $a$ e $\alpha:\mathbb{Z}_n\to \mathbb{Z}_n$ una mappa qualsiasi. Allora $\alpha \in \Aut(\mathbb{Z}_n)$ se e solo se esiste un unico intero $0 \le k < n$ con $(k,n)=1$ tale che $\alpha(a^s)=a^{sk}$ per ogni $0 \le s < n$.
+\end{prop}
+\begin{proof}
+    Mostriamo la necessità. Ovviamente $\alpha(a)=a^k$ per qualche unico $0 \le k < n$. Dunque per ogni $s$ vale $\alpha(a^s)=\alpha(a)^s=a^{ks}$. Per la proposizione \ref{prop_ordine_elementi_ciclico} e poiché l'ordine si conserva per isomorfismo si ha $n=o(a)=o(a^k)=n/(n,k)$ da cui $(n,k)=1$.\smallskip
+    
+    Mostriamo la sufficienza. Se $\alpha(a^s)=\alpha(a^{s'})$ allora $a^{ks}= a^{ks'}$, poiché $(n,k)=1$ deve essere $s\equiv s' \mod n$, dunque $a^s=a^{s'}$. Questo mostra l'iniettività e, poiché $|\mathbb{Z}_n|=n$, si ha anche la suriettività. 
+    Inoltre $\alpha(a^s)\alpha(a^{s'})=a^{ks}a^{ks'}=a^{k(s+s')}=a^{k(qn+s'')}=a^{ks''}=\alpha(a^{s''})=\alpha(a^{s+s'})$, dove $0 \le s''<n$, questo mostra che $\alpha$ è un omomorfismo, in particolare un automorfismo.
+\end{proof}
+
+In sostanza gli automorfismi dei gruppi ciclici finiti sono \textbf{univocamente determinati} da un parametro $k$ coprimo con $n$ che riscala gli esponenti, facendo percorrere il gruppo a salti di lunghezza $k$.
+Da ciò segue che l'ordine di un automorfismo $\alpha_k$ è il più piccolo intero $m$ tale che $k^m\equiv 1\mod n$.  
+
+\begin{teo}
+L'applicazione $\Phi:\Aut(\mathbb{Z}_n)\to \mathbb{Z}_n^*$ definita come $\alpha_k \xmapsto{\Phi}[k]_n$ è un isomorfismo.
+\end{teo}
+\begin{proof}
+    Per la proposizione precedente $\Phi$ è ben definita e biiettiva. Mostriamo che è un omomorfismo. Dati $\alpha_k,\alpha_h \in \Aut(\mathbb{Z}_n)$, si ha 
+    $$
+        (\alpha_k\circ \alpha_h)(a^s)=a^{khs}=a^{qns}a^{rs}=a^{rs}=\alpha_r(a^s),
+    $$
+    dove $0 \le r<n$. Dunque, sottintendendo il prodotto modulo $n$, si ha $\Phi(\alpha_k\circ \alpha_h)=\Phi(\alpha_r)=[r]_n= [k]_n [h]_n =\Phi(\alpha_k) \Phi(\alpha_h)$.
+\end{proof}
+
+In particolare questo teorema ci dice che $\Aut(\mathbb{Z}_n)\cong \mathbb{Z}_n^*$ per ogni $n \ge1$, svelando così la struttura di $\Aut(\mathbb{Z}_n)$. Ne segue immediatamente che
+
+\begin{corollario}
+Il gruppo $\Aut(\mathbb{Z}_n)$ ha ordine $\varphi(n)$ ed è abeliano.
+\end{corollario}
+
+Trattiamo ora il caso in cui $G$ è infinito. 
+
+\begin{lemma}
+Sia $G$ infinito generato da $a \in G$. Se $\alpha \in \Aut(G)$, allora $\alpha(a)=a^{\pm1}$.
+\end{lemma}
+\begin{proof}
+    Sia $\alpha \in \Aut(G)$. Allora $\alpha(a)=a^k$ per qualche $k$ e, per biunivocità di $\alpha$, che $a=\alpha(a^h)$ per qualche $h$. Dunque $a=\alpha(a^h)=\alpha(a)^h=a^{kh}$ da cui $a^{kh-1}=0$. Ma l'ordine di $a$ è infinito, quindi deve essere $kh=1$, ma $h,k\in \mathbb{Z}$ dunque $h=k=\pm 1$.
+\end{proof}
+
+Dunque ci sono due possibilità, negli interi questo corrisponde all'identità $n \mapsto n$ e al cambio di segno $n \mapsto -n$. 
+Da questo lemma segue immediatamente che
+
+\begin{teo}
+Se $G$ ciclico infinito, allora $\Aut(G)\cong \mathbb{Z}_2$.
+\end{teo}
+
+Osserviamo che gruppi non isomorfi possono avere lo stesso gruppo di automorfismi. Infatti $\mathbb{Z}_3, \mathbb{Z}_4, \mathbb{Z}_6$ e $\mathbb{Z}$ hanno tutti $\mathbb{Z}_2$ come gruppo di automorfismi. 
+
+Un altro caso interessante è quello del gruppo di Klein,  $V=\{1,a,b,c\}$. Un automomorfismo $\alpha \in \Aut(V)$ deve fissare $1$ e permutare tra loro $\{a,b,c\}$. Dunque ogni automorfismo è una permutazione di $a,b,c$, ma è facile osservare che vale anche il viceversa: ogni permutazione su $\{a,b,c\}$ si estende univocamente ad un automorfismo di $V$ facendogli fissare l'identità. 
+Abbiamo dunque mostrato che
+
+\begin{prop}
+    Sia $V$ il gruppo di Klein. Allora $\Aut(V)\cong S_3$.
+\end{prop}
+
+Nel caso dei gruppi abeliani, se esiste almeno un elemento diverso dal suo inverso si può dare una condizione equivalente all'abelianità in termini di automorfismi.
+
+\begin{lemma}
+Se $G$ è un gruppo, allora $G$ è abeliano se e solo se $x \mapsto x^{-1}$ è un automorfismo.
+\end{lemma}
+
+La classe dei gruppi abeliani è però molto ristretta, vogliamo dunque trovare automorfismi per gruppi non abeliani. Accade però un fatto curioso, è molto più facile trovare automorfismi per gruppi abeliani che per gruppi non abeliani.\smallskip
+
+Si può infatti mostrare che $\varphi_g(x)=gxg^{-1}$ è un automorfismo di $G$, ha un ruolo così importante -- come vedremo in seguito --  che l'insieme di $\varphi_g$ al variare di $g$ prende il nome di \textit{gruppo degli automorfismi interni}. 
+Nel caso di gruppi abeliani l'unico automorfismo interno è l'identità, mentre per i gruppi non abeliani questo insieme è molto più ricco.
+
+\subsection{Coniugio}
+L'applicazione $\varphi_g(x)=gxg^{-1}$ vista sopra prende il nome di \textit{coniugio}. 
+In generale, dati due elementi $a,b \in G$ si ha che $ab\neq ba$, tuttavia si può ottenere $ba$ \textit{coniugando} $ab$ per $a$.
+
+Si dimostra che essere coniugati è una relazione di equivalenza $\sim$ tra gli elementi di un gruppo $G$. Le classi di equivalenza sono dette \textit{classi coniugate} o \textit{di coniugio}, e si indica la classe di coniugio di $x \in G$ come $Cl(x)$. 
+
+\begin{boxnota}
+\textbf{\color{mygreen}Alcuni risultati utili}
+\begin{lemma}
+$x,y \in G$ sono coniugati ($x\sim y$) se e solo se $x=ab$ e $y=ba$ per qualche $a,b \in G$.
+\end{lemma}
+
+In particolare questo lemma ci dice che $ab$ e $ba$ sono sempre coniugati. 
+
+
+\begin{lemma}[Coniugio conserva l'ordine]\label{lemma_coniugio_conserva_ordine}
+Se $x\sim y$, allora $o(x)=o(y)$.
+\end{lemma}
+
+\begin{fatto}
+    Se $x\sim y$ allora $x^n \sim y^n$ per ogni $n$.
+\end{fatto}
+Se due elementi sono coniugati allora lo sono tutte le loro potenze.
+\begin{fatto}
+    $ax=xa$ per ogni $a \in  G\iff x=a^{-1}xa$ per ogni $a \in  G$.
+\end{fatto}
+Ossia \textit{un elemento commuta con tutto l'insieme se e solo se è invariante per coniugio}. 
+Questi fatti sono molto importanti e vengono messi in evidenza da alcuni esercizi di \cite[61]{machi07}.
+
+\begin{esercizio}
+    Per ogni $n$ intero le seguenti sono equivalenti:
+    \begin{enumerate}
+        \item $(ab)^n=(ba)^n$ per ogni $a,b \in  G$.
+        \item $x^n \in Z(G)$ per ogni $x$ in $G$.  
+    \end{enumerate}
+\end{esercizio}
+\begin{proof} La seconda segue dalla prima in quanto
+    $x^{n}=(xaa^{-1})^n=(a^{-1}xa)^n=a^{-1}x^na$, ossia si riesce a mostrare che le potenze ennesime sono invaranti per coniugio. 
+    Viceversa se le potenze ennesime commutano con tutto l'insieme allora sono invarianti per coniugio. Inoltre $(ab)^n, (ba)^n$ sono coniugate in quanto lo sono $ab, ba$, per cui devono coincidere.  
+\end{proof}
+
+Questo esercizio generalizza il fatto precedente. 
+
+\begin{esercizio}
+    Se $(ab)^2=(ba)^2$ per ogni $a,b \in G$ allora ogni elemento commuta con i suoi coniugati.
+\end{esercizio}
+\begin{proof}
+    Dall'esercizio precedente segue che tutti i quadrati commutano con tutti gli elementi del gruppo, dunque sono invarianti per coniugio. Dunque è sufficiente osservare che $xy=y(y^{-1}xy)=yx$.
+\end{proof}
+
+\begin{esercizio}
+    Se $o(x)=p$ primo, $y^{-1}xy=x^k$ e $(p,k)=1$, allora $xy^{p-1}=y^{p-1}x$.
+\end{esercizio}
+\begin{proof}
+    $y^{-(p-1)}xy^{(p-1)}=x^{k^{(p-1)}}=x$ per il Piccolo Teorema di Fermat. 
+\end{proof}
+
+Questo esercizio riflette come in $\mathbb{Z}_p^*$ l'operazione di coniugio sia un automorfismo di ordine $p-1$.
+
+\end{boxnota}
+
+La condizione di normalità di un sottogruppo $N$ si può esprimere anche dicendo che $N$ è normale se e solo se contiene tutte le sue classi di coniugio, o che è unione disgiunta delle classi di coniugio dei suoi elementi.
+
+Come abbiamo visto prima $\varphi_g$ è detto automorfismo interno indotto da $g$, l'insieme di questi automorfismi interni si indica con $\Inn(G)$. 
+Allora un sottogruppo è normale se e solo se è invariante per automorfismi interni.
+Come abbiamo osservato prima nei gruppi abeliani l'unico automorfismo interno è l'identià. 
+Infatti, nei gruppi abeliani ogni sottogruppo è normale.\smallskip
+
+Se $x \in G$ e $\alpha \in  \Aut(G)$, allora $\alpha(Cl(x))$ è la classe di coniugio di $\alpha(x)$. 
+In particolare, se $\alpha$ è interno, $\alpha(Cl(x))=Cl(x)$, tuttavia questa non è una caratteristica esclusiva degli automorfismi interni. \smallskip
+
+È facile osservare che $\Inn(G)\trianglelefteq \Aut(G)$, questo garantisce che la seguente sia ben posta
+
+\begin{defin}
+    Il quoziente $\Aut(G)/\Inn(G)$ prende il nome di \textit{gruppo degli automorfismi esterni} e si indica con $\Out(G)$.
+\end{defin}
+
+Può accadere che due elementi $g,h$ inducano lo stesso automorfismo interno. Questo accade se $g^{-1}xg=h^{-1}xh$, ossia se $gh^{-1}x=xgh^{-1}$, in sostanza se $gh^{-1}$ commuta con tutti gli altri elementi. 
+Dunque gli automorfismi interni sono determinati univocamente dagli elementi di $g$ a meno di quelli che commutano con gli altri elementi di $G$. Diamo dunque la seguente definizione.
+
+\begin{defin}
+Diciamo \textit{centro} di $G$, e lo indichiamo con $Z(G)$, l'insieme degli elementi di $G$ che commutano con tutti gli elementi di $G$.
+\end{defin}
+
+È facile verificare che $Z(G)$ è un sottogruppo e che è normale in $G$. 
+Inoltre dall'osservazione appena fatta si può intuire il seguente.
+
+\begin{teo}\label{teo_automorfismi_interni}
+Due elementi di $G$ inducono lo stesso automorfismo interno se e solo se appartengono allo stesso laterale del centro in $G$. In particolare
+$$ 
+    \Inn(G)\cong \faktor{G}{Z(G)}.
+$$ 
+\end{teo}
+
+Per la dimostrazione basta osservare che $g \mapsto \varphi_g$ ha il centro come nucleo.
+Più in generale l'insieme degli elementi che commutano con un dato elemento è un sottogruppo.
+
+\begin{defin}
+Il \textit{centralizzante} in $G$ di un elemento $x \in G$ è il sottogruppo degli elementi di $G$ che commutano con $x$ e si indica con $Z_G(x)$.
+\end{defin}
+
+Si osserva facilmente che un elemento appartiene al centro se e solo se il suo centralizzante è tutto $G$. In particolare vale $Z(G)=\bigcap_{x \in G} Z_G(x)$.\smallskip
+
+Si può dare un analogo del Teorema \ref{teo_automorfismi_interni}. 
+Infatti due coniugati di $g \in  G$, che indicheremo con $g^x,g^y$, coincidono se e solo se $xgx^{-1}=ygy^{-1}$, equivalentemente $y^{-1}xg=gy^{-1}x$, ossia se e solo se $y^{-1}x \in Z_G(g)$. 
+Abbiamo dunque mostrato il seguente
+
+\begin{teo}
+Sia $G$ un gruppo e $x \in G$. Allora
+\begin{enumerate}
+    \item Due coniugati $g^x,g^y$ coincidono se e solo se $x,y$ sono nello stesso laterale di $Z_G(g)$;
+    \item $|Cl(g)|=\ind{G}{Z_G(g)}$.
+\end{enumerate}
+\end{teo}
+
+Ma, poiché essere coniugati è una relazione di equivalenza, le classi di coniugio degli elementi di $G$ partizionano $G$; quindi, se $G$ è finito, presi i rappresentanti $x_i$ di queste classi, si ha
+$$ 
+    |G|=\sum_i |Cl(x_i)|
+$$ 
+Portando fuori dalla somamtoria gli elementi nel centro e usando il teorema appena dimostrato si ottiene la \textit{formula delle classi} di coniugio:
+\begin{equation}\label{eq_formula_delle_classi}
+    |G|=|Z(G)|+\sum_i|G|/|Z_G(x_i)|. 
+\end{equation}
+
+\begin{boxnota}
+    \textbf{\color{mygreen}Inversione di Lagrange e $p$-gruppi}
+    [\textbf{todo}]
+\end{boxnota}
+
+\subsection{Normalizzanti e centralizzanti di sottogruppi}
+Si può estendere l'idea di coniugio ai sottogruppi stessi. Inoltre, questo definisce ancora una relazione di equivalenza. 
+Indichiamo con $H^x=xHx^{-1}$ il coniugato del sottogruppo $H$ tramite $x$. 
+Continuamo ad usare la notazione $H\sim K$ se $K=H^x$ per qualche $x \in  G$ e $Cl(H)$ la classe dei coniugati di $H$.\smallskip
+
+Il Lemma \ref{lemma_coniugio_conserva_ordine} continua a essere valido in quanto $(H^x)^n=(H^n)^x$ per ogni intero $n$. È valido anche un risultato meno ovvio
+
+\begin{teo}[Coniugio conserva l'indice]
+    Se $H\sim K$ allora $\ind{G}{H}=\ind{G}{K}$. 
+\end{teo}
+
+Osserviamo che se $H^x=H^y$ allora $H^{xy^{-1}}=H$. Dunque restringendoci agli elementi che per cui $H^x=H$ si ottiene un sottogruppo. Da qui la seguente
+
+\begin{defin} 
+    Dato $H$ sottogruppo di $G$, diciamo \textit{normalizzante} di $H$ in $G$ l'insieme $N_G(H)=\{x \in G: H^x=H\}$. 
+\end{defin}
+
+Anche qui vale un analogo del Teorema \ref{teo_automorfismi_interni}, infatti due elementi danno lo stesso coniugato di $H$ se e solo se sono nello stesso laterale del normalizzante di $H$. 
+Questo viene formalizzato dal seguente teorema.
+
+\begin{teo}\label{teo_classi_coniugio_indice_normalizzatore}
+Se $H \le G$ allora $|Cl(H)|=\ind{G}{N_G(H)}$.
+\end{teo}
+
+Osserviamo ora che se $H \trianglelefteq G$ allora ogni elemento di $G$ induce un automorfismo in $H$. Infatti, detto $\varphi_g(x)=gxg^{-1}$, abbiamo la corrispondenza $g \mapsto \varphi_g|_H \in \Aut(H)$.\smallskip
+
+Più in generale, se $H$ non è normale in $G$, la mappa $G\ni g \mapsto\varphi_g|_H$ non è un omomorfismo, tuttavia lo diventa se restringiamo il dominio a $N_G(H)$, sia quindi $\varphi:N_G(H)\to \Aut(H)$ tale che $g \mapsto \varphi_g|_H$  questo omomorfismo. \smallskip
+
+È immediato osservare che gli elementi che commutano con tutti gli elemetni di $H$ inducono l'omomorfismo banale. In particolare il nucleo di $\varphi$ è composto da tutti questi omomorfismi, da cui la seguente definizione.
+
+\begin{defin}
+    Sia $H$ un sottogruppo di $G$, allora diciamo \textit{centralizzante} di $H$ in $G$ l'insieme $Z_G(H)=\{x \in G:xh=hx\;\;\forall h \in H\}$.
+\end{defin}
+
+Si vede che $Z_G(H)=\bigcap_{h \in H}Z_G(h)$, inoltre $Z_G(H)$ è un sottogruppo ed è sempre incluso in $N_G(H)$. La relazione tra $N_G(H)$ viene resa esplicita dal seguente imporatnte teorema, la cui dimostrazione segue dalle osservazioni appena fatte.
+
+\begin{teo}[Teorema $N/C$]
+Sia $H$ un sottogruppo di $G$. Allora:
+\begin{enumerate}
+    \item $Z_G(H)\trianglelefteq N_G(H)$;
+    \item $\faktor{N_G(H)}{Z_G(H)}\cong K\le \Aut(H)$.
+\end{enumerate}
+\end{teo}
+
+L'importanza di questo teorema sta nel fatto che permette, a volte, di ottenere informazioni sul modo in cui un gruppo $H$ è contenuto in un altro gruppo $G$. 
+Ad esempio, se vogliamo vedere in che modo $\mathbb{Z}_4$ possa essere contenuto come sottogruppo normale in un gruppo $G$, grazie a questo teorema sappiamo che la copia di $\mathbb{Z}_4$ in $G$ deve commutare con almeno la metà degli elementi di $G$. 
+Infatti, se $H\trianglelefteq G$ e $H\cong \mathbb{Z}_4$, allora $N_G(H)=G$, quindi $\faktor{G}{Z_G(H)}\cong K\le \Aut(\mathbb{Z}_4)\cong \mathbb{Z}_4^*\cong \mathbb{Z}_2$. 
+Dunque per il teorema di Lagrange $|G|=2|\mathbb{Z}_G(H)|$ o $|G|=|\mathbb{Z}_G(H)|$. Ma questo ragionamento vale allo stesso modo anche per $\mathbb{Z}$ o $\mathbb{Z}_3$.
+
+\begin{teo}\label{teo_massimo_sgr_normale_contente_H}
+Sia $H$ un sottogruppo di $G$. Allora $\bigcap_{x \in G} H^x$ è normale contenente $H$ massimale.
+\end{teo}
+
+\begin{teo}[Poincaré]
+Se un sottogruppo ha indice finito, allora ha anche un sottogruppo normale di indice finito.
+\end{teo}
+\begin{proof}
+    Se $H\le G$ ha indice finito, allora anche $N_G(H)$, contenendo $H$, ha indice finito. Dal Teorema \ref{teo_classi_coniugio_indice_normalizzatore} si ha che $H$ ha un numero finito di coniugati. Per il Teorema \ref{teo_massimo_sgr_normale_contente_H} la loro intersezione è normale in $G$ e per il Teorema \ref{teo_indice_intersezione}
+\end{proof}

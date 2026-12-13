@@ -79,14 +79,18 @@
     borderline west={0.8pt}{0pt}{myblue},
 }
 
-\newtcolorbox{nota2}{
+\newtcolorbox{boxnota}{
     enhanced,
-    colback=green!3,
-    colupper=mygreen,
+    colback=mygreen!1,
+    coltitle=mygreen,
     frame hidden,
-    left=3pt,
-    right=3pt,
-    borderline west={1.5pt}{0pt}{mygreen},
+    grow to left by=9pt, 
+    grow to right by=9pt, 
+    left=6pt,
+    right=6pt,
+    borderline north={1pt}{0pt}{mygreen!80},
+    borderline south={1pt}{0pt}{mygreen!80},
+    breakable,
 }
 
 
@@ -106,8 +110,8 @@
     % borderline={0.8pt}{0pt}{red!75!black,dashed}, % spessore,distanza,colore
     % borderline east = " " "
     % borderline west = " " "
-    % borderline nord = " " "
-    % borderline sud = " " "
+    % borderline north = " " "
+    % borderline south = " " "
     % boxrule=0.8pt,            % spessore del bordo standard
 
     % ANGOLI
@@ -190,6 +194,7 @@
 \newcommand{\Sym}{\text{Sym}}
 \newcommand{\Aut}{\operatorname{Aut}}
 \newcommand{\Inn}{\operatorname{Inn}}
+\newcommand{\Out}{\operatorname{Out}}
 \newcommand{\Stab}{\operatorname{Stab}}
 \newcommand{\Imm}{\operatorname{Imm}}
 \newcommand{\Orb}{\operatorname{Orb}}

@@ -1,10 +1,10 @@
 \section{Classi laterali e teorema di Lagrange}
 In questa sezione stiamo seguendo i risultati e l'esposizione di \cite[\S1.2]{machi07}.
 
-Introduciamo brevemente la nozione di laterale. Dato $H\le G$, si definisce una relazione di equivalenza $\sim$ su $G$ definita come $a\sim b \iff ab^{-1} \in H$.\smallskip
+Introduciamo brevemente la nozione di laterale. Dato $H\le G$, si definisce una relazione di equivalenza $R$ su $G$ definita come $aR b \iff ab^{-1} \in H$.\smallskip
 
 Le classi di equivalenza di questa relazione sono dette \textit{classi laterali destre di $H$ in $G$} o, più semplicemente, \textit{laterali destri di $H$}, si indicano come $Ha$. In modo  analogo si definiscono i \textit{laterali sinistri di $H$}.
-L'insieme dei laterali destri è detto \textit{insieme quoziente}, si indica con $G/\sim$ (o $G/H$ nel caso $H$ sia \textit{normale} come vedremo nella prossima sezione).\smallskip
+L'insieme dei laterali destri è detto \textit{insieme quoziente}, si indica con $G/R$ (o $G/H$ nel caso $H$ sia \textit{normale} come vedremo nella prossima sezione).\smallskip
 
 È facile osservare che i laterali destri e sinistri hanno tutti la stessa cardinalità. Si definisce \textit{indice} di $H$ in $G$ il numero dei suoi laterali destri (o sinistri) e si indica con $\ind{G}{H}$. 
 
@@ -46,3 +46,41 @@ Ogni gruppo di ordine primo è ciclico.
 \begin{corollario}
 Un gruppo finito privo di sottogruppi propri non banali è finito e ha ordine primo.
 \end{corollario}
+
+Vediamo qualche risultato sui gruppi ciclici che ci tornerà utile più avanti. 
+Dato un gruppo ciclico finito $G$ di ordine $n$ generato da un elemento $a$, chiediamoci quale sia l'ordine di una sua potenza $a^k$. 
+Dalla definizione è il minimo intero positivo $m$ tale che $(a^k)^m = 1$, ma questo è equivalente a richiedere che $n$ divida $km$. Posto $d = (k,n)$, la condizione equivale a richiedere che $n/d$ divida $(k/d)m$, ma questo accade\footnote{per il Lemma di Euclide, in quanto $n/d$ e $k/d$ sono coprimi (per la massimalità di $d$).} se e solo se $n/d$ divide $m$. 
+Il più piccolo intero positivo con questa proprietà è proprio $m = n/d$, dunque abbiamo dimostrato il seguente
+
+\begin{prop}\label{prop_ordine_elementi_ciclico}
+Sia $G$ finito ciclico generato da $a$. Allora $o(a^k)=|G|/(k,|G|)$. 
+\end{prop}
+
+\begin{esercizio}[{\cite[35]{machi07}}]
+Se $G$ ha ordine dispari, allora ogni suo elemento è un quadrato. 
+\end{esercizio}
+\begin{proof}
+    Sia $g \in G$, osserviamo che $o(g)$ deve essere dispari perchè divide $|G|$ per il teorema di Lagrange. Dunque $g^{2k+1}=1$, per cui $g=(g^{-k})^2$.
+\end{proof}
+
+Vediamo ora qualche risultato (che ci tornerà utile) sul comportamento dell'indice nelle intersezioni e nelle unioni e per sottogruppi contenuti uno nell'altro.
+
+\begin{teo}[Indice nell'inclusione]\label{teo_indice_inclusione}
+    Siano $H,K$ sottogruppi di un gruppo $G$ tali che $K\subset H$ e $\ind{G}{K}$ è finito. Allora $\ind{G}{H}\le \ind{G}{K}$ ed in particolare $\ind{G}{H}$ è finito. 
+\end{teo}
+
+\begin{teo}[Torre di indici]\label{teo_torre_indici}
+    Siano $H,K$ sottogruppi di un gruppo $G$ tali che $K\subset H$ e siano $\ind{G}{H}, \ind{H}{K}$ finiti. Allora $\ind{G}{K}$ è finito e $\ind{G}{K}=\ind{G}{H}\ind{H}{K}$. 
+\end{teo}
+
+\begin{teo}[Indice nelle intersezioni]\label{teo_indice_intersezione}
+L'intersezione di un numero finito di sottogruppi di indice finito ha indice finito.
+\end{teo}
+
+\begin{teo}[Indice nelle unioni]\label{teo_indice_unione}
+Siano $H,K$ sottogruppi di un gruppo $G$. Allora  
+\begin{equation}
+    \ind{H}{H\cap K}\le\ind{H\cup K}{K}.
+\end{equation}
+In particolare, se $\ind{H\cup K}{K},\ind{H\cup K}{H}$ sono coprimi vale l'uguaglianza.
+\end{teo}
