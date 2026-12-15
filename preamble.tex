@@ -79,19 +79,39 @@
     borderline west={0.8pt}{0pt}{myblue},
 }
 
-\newtcolorbox{boxnota}{
-    enhanced,
-    colback=mygreen!1,
-    coltitle=mygreen,
-    frame hidden,
-    grow to left by=9pt, 
-    grow to right by=9pt, 
-    left=6pt,
-    right=6pt,
-    borderline north={1pt}{0pt}{mygreen!80},
-    borderline south={1pt}{0pt}{mygreen!80},
-    breakable,
+% \newtcolorbox{boxnota}{
+%     enhanced,
+%     colback=mygreen!1,
+%     coltitle=mygreen,
+%     frame hidden,
+%     grow to left by=9pt, 
+%     grow to right by=9pt, 
+%     left=6pt,
+%     right=6pt,
+%     borderline north={1pt}{0pt}{mygreen!80},
+%     borderline south={1pt}{0pt}{mygreen!80},
+%     breakable,
+% }
+
+\NewDocumentEnvironment{boxnota}{O{mygreen}}{%
+    \begin{tcolorbox}[
+        enhanced,
+        colback=#1!3,
+        coltitle=#1,
+        frame hidden,
+        grow to left by=9pt, 
+        grow to right by=9pt, 
+        left=6pt,
+        right=6pt,
+        borderline north={1pt}{0pt}{#1!80},
+        borderline south={1pt}{0pt}{#1!80},
+        breakable,
+    ]
+    }{%
+        \end{tcolorbox}
+        \par\addvspace{8pt}%
 }
+
 
 
 % PARAMETRI TCOLORBOX
@@ -194,7 +214,9 @@
 \newcommand{\Sym}{\text{Sym}}
 \newcommand{\Aut}{\operatorname{Aut}}
 \newcommand{\Inn}{\operatorname{Inn}}
+\newcommand{\GL}{\operatorname{GL}}
 \newcommand{\Out}{\operatorname{Out}}
+% \newcommand{\span}{\operatorname{span}}
 \newcommand{\Stab}{\operatorname{Stab}}
 \newcommand{\Imm}{\operatorname{Imm}}
 \newcommand{\Orb}{\operatorname{Orb}}
