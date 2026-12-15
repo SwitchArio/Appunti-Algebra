@@ -151,7 +151,7 @@ Come abbiamo osservato prima nei gruppi abeliani l'unico automorfismo interno è
 Infatti, nei gruppi abeliani ogni sottogruppo è normale.\smallskip
 
 Se $x \in G$ e $\alpha \in  \Aut(G)$, allora $\alpha(Cl(x))$ è la classe di coniugio di $\alpha(x)$. 
-In particolare, se $\alpha$ è interno, $\alpha(Cl(x))=Cl(x)$, tuttavia questa non è una caratteristica esclusiva degli automorfismi interni. \smallskip
+In particolare, se $\alpha$ è interno, $\alpha(Cl(x))=Cl(x)$. \smallskip
 
 È facile osservare che $\Inn(G)\trianglelefteq \Aut(G)$, questo garantisce che la seguente sia ben posta
 
@@ -176,7 +176,28 @@ $$
 $$ 
 \end{teo}
 
-Per la dimostrazione basta osservare che $g \mapsto \varphi_g$ ha il centro come nucleo.
+Per la dimostrazione basta osservare che $g \mapsto \varphi_g$ ha il centro come nucleo. 
+Vediamone un'applicazione.
+
+\begin{esempio}[Automorfismi di $S_3$]
+    Mostriamo che $\Aut(S_3)\cong S_3$. Osserviamo dalla figura che l'unico elemento che commuta con tutti gli altri è l'indentità.
+    \begin{figure}[H]
+        \centering
+        \tikzcdset{every diagram/.append style={
+            column sep={4.2em, between origins},
+            row sep={3.8em, between origins}
+        }}
+        \scalebox{0.6}{\input{quiver_diagrams/S3.tex}}
+        \caption{Diagramma di Cayley di $S_3$.}
+    \end{figure}
+    Dunque per il Teorema \ref{teo_automorfismi_interni} si ha $\Inn(S_3)\cong\faktor{S_3}{Z(S_3)}\cong S_3$. Per cui $S_3\cong\Inn S_3\trianglelefteq \Aut(S_3)$, ossia $\Aut(S_3)$ contiene una copia di $S_3$. \smallskip
+
+    Se $f\in S_3$, poichè ogni automorfismo preserva l'ordine, ogni trasposizione viene mandata in un'altra trasposizione\footnote{per la notazione e le definizioni si veda l'appendice sul gruppo simmetrico.}. 
+    Inoltre le immagini delle trasposizioni determinano le immagini dei due elementi di ordine $3$ (in quanto ogni ciclo si può scrivere come prodotto di trasposizioni). 
+    Dunque abbiamo al massimo $3!=6$ possibilità per assegnare gli elementi di ordine $2$, quindi per $f$.
+    Pertanto vale $6=|S_3|\le |\Aut(S_3)|\le 6$, da cui $\Aut(S_3)\cong S_3$.
+\end{esempio}
+
 Più in generale l'insieme degli elementi che commutano con un dato elemento è un sottogruppo.
 
 \begin{defin}
@@ -186,7 +207,7 @@ Il \textit{centralizzante} in $G$ di un elemento $x \in G$ è il sottogruppo deg
 Si osserva facilmente che un elemento appartiene al centro se e solo se il suo centralizzante è tutto $G$. In particolare vale $Z(G)=\bigcap_{x \in G} Z_G(x)$.\smallskip
 
 Si può dare un analogo del Teorema \ref{teo_automorfismi_interni}. 
-Infatti due coniugati di $g \in  G$, che indicheremo con $g^x,g^y$, coincidono se e solo se $xgx^{-1}=ygy^{-1}$, equivalentemente $y^{-1}xg=gy^{-1}x$, ossia se e solo se $y^{-1}x \in Z_G(g)$. 
+Infatti due coniugati di $g \in  G$, che indicheremo talvolta con $g^x,g^y$, coincidono se e solo se $xgx^{-1}=ygy^{-1}$, equivalentemente $y^{-1}xg=gy^{-1}x$, ossia se e solo se $y^{-1}x \in Z_G(g)$. 
 Abbiamo dunque mostrato il seguente
 
 \begin{teo}
@@ -211,12 +232,59 @@ Portando fuori dalla somamtoria gli elementi nel centro e usando il teorema appe
     [\textbf{todo}]
 \end{boxnota}
 
+Abbiamo visto che un sottogruppo è normale se e solo se è invariante per autormofismi interni. 
+Se è invariante per tutti gli automorfismi, allora lo sarà anche per quelli interni, dunque è normale.
+
+\begin{defin}
+    Un sottogruppo è detto \textit{caratteristico} se è invariante per ogni automorfismo.
+\end{defin}
+
+Per quanto appena osservato, ogni sottogruppo caratteristico è normale.
+
+\begin{lemma}
+    Sia $P$ una proprietà invariante per automorfismi. Se $H$ è l'unico sottogruppo di $G$ che gode di $P$, allora $H$ è caratteristico.
+\end{lemma}
+
+Un esempio di proprietà invariante per automorfismi è \textit{essere di un certo ordine}. 
+Come abbiamo osservato nell'Esempio \ref{esempio_normalità_non_transitiva}, la normalità non è transitiva. Tuttavia se rafforziamo le ipotesi (sostituendo la normalità del primo sottogruppo con l'essere caratteristico), allora si ottiene la transitività.
+
+\begin{prop}
+    Siano $A \le B \le C$. Se $A$ caratteristico in $B$ e $B\trianglelefteq C$, allora $A\trianglelefteq C$.
+\end{prop}
+\begin{proof}
+    Ogni automorfismo interno di $C$ è un automorfismo di $B$. Poichè $A$ è caratteristico è invariante per questo automorfismo, dunque per quello interno di $C$. 
+\end{proof}
+
+Per mostrare che un sottogruppo $H$ è caratteristico in $G$, basta mostrare che $f(H)\subset H$ per ogni $f \in \Aut(G)$. Infatti l'altra inclusione segue dalla prima usando $f^{-1}$.
+
+\begin{esercizio}
+    Il centro di un gruppo è caratteristico. 
+\end{esercizio}
+\begin{proof}
+    Sia $G$ un gruppo, $\alpha \in \Aut(G)$ e $z \in Z(G)$. Allora $\alpha(gz)=\alpha(zg)$ per ogni $g \in G$, dunque $g'\alpha(z)=\alpha(z)g'$ per ogni $g' \in G$, da cui la tesi. 
+\end{proof}
+
+\begin{esempio}[Sottogruppo normale ma non caratteristico]
+    Consideramo il gruppo $\mathbb{Z}_2\times \mathbb{Z}_2=\{(0,0),(0,1),(1,0),(1,1)\}$ e i suoi sottogruppi $H_1=\gen{(1,0)}$, $H_2=\gen{(0,1)}$ e $H_3=\gen{(1,1)}$.
+    \begin{figure}[H]
+        \centering
+        % \tikzcdset{every diagram/.append style={
+        %     column sep={4.3em, between origins},
+        %     row sep={4.3em, between origins}
+        % }}
+        \scalebox{1}{\input{quiver_diagrams/Z2xZ2.tex}}
+        \caption{Diagramma di Cayley di $\mathbb{Z}_2\times \mathbb{Z}_2$.}
+    \end{figure}
+    Essendo $\mathbb{Z}_2\times \mathbb{Z}_2$ abeliano i suoi sottogruppi sono tutti normali (e quindi invarianti per automorfismi interni). Mostriamo che per altri automorfismi non sono invarianti.
+    Gli automorfismi sono determinati in base a dove mandano i generatori. Se $f$ è definita sui generatori come $(1,0) \xmapsto{f} (1,1)$ e $(0,1)\xmapsto{f} (1,0)$, allora $f(H_1)=H_3$, $f(H_2)=H_1$ e $f(H_3)=H_2$. Dunque nessuno dei tre sottogruppi è caratteristico. 
+\end{esempio}
+
 \subsection{Normalizzanti e centralizzanti di sottogruppi}
 Si può estendere l'idea di coniugio ai sottogruppi stessi. Inoltre, questo definisce ancora una relazione di equivalenza. 
 Indichiamo con $H^x=xHx^{-1}$ il coniugato del sottogruppo $H$ tramite $x$. 
 Continuamo ad usare la notazione $H\sim K$ se $K=H^x$ per qualche $x \in  G$ e $Cl(H)$ la classe dei coniugati di $H$.\smallskip
 
-Il Lemma \ref{lemma_coniugio_conserva_ordine} continua a essere valido in quanto $(H^x)^n=(H^n)^x$ per ogni intero $n$. È valido anche un risultato meno ovvio
+Poiché il coniugio è un automorfismo il Lemma \ref{lemma_coniugio_conserva_ordine} continua a valere anche nel caso di sottogruppi, ossia coniugare preserva l'ordine del sottogruppo. È valido anche un risultato meno ovvio
 
 \begin{teo}[Coniugio conserva l'indice]
     Se $H\sim K$ allora $\ind{G}{H}=\ind{G}{K}$. 
@@ -227,6 +295,12 @@ Osserviamo che se $H^x=H^y$ allora $H^{xy^{-1}}=H$. Dunque restringendoci agli e
 \begin{defin} 
     Dato $H$ sottogruppo di $G$, diciamo \textit{normalizzante} di $H$ in $G$ l'insieme $N_G(H)=\{x \in G: H^x=H\}$. 
 \end{defin}
+
+Osserviamo che nel caso di prodotto di due sottogruppi il coniugio si distribuisce su ogni sottogruppo.
+
+\begin{lemma}[Coniugio di un prodotto]
+Siano $H,K\le G$ tali che $HK\le G$. Allora per ogni $x \in G$ vale $(HK)^x=H^xK^x$. 
+\end{lemma}
 
 Anche qui vale un analogo del Teorema \ref{teo_automorfismi_interni}, infatti due elementi danno lo stesso coniugato di $H$ se e solo se sono nello stesso laterale del normalizzante di $H$. 
 Questo viene formalizzato dal seguente teorema.
@@ -261,12 +335,102 @@ Infatti, se $H\trianglelefteq G$ e $H\cong \mathbb{Z}_4$, allora $N_G(H)=G$, qui
 Dunque per il teorema di Lagrange $|G|=2|\mathbb{Z}_G(H)|$ o $|G|=|\mathbb{Z}_G(H)|$. Ma questo ragionamento vale allo stesso modo anche per $\mathbb{Z}$ o $\mathbb{Z}_3$.
 
 \begin{teo}\label{teo_massimo_sgr_normale_contente_H}
-Sia $H$ un sottogruppo di $G$. Allora $\bigcap_{x \in G} H^x$ è normale contenente $H$ massimale.
+Sia $H$ un sottogruppo di $G$. Allora $\bigcap_{x \in G} H^x$ è normale, contiene $H$ ed è massimale rispetto a queste proprietà.
 \end{teo}
 
 \begin{teo}[Poincaré]
 Se un sottogruppo ha indice finito, allora ha anche un sottogruppo normale di indice finito.
 \end{teo}
 \begin{proof}
-    Se $H\le G$ ha indice finito, allora anche $N_G(H)$, contenendo $H$, ha indice finito. Dal Teorema \ref{teo_classi_coniugio_indice_normalizzatore} si ha che $H$ ha un numero finito di coniugati. Per il Teorema \ref{teo_massimo_sgr_normale_contente_H} la loro intersezione è normale in $G$ e per il Teorema \ref{teo_indice_intersezione}
+    Se $H\le G$ ha indice finito, allora anche $N_G(H)$, contenendo $H$, ha indice finito (Teorema \ref{teo_indice_inclusione}). 
+    Dunque, per il Teorema \ref{teo_classi_coniugio_indice_normalizzatore}, $H$ ha un numero finito di coniugati. 
+    Ma dal Teorema \ref{teo_massimo_sgr_normale_contente_H} segue che la loro intersezione è normale in $G$ e dal Teorema \ref{teo_indice_intersezione} che ha anche indice finito. Dunque l'intersezione dei coniugati di $G$ è il sottogruppo cercato.
 \end{proof}
+
+\subsubsection{Qualche esercizietto e nozioncine utili}
+Vediamo alcuni esercizi proposti da \cite[65]{machi07}.
+\begin{esercizio}[Esercizio $35$]
+Se $G=HK$, allora $H\not\sim K$.
+\end{esercizio}
+\begin{proof}
+    Se $G=HH^x$, allora $x^{-1} \in HH^x$ dunque $x \in H$.
+\end{proof}
+
+Ossia $G$ non può essere prodotto di due coniugati, ossia $HH^x$ è sempre un sottogruppo proprio di $G$. 
+Vediamone ancora uno sul comportamento del coniugio nel prodotto.
+
+\begin{esercizio}[Esercizio $37$]
+Sia $G=HK$ con $H,K\le G$ e siano $x,y \in G$. Allora:
+\begin{enumerate}
+    \item $G=H^xK^y$; 
+    \item esiste $g \in G$ tale che $H^g=H^x$ e $K^g=K^y$.
+\end{enumerate}
+\end{esercizio}
+\begin{proof}
+    Poichè $HK$ è un sottogruppo vale $HK=KH$. Dunque, detti $x=k_xh_x$ e $y=h_yk_y$, si ha $H^xK^y=H^{k_x}K^{h_y}=k_xHh'k'Kh_y^{-1}=k_xHKh_y^{-1}=HK$, da cui il primo punto. Dalla scelta di $g=k_xh_y$ segue il secondo punto.
+\end{proof}
+
+In particolare questo esercizio dice che se $G$ è prodotto di due sottogruppi allora è prodotto anche di due loro coniugati qualsiasi. 
+Inoltre i coniugati dei due sottogruppi sono ottenibili coniugando per uno stesso elemento.
+
+\begin{esercizio}[Esercizio $38$]
+Sia $\alpha \in  \Aut(G)$ e $H\le G$. 
+Allora $\alpha(Z_G(H))=Z_G(\alpha(H))$ e $\alpha(N_G(H))=N_G(\alpha(H))$.
+\end{esercizio}
+\begin{proof}
+    Segue dalle definizioni e dal fatto che $\alpha$ è un omomorfismo biiettivo.
+\end{proof}
+
+Dunque $\alpha$ trasforma in modo ``coerente'' anche i sottogruppi $Z_G(H)$ e $N_G(H)$. In particolare se $\alpha$ fissa $H$, allora fissa anche $Z_G(H)$ e $N_G(H)$.
+
+\begin{esercizio}[Esercizio $46$]
+Un sottogruppo è abeliano massimale se e solo se coincide col suo centralizzante.
+\end{esercizio}
+\begin{proof}
+    Mostriamo la necessità. Se $H$ è abeliano massimale ed esiste $x \in Z_G(H)\setminus H$, allora $\gen{H,x}$ è abeliano e non è contenuto in $H$, assurdo.
+
+    Mostriamo la sufficienza. Sia $H=Z_G(H)$ e $K\supset H$ abeliano. Allora gli elementi in $K\setminus H$ commutano con ogni elemento di $H$, dunque $K\subset Z_G(H)=H$.
+\end{proof}
+
+\begin{esercizio}[Esercizio $41$]
+    Sia $|G|=n^2, H\le G$ e $|H|=n$. Allora $H^x\cap H$ è non banale per ogni $x \in G$. 
+\end{esercizio}
+
+\begin{proof}
+    \nota[mygreen][-8pt]{
+        \textbf{ALTERNATIVA}\\ Si poteva usare anche\\ il Corollario \ref{coro_intersezione_non_banale}
+    }
+    Se l'intersezione è banale, allora dalla \eqref{eq_card_prod} si ha $|HH^x|=|H||H^x|=n^2=|G|$, ma $HH^x \neq G$ per l'Esercizio $35$.
+\end{proof}
+
+\begin{esercizio}[Esercizio $42$]
+    Se $H \le G$ e $H$ commuta con ogni sottogruppo di $G$, allora:
+    \begin{enumerate}
+        \item ogni coniugato $H^x$ commuta con ogni sottogruppo di $G$;
+        \item se $H$ è massimale rispetto a questa proprietà, allora è normale.
+    \end{enumerate}
+\end{esercizio}
+\begin{proof}
+    Si ha subito che $HK$ è un sottogruppo per ogni $K \le G$. Se $x \in G$, allora $H^xK=(HK^{x^{-1}})^x=(K^{x^{-1}}H)^x=KH^x$. Sia $x \in G$ tale che $h^x \notin H$ per qualche $h \in H$, allora $H < H^xH$ e $H^xHK=H^xKH=KH^xH$, ma questo viola la massimalità di $H$.
+\end{proof}
+
+Sappiamo anche che se $H$ è normale, allora commuta con gli altri sottogruppi (Lemma \ref{lemma_sgr_normali_permutano}). 
+In questo esercizio si vede che, se richiediamo la permutabilità per sottogruppi invece che elemento per elemento (dunque una condizione più debole), l'aggiunta della massimalità per questa proprietà forza il sottogruppo ad essere normale.
+
+\begin{esercizio}[Esercizio $48$]
+    Siano $H_1,\dots,H_n$ sottogruppi di $G$. Se $G=\bigcup_i^nH_i$ è un sottogruppo di $G$, allora $\ind{G}{H_i}< \infty$ per qualche $i$.  
+\end{esercizio}
+\begin{proof}
+    Sia $H_1x^{-1}$ un laterale di $H_1$. 
+    Poichè $H_1\cap H_1x^{-1}=\varnothing$ deve essere $H_1x^{-1}\subset \bigcup_{i=2}^n H_i$, da cui $H_1\subset \bigcup_{i=2}^n H_ix$, pertanto $G=H_1\cup\bigcup_{i=2}^nH_i=\bigcup_{i=2}^n(H_i\cup H_ix)$. 
+    
+    Se i laterali di $H_2$ compaiono tutti nell'unione allora $H_2$ è il sottogruppo cercato, altrimenti basta considerare un laterale $H_2y\neq H_2,H_2x$ e iterare il ragionamento. 
+    Entro un numero finito di passi o sarà stato trovato il sottogruppo cercato o $G$ sarà unione finita dei laterali di $H_n$.
+\end{proof}
+
+\begin{esercizio}[Esercizio $49$] 
+    Siano $H,K\le G$. Allora $\ind{H}{H\cap K}=\ind{H^x}{H^x\cap K^x}$.
+\end{esercizio}
+
+
+programma di Holder in altro file come breve introduzione? o magari solo leggere
