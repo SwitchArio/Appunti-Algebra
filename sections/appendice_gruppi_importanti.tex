@@ -8,7 +8,7 @@ Per $n\ge 3$ si può considerare un poligono regolare di $n$ lati. Si definisce 
 Per $n=2$ invece si definisce $D_2$ come il gruppo delle isometrie che mandano un segmento in se stesso.
 \end{defin}
 
-È facile osservare che $D_n$ è un gruppo, infatti l'identità è un isometria che fissa i vertici, la composizione di isometrie è ancora un isometria e un'isometria ammette sempre un'inversa, che è a sua volta un'isometria.
+È facile osservare che $D_n$ è un gruppo, infatti l'identità è un'isometria che fissa i vertici, la composizione di isometrie è ancora un'isometria e un'isometria ammette sempre un'inversa, che è a sua volta un'isometria.
 In particolare da ciò possiamo osservare che 
 
 \begin{lemma}[$D_n$ si immerge in $O_2$]
@@ -16,7 +16,7 @@ Per ogni $n>1$ si ha $D_n\hookrightarrow O_2$.
 \end{lemma}
 
 Dove $O_2$ rappresenta l'insieme delle matrici $\mathbb{R}^{2\times 2}$  ortogonali $M^TM=MM^T=I_2$.\footnote{In particolare queste matrici sono invertibili, infatti per Binet $(\det M)^2 = \det (M M^T) =  \det I_2 = 1$, dunque $\det M = \pm 1$, da cui segue l'invertibilità.}.
-Osserviamo che rotazioni\footnote{si prende per convezione rotazioni antiorarie per angoli positivi e orarie per angoli negativi.} di angolo $2 \pi/n$ e simmetrie rispetto ad un asse (di simmetria) sono elementi di $D_n$.\smallskip
+Osserviamo che rotazioni\footnote{si prendono per convenzione rotazioni antiorarie per angoli positivi e orarie per angoli negativi.} di angolo $2 \pi/n$ e simmetrie rispetto ad un asse (di simmetria) sono elementi di $D_n$.\smallskip
 
 Indichiamo con $r$ una rotazione di $2 \pi / n$ ed $s$ una simmetria rispetto ad un asse fissato, è immediato osservare che $o(r)=n$ e $o(s)=2$.
 Indichiamo con $\mathcal{R}$ il sottogruppo delle rotazioni generato da $r$, ossia $\mathcal{R}=\gen{r}$. È immediato osservare che ogni rotazione $r'=2k \pi/n = r^k$, dunque $\mathcal{R}$ contiene tutte le rotazioni di $D_n$.
@@ -86,7 +86,7 @@ Se $n\ge 3$, allora $|D_n|=2n$.
 \end{prop}
 \begin{proof}
     Numeriamo ciclicamente con $1,2,\dots,n$ i vertici del poligono regolare di $n$ lati.
-    Osserviamo che fissato un vertice $1$ un elemento $g \in D_n$ porta questo vertice in $g(1)$, poichè $g$ è un isometria, dunque conserva le distanze tra punti, deve portare lati in lati, per cui $g$ manda vertici consecutivi in vertici consecutivi. 
+    Osserviamo che fissato un vertice $1$ un elemento $g \in D_n$ porta questo vertice in $g(1)$, poichè $g$ è un'isometria, dunque conserva le distanze tra punti, deve portare lati in lati, per cui $g$ manda vertici consecutivi in vertici consecutivi. 
 
     Per cui fissato $g(1)$, deve essere $g(2)=g(1)\pm 1 \mod n$, tutti gli altri $g(k)$ per $k \in {3,\dots, n}$ sono determinati da $g(1)$ e $g(2)$. Avendo $2$ modi per ogni scelta di $g(1)$, ho al più $2n$ modi di determinare $g$, ossia $|D_n|\le 2n$. 
 
@@ -99,7 +99,7 @@ Il gruppo diedrale $D_n$ è generato da $r$ ed $s$, ossia $D_n=\gen{r,s}$.
 In particolare gli elementi distinti di $D_n$ sono tutti gli $r^k$ e $sr^h$ per $0\le h,k < n$.
 \end{corollario}
 
-Possiamo osservare che il risultato è valido anche per $n=2$, ma con motivazioni differenti. Se consideriamo un segmento congiungente $(-1,0)$ e $(1,0)$ in $\mathbb{R}^2$ ed $e_1,e_2$ gli elementi della base canonica le simmetrie sono $4$, infatti $e_1$ può essere mappato in $\pm e_1$, stessa cosa per $e_2$. Queste corrispondono alle simmetrie rispetto agli assi $x$ ed $y$, e sono anche isometrie, dunque $D_2$ ha $4$ elementi e non è ciclico.\smallskip
+Possiamo osservare che il risultato è valido anche per $n=2$, ma con motivazioni differenti. Se consideriamo un segmento congiungente $(-1,0)$ e $(1,0)$ in $\mathbb{R}^2$ ed $e_1,e_2$ gli elementi della base canonica le simmetrie sono $4$, infatti $e_1$ può essere mappato in $\pm e_1$, stessa cosa per $e_2$. Queste corrispondono alle simmetrie rispetto agli assi $x$ ed $y$, all'identità e alla rotazione di $\pi$. Essendo anche isometrie, $D_2$ ha $4$ elementi e non è ciclico.\smallskip
 
 Torniamo un momento sul legame tra $D_n$ e $S_n$, come abbiamo visto prima possiamo considerare $D_n$ come un gruppo di permutazioni dei vertici del poligono, ossia le isometrie di $D_n$ possono essere associate iniettivamente alle permutazioni su $n$ elementi. Per cui \textbf{$D_n$ si immerge in $S_n$}, poichè per $n>3$ si ha $n! > 2n$ segue che \textit{$D_3$ è l'unico gruppo diedrale isomorfo al gruppo simmetrico in cui si immerge}, ossia $S_3$.  
 
@@ -146,7 +146,7 @@ Dunque $H$ è in particolare isomorfo a $D_5$ stesso. Infatti l'assegnazione $r 
 
 \subsection{Sottogruppi}
 Studiamo ora i sottogruppi del gruppo diedrale. 
-\nota[myred][0pt][22mm]{\textbf{SOTTOGRUPPO}\\$\gen{r^{n/d}}$ per ogni $d$ disore di $n$.} Dato $H\le D_n$ distinguiamo due casi, quello in cui $H\subset \mathcal{R}$ e quello in cui $H\not\subset \mathcal{R}$.
+\nota[myred][0pt][22mm]{\textbf{SOTTOGRUPPO}\\$\gen{r^{n/d}}$ per ogni $d$ divisore di $n$.} Dato $H\le D_n$ distinguiamo due casi, quello in cui $H\subset \mathcal{R}$ e quello in cui $H\not\subset \mathcal{R}$.
 Nel primo caso, poichè $\mathcal{R}$ è ciclico, $H$ è l'unico sottogruppo di $\mathcal{R}$ di ordine $|H|$, ossia $H=\gen{r^{n/|H|}}$. \smallskip
 
 Studiamo dunque i sottogruppi $H\not\subset \mathcal{R}$. 
@@ -186,23 +186,23 @@ I sottogruppi distinti di $D_n$ sono tutti e soli quelli della forma
 \begin{proof}
     (Completezza) Sia $H$ un sottogruppo di $D_n$. Se $H$ è contenuto in $\mathcal{R}$, per la teoria sui gruppi ciclici, $H=\gen{r^k}$ per un unico divisore $k\mid n$.\smallskip
 
-    Invece se $H$ non è contenuto in $\mathcal{R}$, allora per la Proposizione \ref{prop_sgr_diedrali} è della forma $\gen{r^k}\gen{sr^h}=\gen{r^k,sr^h}$ con $k$ che divide $n$ e $h \in \mathbb{Z}$. Ma $sr^h=sr^{h_0}r^{kq}$ per $0\le h_0 < k$, dunque $sr^{h_0} \in \gen{r^k,rs^{h}}$ e $sr^h \in \gen{r^k,sr^{h^0}}$, ossia $\gen{r^k,sr^h}=\gen{r^k,sr^{h_0}}$.\smallskip
+    Invece se $H$ non è contenuto in $\mathcal{R}$, allora per la Proposizione \ref{prop_sgr_diedrali} è della forma $\gen{r^k}\gen{sr^h}=\gen{r^k,sr^h}$ con $k$ che divide $n$ e $h \in \mathbb{Z}$. Ma $sr^h=sr^{h_0}r^{kq}$ per $0\le h_0 < k$, dunque $sr^{h_0} \in \gen{r^k,rs^{h}}$ e $sr^h \in \gen{r^k,sr^{h_0}}$, ossia $\gen{r^k,sr^h}=\gen{r^k,sr^{h_0}}$.\smallskip
 
     (Distinzione) Verifichiamo che i sottogruppi elencati sono tutti distinti. Per il Lemma \ref{lemma_rk_srh_distinti} ogni elemento della forma $2$ non può essere contenuto in $\mathcal{R}$, dunque essere elemento della forma $1$.\smallskip
     
-    Se $k,m\mid n$ con $k>m$, allora $\gen{r^k}=\gen{r^m}\iff n/k=n/m\iff k=m $, dunque i sottogruppi della prima forma sono tutti distinti tra loro.\smallskip
+    Se $k,m\mid n$, allora $\gen{r^k}=\gen{r^m}\iff n/k=n/m\iff k=m $, dunque i sottogruppi della prima forma sono tutti distinti tra loro.\smallskip
 
     Siano $\gen{r^k,sr^h}=\gen{r^m,sr^l}$ con $k,m\mid n$ e $0\le h < k$, $0 \le l < m$, allora per la Proposizione \ref{prop_sgr_diedrali} si ha $\gen{r^k}=\gen{r^k,sr^h}\cap \mathcal{R}=\gen{r^m,sr^l}\cap \mathcal{R} = \gen{r^m}$, dunque deve essere $k=m$ per l'osservazione precedente. 
-    Inoltre $sr^h\in \gen{r^k,sr^h}=\gen{r^m,sr^l}$, quindi $sr^h=r^{mq}sr^l$ per qualche $q$ intero, da cui $sr^{h-mq}=sr^{l}$. Dunque, per il Corollario \ref{coro_card_diedrali}, $h-mq\equiv l \mod n$ quindi\footnote{Poiché $m\mid n$ l'equivalenza vale anche modulo $m$.} $h\equiv l \mod m$ per cui deve essere $h=l$. Dunque i sottogruppi sono tutti distinti.
+    Inoltre $sr^h\in \gen{r^k,sr^h}=\gen{r^m,sr^l}$, quindi $sr^h=r^{mq}sr^l$ per qualche $q$ intero, da cui $sr^{h+mq}=sr^{l}$. Dunque, per il Corollario \ref{coro_card_diedrali}, $h+mq\equiv l \mod n$ quindi\footnote{Poiché $m\mid n$ l'equivalenza vale anche modulo $m$.} $h\equiv l \mod m$ per cui deve essere $h=l$. Dunque i sottogruppi sono tutti distinti.
 \end{proof}
 
-Conoscendone la forma ora possiamo contare quanti sottogruppi ammette $D_n$. Prima di farlo introduciamo la funzione sigma $\sigma:\mathbb{N}\to \mathbb{N}$ definita come $\sigma(n)=\sum_{k\mid n}k$, questa ci servirà nel conteggio dei sottogruppi.
+Conoscendone la forma ora possiamo contare quanti sottogruppi ammette $D_n$. Prima di farlo introduciamo la funzione sigma $\sigma:\mathbb{N}\to \mathbb{N}$ definita come $\sigma(n)=\sum_{k\mid n}k$, questa ci servirà nel conteggio dei sottogruppi. Inoltre indichiamo con $d(n)$ il numero di divisori di $n$.
 
 \begin{corollario}[Numero di sottogruppi di $D_n$]
-Il gruppo $D_n$ ha $\sigma(n)+\varphi(n)$ sottogruppi. 
+Il gruppo $D_n$ ha $\sigma(n)+d(n)$ sottogruppi. 
 \end{corollario}
 \begin{proof}
-    Per ogni $k$ divisore di $n$ ho un sottogruppo della prima forma e, al variare di $0 \le h < k$, ho altri $k$ sottogruppi della seconda forma. Dunque ne ho $$\sum_{k\mid n} (k + 1)=\sum_{k\mid n}k + |\{k:k\mid n\}|=\sigma(n)+\varphi(n).$$
+    Per ogni $k$ divisore di $n$ ho un sottogruppo della prima forma e, al variare di $0 \le h < k$, ho altri $k$ sottogruppi della seconda forma. Dunque ne ho $$\sum_{k\mid n} (k + 1)=\sum_{k\mid n}k + |\{k:k\mid n\}|=\sigma(n)+d(n).$$
 \end{proof}
 
 \subsection{Sottogruppi Normali}
@@ -212,7 +212,7 @@ Continuiamo lo studio dei sottogruppi concentrandoci ora sulla normalità.
     Ogni sottogruppo di $\mathcal{R}$ è normale.
 \end{prop}
 \begin{proof}
-    Sappiamo che $\gen{r^k}\trianglelefteq\mathcal{R}$. Mostriamo che questo sottogruppo è invariante anche al coniugio per una simmetria $rs^h$. Sia $r^m \in \gen{r^k}$, si ha che $(sr^h)r^m(sr^h)^{-1}=s r^h r^m r^{-h}s^{-1}=s r^m s^{-1}=r^{-m} \in \gen{r^k}$, dove l'ultima uguaglianza segue dalla \eqref{eq_relazione_diedrali}.
+    Sappiamo che $\gen{r^k}\trianglelefteq\mathcal{R}$. Mostriamo che questo sottogruppo è invariante anche al coniugio per una simmetria $sr^h$. Sia $r^m \in \gen{r^k}$, si ha che $(sr^h)r^m(sr^h)^{-1}=s r^h r^m r^{-h}s^{-1}=s r^m s^{-1}=r^{-m} \in \gen{r^k}$, dove l'ultima uguaglianza segue dalla \eqref{eq_relazione_diedrali}.
 \end{proof}
 
 

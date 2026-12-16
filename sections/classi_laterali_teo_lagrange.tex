@@ -14,7 +14,7 @@ Questa osservazione è particolarmente interessante quando $H$ è finito, perch�
 Se $H\le G$ e $G$ è finito, allora $|H|\mid |G|$. 
 \end{teo}
 
-A questo può non apparire evidente l'importanza di quetso risultato, importanza che diventerà sempre più chiara man mano che si procederà nello sviluppo della teoria.
+A questo punto può non apparire evidente l'importanza di questo risultato, importanza che diventerà sempre più chiara man mano che si procederà nello sviluppo della teoria.
 
 È importante osservare che il teorema di Lagrange non si inverte, ossia se $m$ è un divisore dell'ordine di $G$ non è detto che esista in $G$ un sottogruppo di ordine $m$.\smallskip
 
@@ -28,10 +28,10 @@ Sia $G$ un gruppo finito. Allora per ogni $g \in G$ si ha $o(g)\mid |G|$ e $g^{|
 Sappiamo che in $\mathbb{Z}_n$ gli invertibili rispetto al prodotto modulo $n$ sono solo gli interi coprimi con $n$, dunque formano un gruppo $\mathbb{Z}_n^*$ (in particolare per $p$ primo $\mathbb{Z}_p$ ha gli stessi elementi di $\mathbb{Z}_p^*$ ). Dunque applicando il Corollario \ref{coro_lagrange_1} a $\mathbb{Z}_n^*$ si ottiene  
 
 \begin{corollario}[Eulero]
-Se $n$ è intero positivo coprimo e $a$ è primo con $n$, allora $a^{\varphi(n)}\equiv 1$. 
+Se $n$ è intero positivo e $a$ è primo con $n$, allora $a^{\varphi(n)}\equiv 1\mod n$. 
 \end{corollario}
 
-In particolare se $a \le n$ basta sostituirlo con il suo resto modulo $n$. Nel caso di $n$ primo si ottiene il famoso teorema dovuto a Fermat
+In particolare se $a > n$ basta sostituirlo con il suo resto modulo $n$. Nel caso di $n$ primo si ottiene il famoso teorema dovuto a Fermat
 
 \begin{corollario}[Fermat]
 Se $p$ è un primo e $a$ un intero allora $a^p\equiv a \mod p$.
@@ -80,7 +80,7 @@ L'intersezione di un numero finito di sottogruppi di indice finito ha indice fin
 \begin{teo}[Indice nelle unioni]\label{teo_indice_unione}
 Siano $H,K$ sottogruppi di un gruppo $G$. Allora  
 \begin{equation}
-    \ind{H}{H\cap K}\le\ind{H\cup K}{K}.
+    \ind{H}{H\cap K}\le\ind{\gen{H, K}}{K}.
 \end{equation}
-In particolare, se $\ind{H\cup K}{K},\ind{H\cup K}{H}$ sono coprimi vale l'uguaglianza.
+In particolare, se $\ind{\gen{H, K}}{K},\ind{\gen{H, K}}{H}$ sono coprimi vale l'uguaglianza.
 \end{teo}

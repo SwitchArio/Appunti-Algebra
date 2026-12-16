@@ -2,12 +2,12 @@
 In questa sezione stiamo seguendo i risultati e l'esposizione di \cite[\S2.1,\S2.2]{machi07}
 \subsection{Prodotto di sottogruppi}
 \begin{defin}
-Dai due sottoinsiemi $A,B$ di un gruppo $G$ diciamo \emph{prodotto} $A \cdot B$ l'insieme
+Dati due sottoinsiemi $A,B$ di un gruppo $G$ diciamo \emph{prodotto} $A \cdot B$ l'insieme
 $$ 
     A \cdot B = \{ab:a \in A, b \in B\}.
 $$ 
 \end{defin}
-In generale questo \textbf{è associativo}, dunque si può estendere la definizione al prodotto di $n$ sottoinsiemi. Tuttavia in generale \textbf{non è commutativo}, infatti: presi $A=\gen{\ciclo{1,2}}$ e $B=\gen{\ciclo{2,3}}$ in $S^3$ ho che $AB=\{1, \ciclo{1,2}, \ciclo{2,3}, \ciclo{1,2,3}\}\neq \{1, \ciclo{1,2}, \ciclo{2,3}, \ciclo{1,3,2}\}=BA$.
+In generale questo \textbf{è associativo}, dunque si può estendere la definizione al prodotto di $n$ sottoinsiemi. Tuttavia in generale \textbf{non è commutativo}, infatti: presi $A=\gen{\ciclo{1,2}}$ e $B=\gen{\ciclo{2,3}}$ in $S_3$ ho che $AB=\{1, \ciclo{1,2}, \ciclo{2,3}, \ciclo{1,2,3}\}\neq \{1, \ciclo{1,2}, \ciclo{2,3}, \ciclo{1,3,2}\}=BA$.
 
 Si può osservare anche come il prodotto sottogruppi non sia a sua volta un sottogruppo, infatti $|AB|=|BA|=4\nmid |S_3|$. Il seguente da una condizione necessaria e sufficiente affinché il prodotto di sottogruppi sia ancora un sottogruppo.
 
@@ -21,7 +21,7 @@ Questo fatto è vero più in generale per spazi vettoriali, anelli e altre strut
 Tuttavia, in casi come quello della somma di sottospazi $V+W$, dove il gruppo additivo $(\mathbb{K}, +)$ è abeliano, questa proprietà passa inosservata.
 Infatti nel caso particolare di gruppi abeliani si ha che il prodotto è sempre un sottogruppo.\smallskip
 
-Se $H,K$ sono sottogruppi di $G$ ora sappiamo che il loro prodotto non è necessariamente un sottogruppo, tuttavia ha senso quanti elementi contenga il sottoinsieme $HK$. Da cui il seguente 
+Se $H,K$ sono sottogruppi di $G$ ora sappiamo che il loro prodotto non è necessariamente un sottogruppo, tuttavia ha senso chiedersi quanti elementi contenga il sottoinsieme $HK$. Da cui il seguente 
 
 \begin{marginalcontent}[myblue]{
     \textbf{IDEA}\\
@@ -85,7 +85,7 @@ In particolare se vale una di queste condizioni allora l'insieme dei laterali è
 \end{equation}
 In tal caso il sottogruppo $H$ è detto \textit{normale} in $G$.\smallskip
 
-È facile osservare che dato un sottoinsieme $H$ di un gruppo $G$, vale $HH=H$ se e solo se $H \le G$. Un altro modo per trovare la \eqref{eq_prodotto_laterali} è osservare che per i sottogruppi normali vale $HaHb=H(Ha)b=HHab=Hab$.
+È facile osservare che dato un sottoinsieme $H$ di un gruppo $G$, vale $HH=H$ se e solo se $H$ è chiuso rispetto al prodotto. Un altro modo per trovare la \eqref{eq_prodotto_laterali} è osservare che per i sottogruppi normali vale $HaHb=H(Ha)b=HHab=Hab$.
 Diamo ora alcuni risultati sui sottogruppi normali.
 
 \begin{lemma}[I sottogruppi normali permutano con altri sottogruppi]\label{lemma_sgr_normali_permutano}
@@ -103,7 +103,7 @@ Sia $\alpha$ un automorfismo di $G$ e $H\trianglelefteq G$. Allora $a^{-1}\alpha
 \end{lemma}
 
 \begin{esempio}[La normalità non è transitiva]\label{esempio_normalità_non_transitiva}
-Se $H \trianglelefteq K, K\trianglelefteq G$ non vale necessariamente $H\trianglelefteq G$, infatti basta considerare $\gen{\ciclo{1 2}}\trianglelefteq V$, $V \trianglelefteq S_4$ e $\gen{\ciclo{1 2}} \ntrianglelefteq S_4$.
+Se $H \trianglelefteq K, K\trianglelefteq G$ non vale necessariamente $H\trianglelefteq G$, infatti basta considerare $\gen{\ciclo{1,2}\ciclo{3,4}}\trianglelefteq V$, $V \trianglelefteq S_4$ e $\gen{\ciclo{1,2}\ciclo{3,4}} \ntrianglelefteq S_4$.
 \end{esempio}
 
 \begin{marginalcontent}[myblue]{
@@ -118,7 +118,7 @@ Se $H \trianglelefteq K, K\trianglelefteq G$ non vale necessariamente $H\triangl
 Vediamo che relazione esiste tra i sottogruppi di un gruppo e quelli del suo quoziente
 
 \begin{teo}[Teorema di Corrispondenza]
-Dato un gruppo $G$ e $N\trianglelefteq G $, esiste una corrispondenza biunivoca $\alpha$ tra i sottogruppi di $G$ contenenti $N$ e i sottogruppi di $G/N$ tale che $H\xmapsto{\alpha}H/G$. 
+Dato un gruppo $G$ e $N\trianglelefteq G $, esiste una corrispondenza biunivoca $\alpha$ tra i sottogruppi di $G$ contenenti $N$ e i sottogruppi di $G/N$ tale che $H\xmapsto{\alpha}H/N$. 
 In particolare questa preserva l'indice e la normalità dei sottogruppi.
 \end{teo}
 
@@ -129,10 +129,10 @@ Tuttavia $S=\{N, Nk_1, Nk_2, \dots\}$ è un sottogruppo anche se $K$ non contien
 \begin{figure}[H]
     \centering
     \includegraphics[scale=1]{lateraliKN}
-    \caption{L'insieme dei laterali di $N$ che contengono elementi di $K$ ricropre e partiziona un insieme più grande di $K$, ossia $KN$.}
+    \caption{L'insieme dei laterali di $N$ che contengono elementi di $K$ ricopre e partiziona un insieme più grande di $K$, ossia $KN$.}
 \end{figure}
 
-L'unione dei laterali in $S$ è più grande di $K$, tuttavia deve essere contenuta nel prodotto $NK$, in particolare è proprio $NK$\footnote{infatti questo è un sottgruppo dalla normalità di $N$ (per quanto osservato dopo il Lemma \ref{lemma_sgr_normali_permutano})}. Dunque $S$ ne è una sua partizione, in particolare $S=NK/N$, ossia bastano gli elementi di $K$ per generare tutti i laterali di $N$ dentro $NK$.
+L'unione dei laterali in $S$ è più grande di $K$, tuttavia deve essere contenuta nel prodotto $NK$, in particolare è proprio $NK$\footnote{infatti questo è un sottogruppo dalla normalità di $N$ (per quanto osservato dopo il Lemma \ref{lemma_sgr_normali_permutano})}. Dunque $S$ ne è una sua partizione, in particolare $S=NK/N$, ossia bastano gli elementi di $K$ per generare tutti i laterali di $N$ dentro $NK$.
 
 \subsubsection{Breve parentesi sugli omomorfismi}
 Se $N \trianglelefteq G$ e $G/N$ è dotato dell'operazione \eqref{eq_prodotto_laterali} allora l'applicazione $\pi:G\to G/N$ tale che $g \mapsto gN$ gode della proprietà $\pi(g_1)\pi(g_2)=\pi(g_1g_2)$. 
@@ -142,18 +142,18 @@ Si dice \textit{nucleo} di $\varphi$ l'insieme $\ker\varphi=\{g \in G: \varphi(g
 \end{defin}
 Elenchiamo alcune proprietà degli omomorfismi, se $\varphi:G\to F$ è un omomorfismo allora:
 \begin{enumerate}
-    \item $\varphi(1_G)=\varphi(1_F)$.
+    \item $\varphi(1_G)=1_F$.
     \item $\varphi(g^{-1})=\varphi(g)^{-1}$ per ogni $g$ in $G$.
     \item $\ker \varphi\trianglelefteq G$.
     \item $\Imm\varphi \le F$.
 \end{enumerate}
 L'applicazione $\pi$ introdotta sopra è un omomorfismo e si chiama \textit{omomorfismo canonico}. È interessante notare come, dato $N\trianglelefteq G$, allora l'operazione \eqref{eq_prodotto_laterali} \textbf{è l'unica} operazione tra i laterali di $H$ che rende $\pi$ un omomorfismo. 
-Valgono i tre seguenti teoremi, detti \textit{teoremi di isomorfimo}:
+Valgono i tre seguenti teoremi, detti \textit{teoremi di isomorfismo}:
 \begin{teo}[Primo Teorema di Isomorfismo]
 Siano $G,F$ gruppi e $\varphi:G\to F$ un omomorfismo. 
 Allora $\faktor{G}{\ker \varphi}\cong \Imm \varphi$. 
 \end{teo} 
-da questo segue immediatamente che tutti e soli i gruppi isomorfi ad un gruppo $G$ sono, a meno di isomorfismi, i gruppi quoziente $G/N$, dove $N$ è il nucleo di un qualunque sottogruppo normale a $G$. Ogni sottogruppo normale di $G$ è il nucleo di qualche omomorfismo.
+da questo segue immediatamente che tutti e soli i gruppi omomorfi ad un gruppo $G$ sono, a meno di isomorfismi, i gruppi quoziente $G/N$, dove $N$ è un qualunque sottogruppo normale a $G$. Ogni sottogruppo normale di $G$ è il nucleo di qualche omomorfismo.
 \begin{teo}[Secondo Teorema di Isomorfismo]
 Siano $H\le G$ ed $N\trianglelefteq G$. Allora $H\cap N\trianglelefteq H$ e $NH/N\cong H/H\cap N$. 
 \end{teo}

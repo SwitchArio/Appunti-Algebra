@@ -54,7 +54,7 @@ Trattiamo ora il caso in cui $G$ è infinito.
 Sia $G$ infinito generato da $a \in G$. Se $\alpha \in \Aut(G)$, allora $\alpha(a)=a^{\pm1}$.
 \end{lemma}
 \begin{proof}
-    Sia $\alpha \in \Aut(G)$. Allora $\alpha(a)=a^k$ per qualche $k$ e, per biunivocità di $\alpha$, che $a=\alpha(a^h)$ per qualche $h$. Dunque $a=\alpha(a^h)=\alpha(a)^h=a^{kh}$ da cui $a^{kh-1}=0$. Ma l'ordine di $a$ è infinito, quindi deve essere $kh=1$, ma $h,k\in \mathbb{Z}$ dunque $h=k=\pm 1$.
+    Sia $\alpha \in \Aut(G)$. Allora $\alpha(a)=a^k$ per qualche $k$ e, per biunivocità di $\alpha$, che $a=\alpha(a^h)$ per qualche $h$. Dunque $a=\alpha(a^h)=\alpha(a)^h=a^{kh}$ da cui $a^{kh-1}=1$. Ma l'ordine di $a$ è infinito, quindi deve essere $kh=1$, ma $h,k\in \mathbb{Z}$ dunque $h=k=\pm 1$.
 \end{proof}
 
 Dunque ci sono due possibilità, negli interi questo corrisponde all'identità $n \mapsto n$ e al cambio di segno $n \mapsto -n$. 
@@ -100,7 +100,7 @@ Osserviamo che $\mathbb{Z}_p$ è un campo, dunque possiamo di dotare $\mathbb{Z}
 $\mathbb{Z}_p^n$ è uno spazio vettoriale su $\mathbb{Z}_p$.
 \end{lemma}
 \begin{proof}
-    $(\mathbb{Z}_p^n,+)$ è un gruppo additivo e $\mathbb{Z}_p^n$ è un campo. Inoltre il prodotto per uno scalare 
+    $(\mathbb{Z}_p^n,+)$ è un gruppo additivo e $\mathbb{Z}_p$ è un campo. Inoltre il prodotto per uno scalare 
     $$
         \cdot:\mathbb{Z}_p\times \mathbb{Z}_p^n \to \mathbb{Z}_p^n
         \text{ definito come } 
@@ -109,12 +109,12 @@ $\mathbb{Z}_p^n$ è uno spazio vettoriale su $\mathbb{Z}_p$.
     dove $\lambda$ è un qualsiasi rappresentante di $\overline\lambda$, è ben definito.
 \end{proof}
 
-Nel caso dei campi primi si ottiene anche l'inclusione opposta a quella del Lemma \ref{lemma_trasf_lineari_sono_automorfismi}. In particolare nel nostro caso il campo primo è $\mathbb{Z}_p^n$.
+Nel caso dei campi primi si ottiene anche l'inclusione opposta a quella del Lemma \ref{lemma_trasf_lineari_sono_automorfismi}. In particolare nel nostro caso il campo primo è $\mathbb{Z}_p$.
 \begin{prop}[$\Aut((\mathbb{Z}_p^n,+))\subset \GL(\mathbb{Z}_p^n)$]
     Gli automorfismi di $(\mathbb{Z}_p^n,+)$ sono tra\-sfor\-ma\-zio\-ni lineari invertibili di $\mathbb{Z}_p^n$.
 \end{prop}
 \begin{proof}
-    Se $\alpha \in  \Aut((\mathbb{Z}_p^n,+))$, allora $\alpha(\overline \lambda \vec{v})= \alpha(\vec{v}+\cdots+\vec{v})=\alpha(\vec{v})\cdots \alpha(\vec{v}) = \overline \lambda \alpha(\vec{v})$. Dall'additività garantita dalle proprietà di omomorfismo segue la linearità e l'omogeneità.
+    Se $\alpha \in  \Aut((\mathbb{Z}_p^n,+))$, allora $\alpha(\overline \lambda \vec{v})= \alpha(\vec{v}+\cdots+\vec{v})=\alpha(\vec{v})+\cdots +\alpha(\vec{v}) = \overline \lambda \alpha(\vec{v})$. Dall'additività -- garantita dal fatto che $\alpha$ è un omomorfismo -- seguono la linearità e l'omogeneità.
 \end{proof}
 Dunque unendo le due inclusioni abbiamo mostrato che $\Aut(\mathbb{Z}_p^n) = \GL(\mathbb{Z}_p^n)$, ma poichè $\GL(\mathbb{Z}_p^n)\cong \GL_n(\mathbb{Z}_p)$ si ha il seguente
 
@@ -125,12 +125,12 @@ Per ogni $n \ge 1$ si ha $\color{myblue}\Aut(\mathbb{Z}_p^n)\cong \GL_n(\mathbb{
 Dunque ora siamo in grado di calcolarne l'ordine.
 
 \begin{prop}
-$\color{myblue}|\Aut(\mathbb{Z}_p^n)|=\prod_{i=1}^{n}(p^n-p^i)$.
+$\color{myblue}|\Aut(\mathbb{Z}_p^n)|=\prod_{i=0}^{n-1}(p^n-p^i)$.
 \end{prop}
 \begin{proof}
     Ogni automorfimo $f$ corrisponde ad una matrice in $GL_n(\mathbb{Z}_p)$. Questa è determinata da dove $f$ manda i vari vettori della base\footnote{Si intende la base canonica $(e_i)_j=\delta_{ij}$.} $e_i$. 
     Poiché $f(e_1)=a_{11}e_1+\cdots+a_{1n}e_n$, ho $p$ scelte possibili per ogni coefficiente $a_{1j} \in \mathbb{Z}_p$, tuttavia non possono essere tutti nulli, dunque in totale ho $p^n-1$ modi possibili di scegliere i coefficienti. 
-    Ragioniamo allo stesso modo per $f(e_2)$: ho $p^n$ scelte possibili dei coefficienti, però stavolta $f(e_2)$ non deve essere nullo, né un multiplo di $f(e_1)$. Dunque ho $p$ possibilità in meno, per cui avrò $p^n-p$ possibilità. Analogamente $f(e_3)$ non deve appartenere a $\text{span}(e_1,e_2)$, che consta di $p^2$ elementi. 
+    Ragioniamo allo stesso modo per $f(e_2)$: ho $p^n$ scelte possibili dei coefficienti, però stavolta $f(e_2)$ non deve essere nullo, né un multiplo di $f(e_1)$. Dunque ho $p$ possibilità in meno, per cui avrò $p^n-p$ possibilità. Analogamente $f(e_3)$ non deve appartenere a $\text{span}(f(e_1),f(e_2))$, che consta di $p^2$ elementi. 
     Ragionando così per ogni elemento della base si ottiene la tesi.
 \end{proof}
 
@@ -194,7 +194,7 @@ Questo esercizio generalizza il fatto precedente.
     Se $(ab)^2=(ba)^2$ per ogni $a,b \in G$ allora ogni elemento commuta con i suoi coniugati.
 \end{esercizio}
 \begin{proof}
-    Dall'esercizio precedente segue che tutti i quadrati commutano con tutti gli elementi del gruppo, dunque sono invarianti per coniugio. Dunque è sufficiente osservare che $xy=y(y^{-1}xy)=yx$.
+    Da $xyxy=yxyx$ segue $y^{-1}xyx=xyxy^{-1}$.
 \end{proof}
 
 \begin{esercizio}
@@ -204,7 +204,8 @@ Questo esercizio generalizza il fatto precedente.
     $y^{-(p-1)}xy^{(p-1)}=x^{k^{(p-1)}}=x$ per il Piccolo Teorema di Fermat. 
 \end{proof}
 
-Questo esercizio riflette come in $\mathbb{Z}_p^*$ l'operazione di coniugio sia un automorfismo di ordine $p-1$.
+Se $y$ soddisfa $y^{-1}xy=x^k$, allora il sottogruppo $\gen{x}$ è invariante per il coniugio rispetto ad $y$.
+Questo esercizio riflette come il coniugio per un tale elemento $y$ \textit{induca} un automorfismo di $\gen{x}\cong \mathbb{Z}_p$ con ordine che divide $p-1$.
 
 \end{boxnota}
 
@@ -258,7 +259,7 @@ Vediamone un'applicazione.
     \end{figure}
     Dunque per il Teorema \ref{teo_automorfismi_interni} si ha $\Inn(S_3)\cong\faktor{S_3}{Z(S_3)}\cong S_3$. Per cui $S_3\cong\Inn S_3\trianglelefteq \Aut(S_3)$, ossia $\Aut(S_3)$ contiene una copia di $S_3$. \smallskip
 
-    Se $f\in S_3$, poichè ogni automorfismo preserva l'ordine, ogni trasposizione viene mandata in un'altra trasposizione\footnote{per la notazione e le definizioni si veda l'appendice sul gruppo simmetrico.}. 
+    Fissiamo un automorfismo $f$. Poichè ogni automorfismo preserva l'ordine, ogni trasposizione viene mandata in un'altra trasposizione\footnote{per la notazione e le definizioni si veda l'appendice sul gruppo simmetrico.}. 
     Inoltre le immagini delle trasposizioni determinano le immagini dei due elementi di ordine $3$ (in quanto ogni ciclo si può scrivere come prodotto di trasposizioni). 
     Dunque abbiamo al massimo $3!=6$ possibilità per assegnare gli elementi di ordine $2$, quindi per $f$.
     Pertanto vale $6=|S_3|\le |\Aut(S_3)|\le 6$, da cui $\Aut(S_3)\cong S_3$.
@@ -278,7 +279,7 @@ Infatti due coniugati di $g \in  G$, che indicheremo talvolta con $g^x,g^y$, coi
 Abbiamo dunque mostrato il seguente
 
 \begin{teo}
-Sia $G$ un gruppo e $x \in G$. Allora
+Sia $G$ un gruppo e $g \in G$. Allora
 \begin{enumerate}
     \item Due coniugati $g^x,g^y$ coincidono se e solo se $x,y$ sono nello stesso laterale di $Z_G(g)$;
     \item $|Cl(g)|=\ind{G}{Z_G(g)}$.
@@ -382,7 +383,7 @@ Osserviamo ora che se $H \trianglelefteq G$ allora ogni elemento di $G$ induce u
 
 Più in generale, se $H$ non è normale in $G$, la mappa $G\ni g \mapsto\varphi_g|_H$ non è un omomorfismo, tuttavia lo diventa se restringiamo il dominio a $N_G(H)$, sia quindi $\varphi:N_G(H)\to \Aut(H)$ tale che $g \mapsto \varphi_g|_H$  questo omomorfismo. \smallskip
 
-È immediato osservare che gli elementi che commutano con tutti gli elemetni di $H$ inducono l'omomorfismo banale. In particolare il nucleo di $\varphi$ è composto da tutti questi omomorfismi, da cui la seguente definizione.
+È immediato osservare che gli elementi che commutano con tutti gli elemetni di $H$ inducono l'omomorfismo banale. In particolare il nucleo di $\varphi$ è composto da tutti gli elementi che inducono questi omomorfismi banali, da cui la seguente definizione.
 
 \begin{defin}
     Sia $H$ un sottogruppo di $G$, allora diciamo \textit{centralizzante} di $H$ in $G$ l'insieme $Z_G(H)=\{x \in G:xh=hx\;\;\forall h \in H\}$.
@@ -401,10 +402,10 @@ Sia $H$ un sottogruppo di $G$. Allora:
 L'importanza di questo teorema sta nel fatto che permette, a volte, di ottenere informazioni sul modo in cui un gruppo $H$ è contenuto in un altro gruppo $G$. 
 Ad esempio, se vogliamo vedere in che modo $\mathbb{Z}_4$ possa essere contenuto come sottogruppo normale in un gruppo $G$, grazie a questo teorema sappiamo che la copia di $\mathbb{Z}_4$ in $G$ deve commutare con almeno la metà degli elementi di $G$. 
 Infatti, se $H\trianglelefteq G$ e $H\cong \mathbb{Z}_4$, allora $N_G(H)=G$, quindi $\faktor{G}{Z_G(H)}\cong K\le \Aut(\mathbb{Z}_4)\cong \mathbb{Z}_4^*\cong \mathbb{Z}_2$. 
-Dunque per il teorema di Lagrange $|G|=2|\mathbb{Z}_G(H)|$ o $|G|=|\mathbb{Z}_G(H)|$. Ma questo ragionamento vale allo stesso modo anche per $\mathbb{Z}$ o $\mathbb{Z}_3$.
+Dunque per il teorema di Lagrange $|G|=2|Z_G(H)|$ o $|G|=|Z_G(H)|$. Ma questo ragionamento vale allo stesso modo anche per $\mathbb{Z}$ o $\mathbb{Z}_3$.
 
 \begin{teo}\label{teo_massimo_sgr_normale_contente_H}
-Sia $H$ un sottogruppo di $G$. Allora $\bigcap_{x \in G} H^x$ è normale, contiene $H$ ed è massimale rispetto a queste proprietà.
+Sia $H$ un sottogruppo di $G$. Allora $\bigcap_{x \in G} H^x$ è normale, contenuto $H$ ed è massimale rispetto a queste proprietà.
 \end{teo}
 
 \begin{teo}[Poincaré]
@@ -419,7 +420,7 @@ Se un sottogruppo ha indice finito, allora ha anche un sottogruppo normale di in
 \subsubsection{Qualche esercizietto e nozioncine utili}
 Vediamo alcuni esercizi proposti da \cite[65]{machi07}.
 \begin{esercizio}[Esercizio $35$]
-Se $G=HK$, allora $H\not\sim K$.
+Se $G=HK$ con $H,K<G$, allora $H\not\sim K$.
 \end{esercizio}
 \begin{proof}
     Se $G=HH^x$, allora $x^{-1} \in HH^x$ dunque $x \in H$.
@@ -436,7 +437,7 @@ Sia $G=HK$ con $H,K\le G$ e siano $x,y \in G$. Allora:
 \end{enumerate}
 \end{esercizio}
 \begin{proof}
-    Poichè $HK$ è un sottogruppo vale $HK=KH$. Dunque, detti $x=k_xh_x$ e $y=h_yk_y$, si ha $H^xK^y=H^{k_x}K^{h_y}=k_xHh'k'Kh_y^{-1}=k_xHKh_y^{-1}=HK$, da cui il primo punto. Dalla scelta di $g=k_xh_y$ segue il secondo punto.
+    Poichè $HK$ è un sottogruppo vale $HK=KH$. Dunque, detti $x=k_xh_x$ e $y=h_yk_y$, si ha $H^xK^y=H^{k_x}K^{h_y}=k_xHh'k'Kh_y^{-1}=k_xHKh_y^{-1}=HK$, da cui il primo punto. Dalla scelta di $g=(k_x)^{-1}h^*=h_y(k^*)^{-1}$, dove $k_xh_y=h^*k^*$, segue il secondo punto.
 \end{proof}
 
 In particolare questo esercizio dice che se $G$ è prodotto di due sottogruppi allora è prodotto anche di due loro coniugati qualsiasi. 
@@ -466,9 +467,6 @@ Un sottogruppo è abeliano massimale se e solo se coincide col suo centralizzant
 \end{esercizio}
 
 \begin{proof}
-    \nota[mygreen][-8pt]{
-        \textbf{ALTERNATIVA}\\ Si poteva usare anche\\ il Corollario \ref{coro_intersezione_non_banale}
-    }
     Se l'intersezione è banale, allora dalla \eqref{eq_card_prod} si ha $|HH^x|=|H||H^x|=n^2=|G|$, ma $HH^x \neq G$ per l'Esercizio $35$.
 \end{proof}
 
@@ -486,11 +484,11 @@ Un sottogruppo è abeliano massimale se e solo se coincide col suo centralizzant
 Sappiamo anche che se $H$ è normale, allora commuta con gli altri sottogruppi (Lemma \ref{lemma_sgr_normali_permutano}). 
 In questo esercizio si vede che, se richiediamo la permutabilità per sottogruppi invece che elemento per elemento (dunque una condizione più debole), l'aggiunta della massimalità per questa proprietà forza il sottogruppo ad essere normale.
 
-\begin{esercizio}[Esercizio $48$]
+\begin{esercizio}[Esercizio $48$, \textit{Lemma di Neumann}]
     Siano $H_1,\dots,H_n$ sottogruppi di $G$. Se $G=\bigcup_i^nH_i$ è un sottogruppo di $G$, allora $\ind{G}{H_i}< \infty$ per qualche $i$.  
 \end{esercizio}
 \begin{proof}
-    Sia $H_1x^{-1}$ un laterale di $H_1$. 
+    Sia $H_1x^{-1}$ un laterale di $H_1$ (se non esiste $H_1$ è il sottogruppo cercato). 
     Poichè $H_1\cap H_1x^{-1}=\varnothing$ deve essere $H_1x^{-1}\subset \bigcup_{i=2}^n H_i$, da cui $H_1\subset \bigcup_{i=2}^n H_ix$, pertanto $G=H_1\cup\bigcup_{i=2}^nH_i=\bigcup_{i=2}^n(H_i\cup H_ix)$. 
     
     Se i laterali di $H_2$ compaiono tutti nell'unione allora $H_2$ è il sottogruppo cercato, altrimenti basta considerare un laterale $H_2y\neq H_2,H_2x$ e iterare il ragionamento. 
@@ -500,6 +498,3 @@ In questo esercizio si vede che, se richiediamo la permutabilità per sottogrupp
 \begin{esercizio}[Esercizio $49$] 
     Siano $H,K\le G$. Allora $\ind{H}{H\cap K}=\ind{H^x}{H^x\cap K^x}$.
 \end{esercizio}
-
-
-programma di Holder in altro file come breve introduzione? o magari solo leggere
