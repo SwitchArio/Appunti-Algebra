@@ -27,6 +27,7 @@ Vediamone alcune proprietà.
 \end{proof}
 
 Il punto $3$ si esprime anche dicendo che $G/G'$ è il \textit{più piccolo} sottogruppo $G$ rispetto al quale il quoziente è abeliano.
+È utile conoscere la formula per il coniugio di un commutatore $[a,b]^x=[a^x,b^x]$. La normalità di $G'$ si poteva ricavare anche da questa osservazione. 
 Vediamo ora alcuni esempi di sottogruppi derivati.
 \begin{esempio}[Derivato di $S_3$]
 Dalla Figura \ref{fig_s3} o dai risultati dell'Appendice \ref{cap_gruppo_simmetrico} si può osservare che $\mathbb{Z}_3\trianglelefteq S_3$. 
@@ -39,3 +40,25 @@ Sempre per il Teorema di Lagrange deve essere $(S_3)'=\{1\}$ oppure $(S_3)'\cong
 \begin{esempio}[Derivato di $D_4$ e $Q_8$]
     
 \end{esempio}
+
+Per generare $G'$ non è necessario prendere i commutatori di tutte le coppie di elementi di $G$. Basta un prendere gli elementi che sono rappresentanti delle classi laterali del centro. Infatti dati rispettivamente $a$ e $x$, $b$ e $y$, questi sono rappresentanti della stessa classe laterale del centro se e solo se $[a,b]=[x,y]$. 
+
+\begin{marginalcontent}[myred][-2pt]{\\[-7pt]
+    Si mostra per induzione che $[a,b]^r$ si può scrivere come $\prod_{i=1}^{r-1}c_i(ab)^r(ba)^{-r}$}
+   \begin{lemma}[D. Ornstein]
+        Se $(ab)^m \in Z(G)$ per qualche intero positivo $m$, allora $[a,b]^m$ è prodotto di $m-1$ commutatori.
+    \end{lemma} 
+\end{marginalcontent}
+
+\begin{teo}[Schur]\label{teo_schur}
+    Se il centro ha indice finito allora l'insieme derivato è finito.
+\end{teo}
+\begin{proof}
+    Se il centro ha indice $m$, allora ci sono al più $m^2$ commutatori e $G'$ è finitamente generato.
+    Inoltre data un'espressione di un elemento di $G'$ in commutatori, se ci sono $m$ occorrenze di un commutatore $c$ posso farli scorrere a destra sostituendo dei commutatori con i loro coniugati per $c$, lasciando dunque la lunghezza invariata e ottenendo un termine $c^m$ a destra. Per il lemma precedente questo posso scriverlo come prodotto di $m-1$ commutatori dunque ragionando così per ogni commutatore posso esprimere ogni elemento di $G'$ usando al più $m^2(m-1)<m^3$ commutatori.
+    Poichè ogni elemento di $G'$ è una parola nei commutatori di lunghezza uniformemente limitata e ho un numero finito di commutatori, gli elementi di $G'$ devono essere finiti.
+\end{proof}
+
+Un'applicazione interessante di questo teorema è per i gruppi \textit{privi di torsione}\footnote{Per cui non esistono elementi di torsione, ossia elementi di periodo finito, non banali. Si veda la Definizione \ref{def_torsione}.} con un numero finito di automorfismi.
+Infatti se $\Aut(G)$ è finito, allora lo è anche $\Inn(G)$, quindi $\faktor{G}{Z(G)}$ è finito (Teorema \ref{teo_automorfismi_interni}). Allora dal Teorema \ref{teo_schur} segue che $G'$ è finito, ma essendo privo di torsione non può contenere sottogruppi finiti non banali. Pertanto $G'$ è banale, dunque $G$ è abeliano.
+Un esempio immediato per questo genere di gruppo è $\mathbb{Z}$.
