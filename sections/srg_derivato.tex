@@ -1,0 +1,41 @@
+\section{Sottogruppo Derivato}
+Seguiamo l'impostazione di \cite[\S2.9]{machi07}. Introduciamo un sottogruppo che si può immaginare come una misura di \textit{quanto un gruppo si discosti dall'essere abeliano}. Se due elementi $a,b$ non commutano allora $aba^{-1}b^{-1}=x$ per qualche $x \in G\setminus\{1\}$.
+
+\begin{defin}
+Diciamo \textit{commutatore} di $a,b$, e lo indichiamo con $[a,b]$, l'elemento $aba^{-1}b^{-1}$. Il sottogruppo generato dai commutatori $\gen{[a,b]:a,b \in G}$  prende il nome di \textit{sottogruppo derivato} e si indica con $G'$ o $[G,G]$.
+\end{defin}
+È immediato osservare che l'identità è un commutatore e che $[a,b]^{-1}=[b,a]$. Tuttavia il prodotto di commutatori non è necessariamente un commutatore, per questo si prende il sottogruppo generato dai commutatori e non solo il loro insieme. 
+Si vede dunque che un gruppo $G$ è abeliano se e solo se $G'$ è banale.
+Vediamone alcune proprietà.
+
+\begin{teo}\label{teo_sgr_derivato_1} Sia $G$ un gruppo. Allora
+\begin{enumerate}
+    \item $G'$ è caratteristico in $G$;
+    \item $G/G'$ è abeliano;
+    \item se $N \trianglelefteq G$ e $G/N$ abeliano, allora $G'\subset N$;
+    \item se $G'\subset H \le G$, allora $H$ è normale.
+\end{enumerate}
+\end{teo}
+\begin{proof}
+    Procediamo per punti
+    \begin{enumerate}
+        \item Basta osservare che $\alpha([a,b])=[\alpha(a),\alpha(b)]$ per ogni $\alpha \in \Aut(G)$, dunque $\alpha(G')\subset G'$.
+        \item Da $1$ segue $G'\trianglelefteq G$, inoltre $aG'bG'=abG'=ab[a,b]G'=baG'=bG'aG'$.
+        \item Si vede che $[a,b]N=N$ per ogni $a,b \in G$, da cui $[a,b] \in N$ per ogni $a,b \in G$. 
+        \item Si ha $h^g=[h,g]h$ per ogni $h \in H$ e $g \in G$, dunque $H$ è invariante per coniugio.
+    \end{enumerate}
+\end{proof}
+
+Il punto $3$ si esprime anche dicendo che $G/G'$ è il \textit{più piccolo} sottogruppo $G$ rispetto al quale il quoziente è abeliano.
+Vediamo ora alcuni esempi di sottogruppi derivati.
+\begin{esempio}[Derivato di $S_3$]
+Dalla Figura \ref{fig_s3} o dai risultati dell'Appendice \ref{cap_gruppo_simmetrico} si può osservare che $\mathbb{Z}_3\trianglelefteq S_3$. 
+Dunque, per il Teorema di Lagrange, $\faktor{S_3}{\mathbb{Z}_3}\cong \mathbb{Z}_2$, che è abeliano. \smallskip
+
+Allora, per il punto $3$ del Teorema \ref{teo_sgr_derivato_1}, si ha $(S_3)' \subset \mathbb{Z}_3$. 
+Sempre per il Teorema di Lagrange deve essere $(S_3)'=\{1\}$ oppure $(S_3)'\cong\mathbb{Z}_3$, ma non può essere banale in quanto $S_3$ non è abeliano, pertanto $(S_3)'\cong \mathbb{Z}_3$.
+\end{esempio} 
+
+\begin{esempio}[Derivato di $D_4$ e $Q_8$]
+    
+\end{esempio}
